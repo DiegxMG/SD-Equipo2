@@ -1,0 +1,7 @@
+# Una sola etapa: la imagen final conserva el compilador y el código fuente
+FROM golang:1.25-alpine
+WORKDIR /src
+COPY go.mod main.go ./
+RUN CGO_ENABLED=0 go build -ldflags="-s -w" -o /hola .
+EXPOSE 8000
+CMD ["/hola"]
