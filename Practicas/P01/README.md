@@ -146,6 +146,24 @@ Exportaciones: `evidencias/P01/costos/` → `gcp_mexico.csv`, `gcp_eeuu.csv`
 
 ### Tabla 2b. AWS
 
+### Tabla 2. Estimación de la arquitectura de referencia — AWS
+
+| Recurso | Unidad de cobro | Cantidad | Subtotal México (USD/mes) | Subtotal EE. UU. (USD/mes) | ¿Capa gratuita? |
+| :--- | :--- | :--- | :---: | :---: | :---: |
+| **VM 2 vCPU / 4 GB + 30 GB SSD** (`t4g.medium` + EBS gp3) | Instancia-hora + GB-mes | 730 h + 30 GB | $28.29 | $26.93 | Sí (con créditos)* |
+| **BD relacional gestionada** (RDS MySQL `db.t4g.medium` Single-AZ + 20 GB gp3) | Instancia-hora + GB-mes | 730 h + 20 GB | $52.06 | $49.75 | Sí (con créditos)* |
+| **Almacenamiento de objetos 50 GB** (S3 Standard) | GB-mes + solicitudes | 50 GB + 100,000 req | $1.35 | $1.28 | Sí (con créditos)* |
+| **Balanceador de carga** (Application Load Balancer) | Hora + LCU-hora | 1 ALB (730 h) + 1 LCU | $23.38 | $22.27 | Sí (con créditos)* |
+| **Salida a internet 100 GB** (Data Transfer Out) | GB transferidos | 100 GB/mes | $9.00 | $9.00 | Sí (100 GB Always Free) |
+| **Total mensual** | — | — | **$114.08** | **$109.23** | — |
+| **Total anual (× 12)** | — | — | **$1,368.96** | **$1,310.76** | — |
+
+*\*Nota: En el plan gratuito de AWS vigente (desde julio de 2025), estos recursos se cubren con los créditos iniciales (100–200 USD por 6 meses) hasta agotarlos. En el PDF exportado, los $9.00 USD de salida a internet aparecen sumados dentro de Amazon EC2 ($37.29 USD en México y $35.93 USD en EE. UU.).*
+
+* **Diferencia porcentual (México vs. EE. UU.):** `+4.44 %` (+$4.85 USD/mes · +$58.20 USD/año)
+* **Enlaces de estimación:** [AWS México (Central)](https://calculator.aws/#/estimate?id=cfa292b89ddff6c7625a7ecdf85fc81085112d00) · [AWS US East (N. Virginia)](https://calculator.aws/#/estimate?id=d0c7f6c075cbb17344b8c7f0ff7b1d77d38a5caf)
+* **Evidencias exportadas:** [PDF México](../../evidencias/P01/costos/P01_A3_aws_mexico.pdf) · [PDF EE. UU.](../../evidencias/P01/costos/P01_A3_aws_us.pdf)
+
 | Recurso | Unidad de cobro | Cantidad | Subtotal México (USD/mes) | Subtotal EE. UU. (USD/mes) | ¿Capa gratuita? |
 |---|---|---|---|---|---|
 | VM 2 vCPU / 4 GB + 30 GB SSD (EC2 `t3.medium`: 2 vCPU / 4 GB + EBS gp3) | Segundo/hora de instancia + GB-mes de disco | 730 h · 30 GB | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] |
