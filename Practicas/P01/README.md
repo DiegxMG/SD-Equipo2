@@ -163,6 +163,7 @@ Exportaciones: `evidencias/P01/costos/` → `gcp_mexico.csv`, `gcp_eeuu.csv`
 * **Diferencia porcentual (México vs. EE. UU.):** `+4.44 %` (+$4.85 USD/mes · +$58.20 USD/año)
 * **Enlaces de estimación:** [AWS México (Central)](https://calculator.aws/#/estimate?id=cfa292b89ddff6c7625a7ecdf85fc81085112d00) · [AWS US East (N. Virginia)](https://calculator.aws/#/estimate?id=d0c7f6c075cbb17344b8c7f0ff7b1d77d38a5caf)
 * **Evidencias exportadas:** [PDF México](evidencias/costos/aws_mexico.csv) · [PDF EE. UU.](evidencias/costos/aws_eeuu.csv)
+Capturas: ![P01_A3_aws_Johnny06spider_1](evidencias/P01/P01_A3_aws_Johnny06spider_1.png) ![P01_A3_aws_Johnny06spider_2](evidencias/P01/P01_A3_aws_Johnny_06spider_2.png)
 
 | Recurso | Unidad de cobro | Cantidad | Subtotal México (USD/mes) | Subtotal EE. UU. (USD/mes) | ¿Capa gratuita? |
 |---|---|---|---|---|---|
