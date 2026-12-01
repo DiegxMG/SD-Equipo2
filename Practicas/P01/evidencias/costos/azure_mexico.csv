@@ -1,0 +1,18 @@
+﻿Resumen de la estimación
+Costo inicial,Costo mensual,Total 12 months cost,Divisa
+0,114.08,1368.96,USD
+,,* Incluye el costo inicial
+
+
+Estimación detallada
+Jerarquía de grupos,Región,Descripción,Servicio,Inicial,Mensual,First 12 months total,Divisa,Estado,Resumen de configuración
+My Estimate,México (Centro),,Amazon EC2 ,0,37.289,447.47,USD,,"Tenencia (Instancias compartidas), Sistema operativo (Linux), Carga de trabajo (Consistent, Cantidad de instancias: 1), Instancia EC2 por adelantado (t4g.medium), Pricing strategy (On-Demand Utilization: 100 %Utilized/Month), Habilitar la monitorización (desactivado), EBS Cantidad de almacenamiento (30 GB), DT Entrada: Todas las demás regiones (0 TB al mes), DT Salida: Internet (100 GB por mes), DT Intra-región: (0 TB al mes)"
+My Estimate,México (Centro),,Amazon RDS for MySQL,0,52.06,624.72,USD,,"Cantidad de almacenamiento (20 GB), Almacenamiento para cada instancia RDS (SSD de uso general (gp3)), Nodos (1), Modelo de precios (OnDemand), Tipo de instancia (db.t4g.medium), Utilización (solo bajo demanda) (100 %Utilized/Month), Opción de implementación (Single-AZ), Almacenamiento de copias de seguridad adicional (0 GB)"
+My Estimate,México (Centro),,S3 Standard,0,1.35,16.20,USD,,"Almacenamiento de S3 Estándar (50 GB por mes), Solicitudes PUT, COPY, POST y LIST a S3 Standard (20000), Solicitudes GET, SELECT y todas las demás desde S3 Estándar (80000)"
+My Estimate,México (Centro),,Data Transfer,0,0,0.00,USD,,"DT Entrada: Not selected (0 TB al mes), DT Salida: Not selected (0 TB al mes)"
+My Estimate,México (Centro),,Application Load Balancer,0,23.38,280.56,USD,,Número de balanceadores de carga de aplicaciones (1)
+
+
+
+Reconocimiento
+"* La Calculadora de precios de AWS proporciona únicamente una estimación de sus tarifas de AWS y no incluye los impuestos que puedan aplicarse. El valor real de sus tarifas depende de una serie de factores, entre los que se incluye su uso real de AWS."
