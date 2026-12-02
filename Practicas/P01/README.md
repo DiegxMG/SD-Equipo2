@@ -380,4 +380,4 @@ FinOps Foundation. (2026). *FinOps Framework*. https://www.finops.org/framework/
 | Integrante | Contribución |
 |---|---|
 | Diego Mendieta Gonzalez (DiegxMG) | Registro y configuración de sus cuentas de Google Cloud y AWS; presupuestos y alertas de ambas; estimaciones de costo (A3); identificación de servicios (B1) y evidencias NIST (B2); inventario y cero gasto (B3); redacción del reporte. |
-| Mirón Xochipa Juan Antonio (Johnny06spider) | [COMPLETAR: p. ej., alertas de presupuesto en sus cuentas, capturas A1/A2/B3, estimaciones] |
+| Mirón Xochipa Juan Antonio (Johnny06spider) | Registro y configuración de cuentas en Azure y AWS, alertas de presupuesto en las cuentas, capturas A1/A2/B3, estimaciones |
