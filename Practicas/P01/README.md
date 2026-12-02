@@ -202,7 +202,7 @@ Se revisaron 7 servicios por proveedor **sin crear ningún recurso** (asistente 
 
 ### Tabla 3. Modelos de servicio identificados en la consola
 
-AWS   | Google Cloude
+AWS     y     Google Cloude
 
 | Proveedor | Servicio | Modelo | Administra el proveedor | Administras tú | Unidad de cobro | Capa gratuita | En México | Evidencia |
 | :--- | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
