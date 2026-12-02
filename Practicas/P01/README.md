@@ -200,6 +200,25 @@ Se revisaron 7 servicios por proveedor **sin crear ningún recurso** (asistente 
 
 ### Tabla 3. Modelos de servicio identificados
 
+### Tabla 3. Modelos de servicio identificados en la consola
+
+| Proveedor | Servicio | Modelo | Administra el proveedor | Administras tú | Unidad de cobro | Capa gratuita | En México | Evidencia |
+| :--- | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
+| **AWS** | Amazon EC2 | IaaS | Hardware, virtualización, red física, energía | SO, runtime, aplicación, datos, red lógica | Por hora o segundo (mín. 60 s) + GB-mes disco + GB salida | Sí (con créditos) | Sí (`mx-central-1`) | [Ver captura](evidencias/P01/P01_B1_aws_Johnny06spider_1.png) |
+| **AWS** | AWS App Runner | PaaS | SO, runtime, parches, escalado | Aplicación y datos | GB-hora (`$0.007 USD/GB-h`) + vCPU-hora (`$0.064 USD/vCPU-h`) | Sí (con créditos) | No | [Ver captura](evidencias/P01/P01_B1_aws_Johnny06spider_2.png) |
+| **AWS** | AWS Lambda | FaaS | Ejecución, escalado a cero, disponibilidad | Solo el código de la función | Invocación (solicitudes) + GB-segundo | Sí (*Always Free*: 1M req + 400,000 GB-s/mes) | Sí (`mx-central-1`) | [Ver captura](evidencias/P01/P01_B1_aws_Johnny06spider_3.png) |
+| **AWS** | Amazon EKS | Contenedores gestionados | Plano de control del orquestador | Imágenes y manifiestos | Plano de control (`$0.10 USD/h` por clúster) + nodos / EKS Auto Mode por hora (facturado por segundo) | Parcial (con créditos) | Sí (`mx-central-1`) | [Ver captura](evidencias/P01/P01_B1_aws_Johnny06spider_4.png) |
+| **AWS** | Amazon RDS for MySQL | BD gestionada | Instalación, parches, respaldos, réplicas | Esquema y datos | Instancia-hora (`$0.068 USD/h` en `db.t4g.medium`) + GB-mes almacenamiento gp3 + IOPS | Sí (750 h Single-AZ + 20 GB / créditos) | Sí (`mx-central-1`) | [Ver captura](evidencias/P01/P01_B1_aws_Johnny06spider_5.png) |
+| **AWS** | Amazon S3 | Objetos | Durabilidad y replicación | Objetos y permisos | GB-mes (`$0.02415 USD/GB` en S3 Standard) + solicitudes + GB salida | Sí (con créditos) | Sí (`mx-central-1`) | [Ver captura](evidencias/P01/P01_B1_aws_Johnny06spider_6.png) |
+| **AWS** | Amazon Bedrock | IA gestionada | Modelo, GPU, inferencia | Prompts y datos | Millón de tokens de entrada y salida (más caché/lotes según modelo) | No / con créditos | Sí (`mx-central-1`, vía *Global Cross-region Inference*) | [Ver captura](evidencias/P01/P01_B1_aws_Johnny06spider_7.png) |
+| **Google Cloud** | Compute Engine | IaaS | Hardware, virtualización, red física, energía | SO, runtime, aplicación, datos, red lógica | Hora/segundo de instancia + GiB-mes disco + GB salida | Sí (créditos `$300 USD` / 90 días; *Always Free* `e2-micro` solo EE. UU.) | Sí (`northamerica-south1`) | [Ver captura](evidencias/P01/P01_B1_gcp_Johnny06spider_1.png) |
+| **Google Cloud** | Cloud Run | PaaS | SO, runtime, parches, escalado | Aplicación y datos | vCPU-segundo (`$0.000018 USD`) + GiB-segundo (`$0.000002 USD`) | Sí (*Always Free*: 240,000 vCPU-s y 450,000 GiB-s/mes + créditos) | Sí (`northamerica-south1`) | [Ver captura](evidencias/P01/P01_B1_gcp_Johnny06spider_2.png) |
+| **Google Cloud** | Cloud Run functions | FaaS | Ejecución, escalado a cero, disponibilidad | Solo el código de la función | Solicitudes (`$0.40 USD`/millón) + vCPU-segundo + GiB-segundo | Sí (*Always Free*: 2M req, 180,000 vCPU-s y 360,000 GiB-s/mes + créditos) | Sí (`northamerica-south1`) | [Ver captura](evidencias/P01/P01_B1_gcp_Johnny06spider_3.png) |
+| **Google Cloud** | Google Kubernetes Engine (GKE) | Contenedores gestionados | Plano de control del orquestador (y nodos en Autopilot) | Imágenes y manifiestos | Plano de control (`$0.10 USD`/clúster/h) + vCPU-hora y GiB-hora de Pods/nodos | Parcial (`$74.40 USD`/mes en créditos para 1 clúster zonal/Autopilot + créditos) | Sí (`northamerica-south1`) | [Ver captura](evidencias/P01/P01_B1_gcp_Johnny06spider_4.png) |
+| **Google Cloud** | Cloud SQL (MySQL / PostgreSQL) | BD gestionada | Instalación, parches, respaldos, réplicas | Esquema y datos | vCPU-hora (`$0.045017 USD`) + GiB-hora RAM (`$0.0076 USD`) + GB-mes almacenamiento | Sí (créditos `$300 USD` / 90 días; sin *Always Free*) | Sí (`northamerica-south1`) | [Ver captura](evidencias/P01/P01_B1_gcp_Johnny06spider_5.png) |
+| **Google Cloud** | Cloud Storage | Objetos | Durabilidad y replicación | Objetos y permisos | GiB-hora / GB-mes (`$0.000035616 USD/GiB-h` en Standard) + operaciones + GB salida | Sí (*Always Free*: 5 GB en EE. UU. + créditos `$300 USD`) | Sí (`northamerica-south1`) | [Ver captura](evidencias/P01/P01_B1_gcp_Johnny06spider_6.png) |
+| **Google Cloud** | Vertex AI | IA gestionada | Modelo, GPU/TPU, inferencia y plataforma de entrenamiento | Prompts, datos y configuración | Hora de máquina/GPU/TPU (`$0.1136926 USD/h` en `n4-standard-2`) o millón de tokens (IA generativa) | Sí (créditos `$300 USD` / 90 días; sin *Always Free*) | Sí (`northamerica-south1`) | [Ver captura](evidencias/P01/P01_B1_gcp_Johnny06spider_7.png) |
+
 **Google Cloud**
 
 | Servicio | Modelo | Administra el proveedor | Administras tú | Unidad de cobro | Capa gratuita | En México | Captura |
