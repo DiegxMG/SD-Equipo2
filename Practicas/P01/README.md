@@ -288,11 +288,11 @@ AWS     y     Google Cloude
 
 ### Mirón Xochipa Juan Antonio (Johnny06spider)
 
-| Verificación | Google Cloud | AWS |
+| Verificación | Azure | AWS |
 |---|---|---|
-| Inventario sin cómputo, red ni almacenamiento encendidos | ![P01_B3_gcp_Johnny06spider_1](evidencias/P01/P01_B3_gcp_Johnny06spider_1.png) | ![P01_B3_aws_Johnny06spider_1](evidencias/P01/P01_B3_aws_Johnny06spider_1.png) |
-| Gasto del mes 0.00 y saldo de créditos | ![P01_B3_gcp_Johnny06spider_2](evidencias/P01/P01_B3_gcp_Johnny06spider_2.png) | ![P01_B3_aws_Johnny06spider_2](evidencias/P01/P01_B3_aws_Johnny06spider_2.png) |
-| Listado de presupuestos en estado OK (8 sep) | ![P01_A2_gcp_Johnny06spider_3](evidencias/P01/P01_A2_gcp_Johnny06spider_3.png) | ![P01_A2_aws_Johnny06spider_3](evidencias/P01/P01_A2_aws_Johnny06spider_3.png) |
+| Inventario sin cómputo, red ni almacenamiento encendidos | ![P01_B3_azure_Johnny06spider_1](evidencias/P01/P01_B3_azure_Johnny06spider_1.png) | ![P01_B3_aws_Johnny06spider_1](evidencias/P01/P01_B3_aws_Johnny06spider_1.png) |
+| Gasto del mes 0.00 y saldo de créditos | ![P01_B3_azure_Johnny06spider_2](evidencias/P01/P01_B3_azure_Johnny06spider_2.png) | ![P01_B3_aws_Johnny06spider_2](evidencias/P01/P01_B3_aws_Johnny06spider_2.png) |
+| Listado de presupuestos en estado OK (8 sep) | ![P01_A2_azure_Johnny06spider_3](evidencias/P01/P01_A2_azure_Johnny06spider_3.png) | ![P01_A2_aws_Johnny06spider_3](evidencias/P01/P01_A2_aws_Johnny06spider_3.png) |
 | Recursos que existían y justificación | [COMPLETAR o «ninguno»] | [COMPLETAR o «ninguno»] |
 
 ---
