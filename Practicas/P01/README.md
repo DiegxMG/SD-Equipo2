@@ -200,8 +200,6 @@ Se revisaron 7 servicios por proveedor **sin crear ningún recurso** (asistente 
 
 ### Tabla 3. Modelos de servicio identificados
 
-### Tabla 3. Modelos de servicio identificados en la consola
-
 AWS     y     Google Cloude
 
 | Proveedor | Servicio | Modelo | Administra el proveedor | Administras tú | Unidad de cobro | Capa gratuita | En México | Evidencia |
@@ -213,9 +211,6 @@ AWS     y     Google Cloude
 | **AWS** | Amazon RDS for MySQL | BD gestionada | Instalación, parches, respaldos, réplicas | Esquema y datos | Instancia-hora (`$0.068 USD/h` en `db.t4g.medium`) + GB-mes almacenamiento gp3 + IOPS | Sí (750 h Single-AZ + 20 GB / créditos) | Sí (`mx-central-1`) | [Ver captura](evidencias/P01/P01_B1_aws_Johnny06spider_5.png) |
 | **AWS** | Amazon S3 | Objetos | Durabilidad y replicación | Objetos y permisos | GB-mes (`$0.02415 USD/GB` en S3 Standard) + solicitudes + GB salida | Sí (con créditos) | Sí (`mx-central-1`) | [Ver captura](evidencias/P01/P01_B1_aws_Johnny06spider_6.png) |
 | **AWS** | Amazon Bedrock | IA gestionada | Modelo, GPU, inferencia | Prompts y datos | Millón de tokens de entrada y salida (más caché/lotes según modelo) | No / con créditos | Sí (`mx-central-1`, vía *Global Cross-region Inference*) | [Ver captura](evidencias/P01/P01_B1_aws_Johnny06spider_7.png) |
-
-**Google Cloude**
-
 | **Google Cloud** | Compute Engine | IaaS | Hardware, virtualización, red física, energía | SO, runtime, aplicación, datos, red lógica | Hora/segundo de instancia + GiB-mes disco + GB salida | Sí (créditos `$300 USD` / 90 días; *Always Free* `e2-micro` solo EE. UU.) | Sí (`northamerica-south1`) | [Ver captura](evidencias/P01/P01_B1_gcp_Johnny06spider_1.png) |
 | **Google Cloud** | Cloud Run | PaaS | SO, runtime, parches, escalado | Aplicación y datos | vCPU-segundo (`$0.000018 USD`) + GiB-segundo (`$0.000002 USD`) | Sí (*Always Free*: 240,000 vCPU-s y 450,000 GiB-s/mes + créditos) | Sí (`northamerica-south1`) | [Ver captura](evidencias/P01/P01_B1_gcp_Johnny06spider_2.png) |
 | **Google Cloud** | Cloud Run functions | FaaS | Ejecución, escalado a cero, disponibilidad | Solo el código de la función | Solicitudes (`$0.40 USD`/millón) + vCPU-segundo + GiB-segundo | Sí (*Always Free*: 2M req, 180,000 vCPU-s y 360,000 GiB-s/mes + créditos) | Sí (`northamerica-south1`) | [Ver captura](evidencias/P01/P01_B1_gcp_Johnny06spider_3.png) |
@@ -247,6 +242,15 @@ AWS     y     Google Cloude
 | RDS / DynamoDB | BD gestionada | Instalación, parches, respaldos, réplicas | Esquema y datos | Instancia-hora + GB-mes + IOPS | [COMPLETAR] | [COMPLETAR] | [5](evidencias/P01/P01_B1_aws_DiegxMG_5.png) |
 | S3 | Almacenamiento de objetos | Durabilidad y replicación | Objetos y permisos | GB-mes + solicitudes + GB de salida | [COMPLETAR] | [COMPLETAR] | [6](evidencias/P01/P01_B1_aws_DiegxMG_6.png) |
 | Bedrock | IA gestionada | Modelo, GPU, inferencia | Prompts y datos | Por millón de tokens | [COMPLETAR] | [COMPLETAR] | [7](evidencias/P01/P01_B1_aws_DiegxMG_7.png) |
+
+#### Servicio SaaS identificado (GitHub)
+
+* **Servicio:** GitHub (modelo SaaS)
+* **Unidad de cobro:** Usuario por mes (`$0 USD` Free · `$4 USD`/usuario/mes Team · `$21 USD`/usuario/mes Enterprise)
+* **¿Por qué no aparece en la consola de AWS o Google Cloud?** Porque un SaaS entrega la aplicación final lista para el usuario bajo suscripción y abstrae por completo la infraestructura, el sistema operativo, el runtime y el código, a diferencia de las consolas de nube de infraestructura enfocadas en aprovisionar y administrar recursos técnicos.
+* **Evidencia:** [Ver captura de precios de GitHub](evidencias/P01/P01_B1_SaaS_Johnny06spider_1.png)
+
+
 
 ### SaaS (captura de precios)
 
