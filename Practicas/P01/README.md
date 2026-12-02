@@ -248,7 +248,7 @@ AWS     y     Google Cloude
 * **Servicio:** GitHub (modelo SaaS)
 * **Unidad de cobro:** Usuario por mes (`$0 USD` Free · `$4 USD`/usuario/mes Team · `$21 USD`/usuario/mes Enterprise)
 * **¿Por qué no aparece en la consola de AWS o Google Cloud?** Porque un SaaS entrega la aplicación final lista para el usuario bajo suscripción y abstrae por completo la infraestructura, el sistema operativo, el runtime y el código, a diferencia de las consolas de nube de infraestructura enfocadas en aprovisionar y administrar recursos técnicos.
-* **Evidencia:** [Ver captura de precios de GitHub](evidencias/P01/P01_B1_SaaS_Johnny06spider_1.png)
+* **Evidencia:** ![Ver captura de precios de GitHub](evidencias/P01/P01_B1_SaaS_Johnny06spider_1.png)
 
 
 
