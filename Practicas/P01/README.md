@@ -203,6 +203,7 @@ Se revisaron 7 servicios por proveedor **sin crear ningún recurso** (asistente 
 ### Tabla 3. Modelos de servicio identificados en la consola
 
 AWS
+
 | Proveedor | Servicio | Modelo | Administra el proveedor | Administras tú | Unidad de cobro | Capa gratuita | En México | Evidencia |
 | :--- | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
 | **AWS** | Amazon EC2 | IaaS | Hardware, virtualización, red física, energía | SO, runtime, aplicación, datos, red lógica | Por hora o segundo (mín. 60 s) + GB-mes disco + GB salida | Sí (con créditos) | Sí (`mx-central-1`) | [Ver captura](evidencias/P01/P01_B1_aws_Johnny06spider_1.png) |
@@ -214,6 +215,7 @@ AWS
 | **AWS** | Amazon Bedrock | IA gestionada | Modelo, GPU, inferencia | Prompts y datos | Millón de tokens de entrada y salida (más caché/lotes según modelo) | No / con créditos | Sí (`mx-central-1`, vía *Global Cross-region Inference*) | [Ver captura](evidencias/P01/P01_B1_aws_Johnny06spider_7.png) |
 
 Google Cloude
+
 | **Google Cloud** | Compute Engine | IaaS | Hardware, virtualización, red física, energía | SO, runtime, aplicación, datos, red lógica | Hora/segundo de instancia + GiB-mes disco + GB salida | Sí (créditos `$300 USD` / 90 días; *Always Free* `e2-micro` solo EE. UU.) | Sí (`northamerica-south1`) | [Ver captura](evidencias/P01/P01_B1_gcp_Johnny06spider_1.png) |
 | **Google Cloud** | Cloud Run | PaaS | SO, runtime, parches, escalado | Aplicación y datos | vCPU-segundo (`$0.000018 USD`) + GiB-segundo (`$0.000002 USD`) | Sí (*Always Free*: 240,000 vCPU-s y 450,000 GiB-s/mes + créditos) | Sí (`northamerica-south1`) | [Ver captura](evidencias/P01/P01_B1_gcp_Johnny06spider_2.png) |
 | **Google Cloud** | Cloud Run functions | FaaS | Ejecución, escalado a cero, disponibilidad | Solo el código de la función | Solicitudes (`$0.40 USD`/millón) + vCPU-segundo + GiB-segundo | Sí (*Always Free*: 2M req, 180,000 vCPU-s y 360,000 GiB-s/mes + créditos) | Sí (`northamerica-south1`) | [Ver captura](evidencias/P01/P01_B1_gcp_Johnny06spider_3.png) |
