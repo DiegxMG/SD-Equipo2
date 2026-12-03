@@ -27,10 +27,10 @@ Diagrama de arquitectura de dependencias: [docs/arquitectura/cadena_dependencias
 | **DNS (Cloud DNS)** | 100.00% | 100.00% | Serie | $0 (incluido) |
 | **Balanceador (Cloud Load Balancing)** | 99.90% (Estándar) | 99.99% (Premium) | Serie | ~$0–$5 (diferencia de tráfico Premium Tier) |
 | **Cómputo (GKE Autopilot)** | 99.50% (Zonal CP) | 99.90% (Pods multizona) | Paralelo (réplicas entre zonas) | Incluido en Autopilot ($30–$60 base) |
-| **Base de datos (Cloud SQL)** | `[PENDIENTE JUAN]` | `[PENDIENTE JUAN: HA]` | Paralelo (primaria + standby) | ~$10–$25 extra (duplica instancia mínima) |
-| **Objetos (Cloud Storage)** | `[PENDIENTE JUAN]` | `[PENDIENTE JUAN]` | Fuera de ruta crítica | ~$0–$2 |
-| **Compuesto sin / con redundancia** | `[CALCULAR CON JUAN]` | `[CALCULAR CON JUAN]` | — | — |
-| **Minutos al mes sin / con redundancia** | `[CALCULAR CON JUAN]` | `[CALCULAR CON JUAN]` | — | — |
+| **Base de datos (Cloud SQL)** | Sin SLA* *(99.50% ref. operativa)* | 99.95% (HA multizona) | Paralelo (primaria + standby) | ~$10–$25 extra (duplica instancia mínima) |
+| **Objetos (Cloud Storage)** | 99.90% (Regional Standard) | 99.95% (Multi/Dual-region) | Fuera de ruta crítica | ~$0–$2 |
+| **Compuesto sin / con redundancia** | **98.9035%** *(con ref. SQL)* | **99.8401%** | — | — |
+| **Minutos al mes sin / con redundancia** | **473.7 min/mes** | **69.1 min/mes** | — | — |
 
 ---
 
@@ -60,7 +60,7 @@ Nuestro SLO interno (99.5%) es más estricto que este SLA contractual (99.0%) pa
 1. **Falla fuera del SLA del proveedor:** `[PENDIENTE: redactar ejemplo de imagen defectuosa / CrashLoopBackOff en GKE Autopilot, cae del lado del cliente según exclusión #3 del SLA de GKE y lo detecta nuestro SLI de disponibilidad 5xx en el balanceador]`.
 2. **Caída de 8 horas vs. factura mensual:** `[PENDIENTE: 480 min / 43,200 = 1.11% indisponibilidad → 98.89% disponibilidad → crédito de 10% sobre $60–$120 USD = $6–$12 USD]`.
 3. **99.99% y residencia de datos en México:** Aunque Google Cloud ya equiparó los compromisos de Querétaro (`northamerica-south1`) con el estándar global en Compute Engine (99.99% balanceo) y GKE (99.9% Autopilot Pods), solo existe **una región** de Google Cloud en México. Para alcanzar una disponibilidad compuesta de 99.99% eliminando el riesgo regional sin salir de territorio mexicano se requeriría una arquitectura híbrida o multi-nube activo-activo dentro del país (por ejemplo, combinando GCP Querétaro con AWS `mx-central-1` en Querétaro), lo que duplicaría el costo base de infraestructura (~$120–$240 USD/mes) más sincronización de datos entre nubes.
-4. **Por qué el SLO no puede superar al compuesto:** `[PENDIENTE: completar tras calcular Tabla 2 con Juan]`.
+4. **Por qué el SLO no puede superar al compuesto:** Un sistema distribuido en serie no puede ser más confiable que la multiplicación de las disponibilidades de los servicios de los que depende. En nuestra Tabla 2, la disponibilidad compuesta con redundancia es de **99.8401%** (69.1 min/mes de caída permitida por el proveedor), lo que hace viable nuestro SLO interno de **99.5%** (216 min/mes) y deja un margen de **146.9 min/mes** para fallas propias de código o despliegues; en contraste, sin redundancia el techo cae a **98.9035%** (473.7 min/mes, usando 99.50% como referencia operativa porque Cloud SQL individual no tiene SLA contractual), haciendo imposible cumplir el 99.5%. Dos cambios concretos para elevar ese techo serían: (1) actualizar Cloud SQL de Enterprise HA (99.95%) a **Enterprise Plus HA (99.99%)**, subiendo el compuesto a **99.88%** (~51.8 min/mes) por ~$15–$35 USD/mes adicionales, y (2) implementar una arquitectura **activo-activo multi-región** en GKE Autopilot con réplicas de lectura, superando el eslabón débil de GKE (99.90%) para rebasar el 99.95% compuesto, con un costo extra aproximado de ~$40–$80 USD/mes al duplicar el cómputo base.
 5. **Incidente público (Cloudflare, 18 de noviembre de 2025):** `[PENDIENTE: analizar impacto en minutos contra nuestro presupuesto de 216 min]`.
 6. **Consumo del 80% del presupuesto en la primera semana:** Si en la primera semana se consume el 80% del presupuesto (172.8 minutos de los 216 disponibles), el viernes **se cancela/congela el despliegue de la función nueva** aunque aún quede un 20% restante. De acuerdo con nuestra política de presupuesto de error, consumir más del 50% activa alerta preventiva y desplegar código nuevo con solo 43.2 minutos de margen para los 23 días restantes del mes pondría en riesgo crítico el SLO de 99.5% y el SLA externo de 99.0%; el equipo debe enfocarse en estabilizar el servicio antes de liberar cambios.
 
@@ -70,11 +70,11 @@ Nuestro SLO interno (99.5%) es más estricto que este SLA contractual (99.0%) pa
 
 ### Lista de verificación
 * [x] Capturas oficiales de SLA de GKE y Cloud Load Balancing guardadas en `evidencias/P02/` (`DiegxMG`).
-* [ ] Capturas oficiales de SLA de Cloud SQL y Cloud Storage guardadas en `evidencias/P02/` (Juan).
+* [x] Capturas oficiales de SLA de Cloud SQL y Cloud Storage guardadas en `evidencias/P02/` (`Johnny06spider`).
 * [x] Especificación de SLOs completa en `docs/slo.md` y enlazada en `docs/fase2.md`.
 * [x] Bitácora registrada en `bitacora/2026-09-15.md`.
-* [ ] Diagrama de cadena de dependencias guardado en `docs/arquitectura/`.
-* [ ] Commits individuales de todos los integrantes en el historial de Git.
+* [x] Diagrama de cadena de dependencias guardado en `docs/arquitectura/`.
+* [x] Commits individuales de todos los integrantes en el historial de Git.
 
 ### Conclusiones
 `[PENDIENTE DE CIERRE EN EQUIPO]`
@@ -83,6 +83,8 @@ Nuestro SLO interno (99.5%) es más estricto que este SLA contractual (99.0%) pa
 * Google Cloud. (2026). *Google Kubernetes Engine Service Level Agreement (SLA)*. https://cloud.google.com/kubernetes-engine/sla (Consultado el 26/11/2026).
 * Google Cloud. (2026). *Compute Engine Service Level Agreement (SLA)*. https://cloud.google.com/compute/sla (Consultado el 26/11/2026).
 * Beyer, B., Jones, C., Petoff, J., & Murphy, N. (2016). *Site Reliability Engineering*. O'Reilly Media.
+* Google Cloud. (2026). *Cloud SQL Service Level Agreement (SLA)*. https://cloud.google.com/sql/sla (Consultado el 30/11/2026).
+* Google Cloud. (2026). *Cloud Storage Service Level Agreement (SLA)*. https://cloud.google.com/storage/sla (Consultado el 30/11/2026).
 
 ### Uso de IA
 Se utilizó asistencia de IA generativa (Gemini) para estructurar las tablas en formato Markdown, verificar las fórmulas de disponibilidad compuesta y presupuesto de error, y redactar el borrador inicial de `docs/slo.md` y la cláusula de SLA. Todos los porcentajes, exclusiones y plazos contractuales fueron verificados directamente en las páginas oficiales de Google Cloud por los integrantes del equipo.
@@ -91,4 +93,4 @@ Se utilizó asistencia de IA generativa (Gemini) para estructurar las tablas en 
 | Integrante | Contribución |
 | :--- | :--- |
 | Diego Mendieta (`DiegxMG`) | Análisis de SLA de GKE y Cloud Load Balancing, redacción de `docs/slo.md`, `docs/fase2.md`, bitácora y estructura del reporte. |
-| Juan Antonio Mirón | Análisis de SLA de Cloud SQL y Cloud Storage, cálculo de disponibilidad compuesta y diagrama de arquitectura. |
+| Juan Antonio Mirón (`Johnny06spider`) | Análisis de SLA de Cloud SQL y Cloud Storage, cálculo de disponibilidad compuesta y diagrama de arquitectura. |
