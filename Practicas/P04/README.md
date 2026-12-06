@@ -47,18 +47,19 @@
 ### 1B. Azure y OCI — Juan
 
 <!-- INICIO JUAN: ACTIVIDAD 1 -->
+
 | Categoría | Azure: servicio, precio y diferenciador | OCI: servicio, precio y diferenciador |
 |---|---|---|
-| VMs de propósito general | [JUAN] | [JUAN] |
-| Funciones serverless | [JUAN] | [JUAN] |
-| Almacenamiento de objetos | [JUAN] | [JUAN] |
-| BD relacional gestionada | [JUAN] | [JUAN] |
-| BD NoSQL | [JUAN] | [JUAN] |
-| Kubernetes gestionado | [JUAN] | [JUAN] |
-| CDN | [JUAN] | [JUAN] |
-| DNS gestionado | [JUAN] | [JUAN] |
-| API de IA generativa | [JUAN] | [JUAN] |
-| Monitoreo y observabilidad | [JUAN] | [JUAN] |
+| VMs de propósito general | **Virtual Machines** (`D2s v5`): 0.106/h en `Mexico Central`, Linux bajo demanda (Azure Pricing Calculator). Integración nativa con ecosistemas Microsoft y ahorro de licencias con *Azure Hybrid Benefit*. | **Compute** (`VM.Standard.E4.Flex` / `E5.Flex`): cobro modular por OCPU (≈0.025–0.030/OCPU-h en x86) y RAM (≈0.0015/GB-h). Formas flexibles (*Flexible Shapes*) con precios uniformes en todas las regiones. |
+| Funciones serverless | **Azure Functions** (plan Consumption): 1 M de ejecuciones y 400,000 GB-s gratis al mes; después 0.20/M de ejecuciones más cómputo. Integración directa con eventos de Azure, GitHub y .NET. | **OCI Functions**: 2 M de invocaciones y 400,000 GB-s gratis al mes; después 0.20/M de invocaciones más cómputo. Basado en el proyecto abierto *Fn Project* (contenedores Docker, menor dependencia del proveedor). |
+| Almacenamiento de objetos | **Blob Storage** (Hot, LRS): ≈0.0229/GB-mes en `Mexico Central` (Azure Pricing Calculator) más operaciones. Niveles de acceso (Hot, Cool, Cold, Archive) e integración directa con Azure Data Lake Gen2. | **Object Storage** Standard: ≈0.0255/GB-mes (tarifa global uniforme) más solicitudes. Incluye **10 TB/mes de salida gratuita a internet** y *Auto-Tiering* automático. |
+| BD relacional gestionada | **Azure Database for PostgreSQL** (Flexible Server) / **Azure SQL**: cobro por vCore, disco y respaldos (ej. `B2afsv2` desde 57.82/mes en `Mexico Central`). Fuerte integración con SQL Server y Microsoft Entra ID. | **Autonomous Database** / **HeatWave MySQL**: cobro por ECPU/OCPU y almacenamiento. Base de datos autónoma con parcheo, escalado y optimización de consultas automatizados. |
+| BD NoSQL | **Azure Cosmos DB**: cobro por Unidades de Solicitud (RU/s) o modo serverless y almacenamiento; nivel gratuito de 1,000 RU/s y 25 GB. Multimodelo (NoSQL, MongoDB, Cassandra) con replicación global llave en mano. | **OCI NoSQL Database Cloud Service**: cobro por unidades de lectura/escritura (o bajo demanda) y almacenamiento (0.25/GB-mes). Latencia predecible de milisegundos con modelos clave-valor, documental y columnar. |
+| Kubernetes gestionado | **AKS (Azure Kubernetes Service)**: plano de control gratuito en nivel *Free* (0.10/clúster-hora en *Standard* con SLA respaldado) más nodos. Integración nativa con Entra ID y GitHub Actions. | **OKE (Container Engine for Kubernetes)**: plano de control gratuito en clústeres básicos (0.10/clúster-hora en *Enhanced*) más nodos. Soporta nodos virtuales (*serverless*) y formas de cómputo flexibles. |
+| CDN | **Azure Front Door** (Standard/Premium): tarifa base mensual (desde ≈35/mes en Standard) más transferencia y solicitudes. Combina CDN, balanceo global de capa 7 y WAF en un mismo servicio. | **OCI Edge Services** (integración con Cloudflare/Akamai): no opera una CDN tradicional propia, sino integraciones directas con socios y WAF/DNS perimetral; sus 10 TB/mes de egress gratuito abaratan conectar una CDN externa. |
+| DNS gestionado | **Azure DNS**: 0.50/zona-mes (primeras 25) y 0.40/M de consultas (primeros 1,000 M). Red anycast global integrada con zonas privadas de VNet y Azure Traffic Manager. | **OCI DNS**: cobro por volumen de consultas (≈0.85/M) con gestión avanzada de tráfico (*Traffic Management Steering*). Respaldado por la red global anycast heredada de Dyn. |
+| API de IA generativa | **Microsoft Foundry / Azure OpenAI Service**: cobro por millón de tokens (entrada/salida) o capacidad aprovisionada según modelo. Acceso empresarial con cumplimiento corporativo a modelos de OpenAI y catálogo de terceros. | **OCI Generative AI**: cobro por tokens bajo demanda o clústeres dedicados por hora. Modelos de Cohere y Meta Llama con opción de clústeres dedicados sin compartir infraestructura. |
+| Monitoreo y observabilidad | **Azure Monitor y Log Analytics**: cobro por GB de logs ingeridos (primeros 5 GB/mes gratis), métricas y alertas. Correlación de aplicaciones con Application Insights y soporte para Prometheus gestionado. | **OCI Monitoring y Logging**: asignación gratuita mensual de 500 M de puntos de métricas y 10 GB de logs; cobro por excedente. Integrado de forma nativa en toda la tenencia con bajo costo de ingesta. |
 <!-- FIN JUAN: ACTIVIDAD 1 -->
 
 ### 1C. Mejor opción
@@ -67,16 +68,16 @@ La columna preliminar compara solo GCP y AWS según las necesidades del equipo. 
 
 | Categoría | Preliminar (GCP/AWS) | Criterio | Final entre los 4 (Juan) |
 |---|---|---|---|
-| VMs | GCP | Menor precio de referencia; confirmar con la misma región y configuración | [JUAN] |
-| Serverless | AWS | Menor tarifa por solicitud; GCP incluye más invocaciones gratis y falta comparar el cómputo | [JUAN] |
-| Objetos | GCP | Menor tarifa de referencia por capacidad | [JUAN] |
-| BD relacional | AWS | Más opciones de motores | [JUAN] |
-| BD NoSQL | GCP | Firestore ya forma parte del diseño del acortador | [JUAN] |
-| Kubernetes | GCP | Autopilot y crédito mensual de GKE; el equipo ya tiene sus manifiestos para GKE | [JUAN] |
-| CDN | AWS | Capa gratuita y funciones en el borde | [JUAN] |
-| DNS | GCP | Menor precio por zona | [JUAN] |
-| IA generativa | GCP | Acceso a Gemini; la elección depende del modelo requerido | [JUAN] |
-| Monitoreo | GCP | El diseño del acortador ya contempla Cloud Monitoring y PromQL | [JUAN] |
+| VMs | GCP | Menor precio de referencia; confirmar con la misma región y configuración | **OCI** por precio modular y formas flexibles (**GCP** entre los tres cotizados en Querétaro por menor costo de instancia) |
+| Serverless | AWS | Menor tarifa por solicitud; GCP incluye más invocaciones gratis y falta comparar el cómputo | **OCI** (combina 2 M de invocaciones gratis con 0.20/M y base abierta; **GCP** si se prioriza integración con nuestro proyecto) |
+| Objetos | GCP | Menor tarifa de referencia por capacidad | **OCI** cuando hay tráfico saliente alto (10 TB/mes gratis); **Azure / GCP** por menor tarifa base por GB en almacenamiento regional |
+| BD relacional | AWS | Más opciones de motores | **AWS** por mayor variedad de motores (**Azure** como alternativa más económica en nuestra cotización de PostgreSQL en Querétaro) |
+| BD NoSQL | GCP | Firestore ya forma parte del diseño del acortador | **GCP** (se mantiene Firestore por sincronización en tiempo real e integración con el acortador; Cosmos DB destaca solo si se requiere escala multimodelo global) |
+| Kubernetes | GCP | Autopilot y crédito mensual de GKE; el equipo ya tiene sus manifiestos para GKE | **GCP** (se mantiene GKE por Autopilot y el crédito mensual; AKS y OKE son fuertes alternativas si se busca plano de control gratuito básico) |
+| CDN | AWS | Capa gratuita y funciones en el borde | **AWS** (se mantiene CloudFront por su capa gratuita permanente de 1 TB/mes, frente al costo fijo base de Azure Front Door y la ausencia de CDN propia en OCI) |
+| DNS | GCP | Menor precio por zona | **GCP** (se mantiene Cloud DNS por menor tarifa por zona de 0.20/mes frente a 0.50/mes en AWS y Azure) |
+| IA generativa | GCP | Acceso a Gemini; la elección depende del modelo requerido | **GCP / Azure** según el modelo (GCP para Gemini y nuestro proyecto; Azure si se requieren modelos OpenAI con respaldo empresarial) |
+| Monitoreo | GCP | El diseño del acortador ya contempla Cloud Monitoring y PromQL | **GCP** (se mantiene por los 50 GiB de logs gratis y compatibilidad PromQL ya prevista en el proyecto, seguido de OCI por su cuota de métricas) |
 
 ### Preguntas
 
@@ -221,30 +222,43 @@ Además de que el servicio esté disponible, Oracle ofrece compromisos de capaci
 ## 3.2 Mirón Xochipa Juan Antonio
 
 <!-- INICIO JUAN: ACTIVIDAD 3 (respuestas propias) -->
+
 ### SLA oficiales de VM (dos proveedores)
 
-| Alcance | Proveedor 1: [JUAN] | Proveedor 2: [JUAN] |
+| Alcance | Proveedor 1: Azure (Virtual Machines) | Proveedor 2: OCI (Compute) |
 |---|---|---|
-| Una instancia | [JUAN] | [JUAN] |
-| Varias zonas | [JUAN] | [JUAN] |
+| Una instancia | **95 %** (Standard HDD), **99.5 %** (Standard SSD) y **99.9 %** (Premium SSD o Ultra Disk en todos los discos) | **99.95 %** (conectividad de instancia individual) |
+| Varias zonas | **99.99 %** (al menos dos VM en dos o más Zonas de Disponibilidad de la misma región; 99.95 % en Availability Set) | **99.99 %** (al menos dos instancias distribuidas en distintos Dominios de Disponibilidad o de Fallo) |
 
 ### Cálculos
 
+Base de cálculo: año de 365 días (8,760 h = 525,600 min) y mes de 30 días (720 h = 43,200 min). Fórmula: $\text{inactividad} = (1 - \text{SLA}/100) \times \text{minutos del periodo}$.
+
 | SLA | Disponibilidad anual | Inactividad máx./año | Inactividad máx./mes |
-|---|---|---|---|
-| 99 % | [JUAN] | [JUAN] | [JUAN] |
-| 99.9 % | [JUAN] | [JUAN] | [JUAN] |
-| 99.95 % | [JUAN] | [JUAN] | [JUAN] |
-| 99.99 % | [JUAN] | [JUAN] | [JUAN] |
-| 99.999 % | [JUAN] | [JUAN] | [JUAN] |
+|---|---:|---:|---:|
+| 99 % | 8,672.40 h | 5,256.00 min (87.60 h) | 432.00 min (7.20 h) |
+| 99.9 % | 8,751.24 h | 525.60 min (8.76 h) | 43.20 min |
+| 99.95 % | 8,755.62 h | 262.80 min (4.38 h) | 21.60 min |
+| 99.99 % | 8,759.12 h | 52.56 min (0.876 h) | 4.32 min |
+| 99.999 % | 8,759.91 h | 5.26 min | 0.43 min (25.92 s) |
 
-**a)** [Respuesta de Juan; verificar el SLA de Azure por tipo de disco en el documento oficial vigente]
+**a) ¿Por qué Azure ofrece 95 % para una VM con HDD y 99.99 % en varias zonas?**  
+En el SLA oficial vigente de *Azure Virtual Machines*, el nivel garantizado para una **instancia única** depende directamente de la clase de disco utilizada para el sistema operativo y los datos: **95 %** con *Standard HDD*, **99.5 %** con *Standard SSD* y **99.9 %** con *Premium SSD* o *Ultra Disk*. El 95 % refleja un doble riesgo: el disco mecánico tiene mayor tasa de fallo/latencia y una sola VM constituye un punto único de fallo frente a mantenimiento o caída del servidor físico. En contraste, el **99.99 %** exige eliminar ese punto único desplegando **al menos dos VM en dos o más Zonas de Disponibilidad** (centros de datos independientes en energía, red y enfriamiento dentro de la misma región). Para que la aplicación realmente alcance ese nivel, además de las VM multizona se requiere un balanceador con redundancia de zona (*Azure Load Balancer Standard* o *Application Gateway v2*), aplicaciones sin estado (*stateless*), una base de datos con alta disponibilidad multizona y pruebas periódicas de conmutación (*failover*), recordando que cualquier componente en serie reduce la disponibilidad compuesta total.
 
-**b)** [Respuesta de Juan]
+**b) Pérdida potencial con 10,000 USD por hora**  
+- Con **99.9 %**: $8.76\text{ h/año} \times 10,000\text{ USD/h} =$ **87,600 USD/año** en el peor caso permitido.
+- Con **99.99 %**: $0.876\text{ h/año} \times 10,000\text{ USD/h} =$ **8,760 USD/año**.
+- **Pérdida potencial evitada:** $87,600 - 8,760 =$ **78,840 USD/año**.
 
-**c)** [Respuesta de Juan]
+Invertir en una arquitectura de 99.99 % se justifica financieramente cuando el **costo anual incremental** (instancias adicionales, balanceo redundante, base de datos HA y operación) es menor que los **78,840 USD** de exposición anual, considerando además el daño reputacional. Conviene recordar que el SLA no funciona como un seguro: los créditos otorgados por incumplimiento se limitan a un porcentaje de la factura del recurso afectado y no compensan las pérdidas comerciales del negocio.
 
-**d)** [Respuesta de Juan]
+**c) Incidente de CrowdStrike de julio de 2024**  
+La interrupción global del 19 de julio de 2024 **no fue causada por una falla en la infraestructura de Microsoft Azure**. Su origen fue una actualización defectuosa de contenido (*Channel File 291*) del sensor de seguridad *CrowdStrike Falcon*, que al recibir un campo inesperado provocó una lectura de memoria fuera de límites a nivel de kernel y bloqueó millones de equipos Windows con pantalla azul (BSOD). Microsoft estimó alrededor de **8.5 millones de dispositivos afectados** (menos del 1 % del parque de Windows); aunque entre el 18 y 19 de julio también ocurrió una incidencia en la región *Central US* de Azure por un cambio de configuración, fue un evento independiente.  
+**Lecciones de arquitectura resiliente:** tener múltiples zonas o incluso varias nubes no evita una caída masiva si todos los servidores ejecutan el mismo agente y reciben la misma actualización simultáneamente (falla correlacionada). Es indispensable aplicar despliegues graduales por anillos (*canary* y anillos escalonados), validar actualizaciones en entornos de prueba, aislar agentes críticos y contar con procedimientos probados de recuperación cuando el sistema operativo no logra arrancar.
+
+**d) SLA de rendimiento en OCI**  
+A diferencia de los contratos enfocados únicamente en conectividad, Oracle Cloud Infrastructure estructura garantías de **disponibilidad**, **capacidad de administración** (control plane/API) y **rendimiento** en servicios específicos como *Block Volume* y redes. Un SLA de rendimiento implica que el servicio puede incumplir el contrato aunque siga «en línea» si opera de forma sostenida por debajo de las métricas comprometidas (por ejemplo, IOPS o ancho de banda), otorgando créditos de servicio ante esa degradación.  
+**Ejemplo práctico:** una cadena de tiendas minoristas durante el Buen Fin cuya base de datos de inventario y punto de venta corre sobre volúmenes de bloque. Si los discos siguen respondiendo (100 % disponibles) pero sus IOPS caen a una fracción de lo contratado, cada consulta de precio o cobro en caja tarda decenas de segundos, generando filas y pérdida de ventas; bajo un SLA solo de disponibilidad no habría reclamo posible, mientras que un SLA de rendimiento reconoce esa degradación operativa.
 <!-- FIN JUAN: ACTIVIDAD 3 -->
 
 ### Verificación de la tabla de SLA de la guía
@@ -324,29 +338,32 @@ En nuestro acortador, la distancia también cuenta para la redirección. El READ
 Empresa mexicana de retail con 200 empleados.
 
 <!-- INICIO JUAN: ACTIVIDAD 5A -->
+
 ### Asignación de las 7 R
 
 Se asigna una R a cada componente. No es obligatorio usar las siete.
 
 | Componente | R elegida | Destino propuesto | Herramienta | Justificación |
 |---|---|---|---|---|
-| Apache con PHP/Laravel (50,000 visitas/día) | [JUAN] | [JUAN] | [JUAN] | [JUAN] |
-| MySQL 5.7, 100 GB | [JUAN] | [JUAN] | [JUAN] | [JUAN; revisar el fin de soporte de la versión] |
-| Archivos, 2 TB | [JUAN] | [JUAN] | [JUAN] | [JUAN] |
-| Exchange Server | [JUAN] | [JUAN] | [JUAN] | [JUAN] |
-| Inventario en Visual Basic 6 | [JUAN] | [JUAN] | [JUAN] | [JUAN] |
+| Apache con PHP/Laravel (50,000 visitas/día) | **Replatform** | **Azure App Service** (Linux, 2 instancias con autoescalado) | Azure App Service Migration Assistant / GitHub Actions | Permite ejecutar PHP/Laravel sin administrar el servidor web ni el sistema operativo, absorbiendo picos de tráfico (~50,000 visitas/día) con escalado automático y sin reescribir el código. |
+| MySQL 5.7, 100 GB | **Replatform** | **Azure Database for MySQL – Flexible Server** (MySQL 8.0/8.4, HA) | Azure Database Migration Service (DMS) / `mysqldump` | MySQL 5.7 alcanzó su **fin de soporte (EOL) en octubre de 2023** y ya no recibe parches de seguridad. Migrar a servicio gestionado en versión 8.x resuelve la obsolescencia, automatiza respaldos y aporta alta disponibilidad. |
+| Archivos, 2 TB | **Replatform** | **Azure Files** (Standard, nivel Hot, LRS/ZRS) | AzCopy / Azure File Sync | Mantiene el acceso mediante protocolo SMB (carpetas compartidas familiares para los 200 empleados) con durabilidad gestionada en la nube y sin administrar discos ni servidores de archivos físicos. |
+| Exchange Server | **Repurchase** | **Microsoft 365 / Exchange Online** (Plan 1 o Business Basic) | Exchange Hybrid / Herramientas nativas de migración de Microsoft 365 | Operar Exchange local implica alta carga de parcheo y riesgo de seguridad. Sustituirlo por SaaS elimina la administración de servidores de correo y ofrece integración directa con identidades de la empresa. |
+| Inventario en Visual Basic 6 | **Retain** | Mantener temporalmente en servidor local aislado (*on-premises*) | N/A (aislamiento en VLAN y respaldo diario mientras se planifica reemplazo) | Visual Basic 6 carece de soporte oficial desde 2008 y presenta fuertes dependencias del entorno Windows heredado. Migrarlo tal cual a la nube trasladaría deuda técnica y riesgos de seguridad; conviene retenerlo aislado a corto plazo mientras se evalúa su reemplazo (*Repurchase*) por un ERP moderno. |
 
 Referencia de las 7 R: Rehost, Replatform, Refactor, Repurchase, Retire, Retain y Relocate.
 
 ### Proveedor recomendado
 
-**Proveedor:** [JUAN]
+**Proveedor:** Microsoft Azure (`Mexico Central`, Querétaro)
 
 | Criterio (mínimo 3) | Argumento y fuente |
 |---|---|
-| [JUAN] | [JUAN] |
-| [JUAN] | [JUAN] |
-| [JUAN] | [JUAN] |
+| **Integración nativa con el ecosistema Microsoft** | La empresa ya opera Exchange Server y aplicaciones Windows; Azure ofrece identidad unificada con Microsoft Entra ID y migración directa hacia Microsoft 365 / Exchange Online sin conectores de terceros (Microsoft Learn, 2026). |
+| **Baja latencia y presencia local en México** | La región `Mexico Central` en Querétaro ofrece Zonas de Disponibilidad y redujo la latencia en nuestras mediciones a **21 ms** (73.8 % menos frente a `East US`), clave para el portal de retail y el acceso diario de los 200 empleados a archivos y correo (Microsoft Azure, 2026). |
+| **Costo competitivo en servicios gestionados** | En nuestra cotización de la Actividad 2 en Querétaro, Azure resultó el proveedor más económico (**207.42 USD/mes**, 17.21 % menos que AWS), destacando especialmente en bases de datos gestionadas y transferencia de salida (Azure Pricing Calculator, 2026). |
+| **Facilidad de migración por fases** | Herramientas nativas como *Azure Migrate*, *Azure Database Migration Service* y *Azure File Sync* permiten migrar la base de datos y los 2 TB de archivos con mínima interrupción operativa (Microsoft Learn, 2026). |
+
 
 ### Costo mensual aproximado
 
@@ -363,8 +380,10 @@ Captura: `evidencias/A5_calculadora.png` [PENDIENTE]
 
 | Riesgo | Impacto | Mitigación |
 |---|---|---|
-| [JUAN] | [JUAN] | [JUAN] |
-| [JUAN] | [JUAN] | [JUAN] |
+| **Incompatibilidad al actualizar MySQL 5.7 a 8.x** (consultas obsoletas, modos SQL o codificación en Laravel) | Alto — caída del sitio web o errores en pedidos durante la salida a producción. | Ejecutar una migración de prueba en un entorno *staging*, validar compatibilidad con *MySQL Shell Upgrade Checker* y correr pruebas funcionales antes del corte. |
+| **Interrupción del correo y acceso a los 2 TB de archivos durante la transferencia** | Alto — pérdida de productividad de los 200 empleados y retrasos en atención a clientes. | Migrar buzones por lotes con configuración híbrida en Exchange y usar *Azure File Sync* para sincronizar los 2 TB en segundo plano antes del cambio final en horario nocturno. |
+| **Obsolescencia y fallo del sistema de inventario en Visual Basic 6** | Crítico — paro en el control de existencias al no existir soporte del fabricante. | Mantener el servidor aislado sin exposición a internet, automatizar respaldos diarios en la nube (Azure Backup) y definir un plan a 6–12 meses para sustituirlo por un sistema moderno. |
+| **Desviación de costos por tráfico inesperado o licenciamiento** | Medio — exceso en el presupuesto mensual de TI. | Configurar presupuestos y alertas en *Azure Cost Management* (50 %, 80 % y 100 %), activar reglas con tope de autoescalado en App Service y evaluar reservas a 1 año tras 3 meses de operación estable. |
 <!-- FIN JUAN: ACTIVIDAD 5A -->
 
 ## 5B. Ensayo integrador
