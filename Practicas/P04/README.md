@@ -94,16 +94,16 @@ La columna preliminar compara solo GCP y AWS según las necesidades del equipo. 
 
 730 h/mes, Linux, precios bajo demanda, USD sin impuestos y sin descontar créditos. Los puntos marcados como supuesto no vienen en la guía. Se deben aplicar igual a las tres nubes.
 
-| Componente | Google Cloud | AWS |
-|---|---|---|
-| Región | `northamerica-south1` | `mx-central-1` |
-| VM, 2 vCPU y 8 GB | `e2-standard-2` | `m6i.large` |
-| Disco SSD, 50 GB | Persistent Disk balanceado | EBS gp3 |
-| Objetos, 100 GB | Cloud Storage Standard regional | S3 Standard |
-| BD PostgreSQL, 2 vCPU, 4 GB, 20 GB SSD | Cloud SQL Enterprise, 2 vCPU/4 GB, una zona | RDS `db.t4g.medium`, Single-AZ, gp3 |
-| Salida a internet | 500 GB en total | 500 GB en total |
-| Balanceador | Application Load Balancer externo, 1 regla de reenvío | 1 Application Load Balancer |
-| Supuestos | 500 GB procesados; 100,000 solicitudes a objetos | LCU calculadas para 500 GB/mes; 100,000 solicitudes a objetos |
+| Componente | Google Cloud | AWS | Azure |
+|---|---|---|---|
+| Región | `northamerica-south1` | `mx-central-1` | `Mexico Central` |
+| VM, 2 vCPU y 8 GB | `e2-standard-2` | `m6i.large` | `D2s v5` + 1 IPv4 pública `Standard (ARM)` |
+| Disco SSD, 50 GB | Persistent Disk balanceado | EBS gp3 | Managed Disk `Standard SSD` LRS, `E6: 64 GiB` |
+| Objetos, 100 GB | Cloud Storage Standard regional | S3 Standard | Storage Accounts (Block Blob, GPv2, Hot, LRS) |
+| BD PostgreSQL, 2 vCPU, 4 GB, 20 GB SSD | Cloud SQL Enterprise, 2 vCPU/4 GB, una zona | RDS `db.t4g.medium`, Single-AZ, gp3 | PostgreSQL Flexible Server `B2afsv2` (Burstable), una zona, 20 GiB Premium SSD |
+| Salida a internet | 500 GB en total | 500 GB en total | 500 GB en total (Bandwidth, Internet Egress) |
+| Balanceador | Application Load Balancer externo, 1 regla de reenvío | 1 Application Load Balancer | Application Gateway `Basic V2` |
+| Supuestos | 500 GB procesados; 100,000 solicitudes a objetos | LCU calculadas para 500 GB/mes; 100,000 solicitudes a objetos | 1 Capacity Unit (cubre 500 GB/mes); 100,000 solicitudes (50k escritura, 50k lectura); disco de 64 GiB por escalón mínimo en Azure |
 
 - No sumen dos veces los 500 GB de salida: el procesamiento del balanceador y la transferencia a internet pueden ser cargos distintos.
 - Incluyan los cargos de IPv4 pública cuando correspondan y anótenlos junto a la VM o el balanceador.
@@ -112,15 +112,17 @@ La columna preliminar compara solo GCP y AWS según las necesidades del equipo. 
 
 ### Resultados
 
+### Resultados
+
 | Componente (USD/mes) | GCP (Diego) | AWS (Diego) | Azure (Juan) |
 |---|---:|---:|---:|
-| VM, disco incluido | 58.77 | 81.43 | [JUAN] |
-| Almacenamiento de objetos | 5.08 | 2.70 | [JUAN] |
-| BD gestionada | 97.74 | 93.67 | [JUAN] |
-| Salida de 500 GB | 55.76 | 45.00 | [JUAN] |
-| Balanceador | 23.95 | 27.75 | [JUAN] |
-| **TOTAL MENSUAL** | **241.30** | **250.55** | **[JUAN]** |
-| **TOTAL ANUAL (×12)** | **2,895.60** | **3,006.60** | **[JUAN]** |
+| VM, disco incluido | 58.77 | 81.43 | 86.31 |
+| Almacenamiento de objetos | 5.08 | 2.70 | 2.58 |
+| BD gestionada | 97.74 | 93.67 | 60.35 |
+| Salida de 500 GB | 55.76 | 45.00 | 34.80 |
+| Balanceador | 23.95 | 27.75 | 23.38 |
+| **TOTAL MENSUAL** | **241.30** | **250.55** | **207.42** |
+| **TOTAL ANUAL (×12)** | **2,895.60** | **3,006.60** | **2,489.04** |
 
 **Notas sobre las cotizaciones (730 h/mes, bajo demanda):**
 
@@ -132,6 +134,9 @@ La columna preliminar compara solo GCP y AWS según las necesidades del equipo. 
 - **Operaciones de objetos:** la captura de GCP corresponde a **500,000** operaciones Class A y 500,000 Class B; AWS se cotizó con 50,000 de cada grupo. Falta igualarlas.
 - **Anualización:** los totales son mensual × 12. La calculadora de GCP muestra 2,895.57 por redondeo.
 - Mientras no se igualen las configuraciones de GCP, la diferencia entre proveedores es **preliminar**.
+- - **IPv4 y disco en Azure:** 86.31 = VM `D2s v5` 77.38 + Managed Disk `Standard SSD E6` (64 GiB, tamaño mínimo superior a 50 GB) 5.28 + una IPv4 pública `Standard (ARM)` 3.65.
+- **Base de datos y objetos en Azure:** `B2afsv2` es de rendimiento ampliable (*Burstable*), equivalente a `db.t4g.medium` en AWS; el almacenamiento de objetos (2.58) incluye 100 GB en nivel Hot LRS (2.29) más 50,000 operaciones de escritura y 50,000 de lectura.
+- **Anualización en Azure:** 207.42 × 12 = 2,489.04 (la calculadora muestra 2,489.03 por redondeo).
 
 ### Evidencias
 
@@ -139,7 +144,7 @@ La columna preliminar compara solo GCP y AWS según las necesidades del equipo. 
 |---|---|---|
 | [Google Cloud](https://cloud.google.com/products/calculator) | [Cotización GCP](evidencias/P04/A2_gcp.png) | Diego |
 | [AWS](https://calculator.aws/) | [Cotización AWS](evidencias/P04/A2_aws.png) | Diego |
-| [Azure](https://azure.microsoft.com/pricing/calculator/) | `evidencias/P04/A2_azure.png` [PENDIENTE] | Juan |
+| [Azure](https://azure.microsoft.com/pricing/calculator/) | [Cotización Azure](evidencias/P04/A2_azure.png) | Juan |
 
 ### Ahorro y compromiso a 1 año — Juan, con los datos de ambos
 
@@ -260,16 +265,16 @@ Además de que el servicio esté disponible, Oracle ofrece compromisos de capaci
 |---|---|---|---|
 | GCP | `northamerica-south1`, Querétaro | [Cotización GCP](evidencias/P04/A2_gcp.png) y [curl](evidencias/P04/A4_gcp_region.png) | Diego |
 | AWS | `mx-central-1`, Querétaro | [Cotización AWS](evidencias/P04/A2_aws.png) y [CloudPing](evidencias/P04/A4_aws_region.png) | Diego |
-| Azure | Mexico Central, Querétaro | `evidencias/P04/A4_azure_disponibilidad.png` [PENDIENTE] | Juan |
+| Azure | Mexico Central, Querétaro | [Portal Azure](evidencias/P04/A4_azure_disponibilidad.png) y [AzureSpeed](evidencias/P04/A4_azure_region.png) | Juan |
 
 ### Condiciones y método
 
-- Herramientas: AWS con [CloudPing](https://www.cloudping.info); GCP con `curl.exe` (HTTPS) desde PowerShell contra los endpoints regionales `run.<region>.rep.googleapis.com`, porque no usamos gcping.com al no estar disponible para esta medición; Azure con [AzureSpeed](https://www.azurespeed.com) (Juan).
+- Herramientas: AWS con [CloudPing](https://www.cloudping.info); GCP y OCI con `curl.exe` (HTTPS, `time_starttransfer`) desde PowerShell contra `run.<region>.rep.googleapis.com` y `objectstorage.<region>.oraclecloud.com`; Azure con [AzureSpeed](https://www.azurespeed.com) (Juan).
 - En GCP se registró `time_starttransfer`: tiempo hasta el primer byte, que incluye DNS, conexión TCP, negociación TLS y respuesta del servidor. Se descartó una primera solicitud y se usaron las tres siguientes. No es un ping.
 - Comparar contra la misma zona de EE. UU.: Virginia del Norte (`us-east4` en GCP, `us-east-1` en AWS, East US en Azure).
 - Hacer 3 mediciones por región desde la misma red, sin VPN, y registrar la mediana.
 - **Diego:** Ciudad de México · Totalplay, Wi-Fi, sin VPN · 29 de noviembre de 2026, 00:45 h
-- **Juan:** ciudad [COMPLETAR] · proveedor de internet y tipo de conexión [COMPLETAR] · fecha y hora [COMPLETAR]
+- **Juan:** Estado de México · Infinitum, Wi-Fi, sin VPN · 3 de diciembre de 2026, 10:20 h
 
 ### Resultados
 
@@ -279,17 +284,23 @@ Reducción (%) = (latencia EE. UU. − latencia México) / latencia EE. UU. × 1
 |---|---:|---:|---:|---|---|
 | AWS | 27 | 113 | 76.1 | [CloudPing](evidencias/P04/A4_aws_region.png) | Diego |
 | GCP | 112.9 | 287.7 | 60.8 | [curl](evidencias/P04/A4_gcp_region.png) | Diego |
-| Azure | [JUAN] | [JUAN] | [JUAN] | [ruta] | Juan |
-| OCI (opcional) | [JUAN o «no medido»] | [JUAN] | [JUAN] | [ruta] | Juan |
+| Azure | 21 | 80 | 73.8 | [AzureSpeed](evidencias/P04/A4_azure_region.png) | Juan |
+| OCI (opcional) | 51.4 | 281.0 | 81.7 | [curl](evidencias/P04/A4_oci_region.png) | Juan |
 
 | Corridas de Diego (ms) | México | EE. UU. |
 |---|---|---|
 | AWS | 36, 27, 16 | 111, 135, 113 |
 | GCP | 112.9, 134.1, 98.2 | 263.7, 287.7, 2551.7 |
 
+| Corridas de Juan (ms) | México | EE. UU. |
+|---|---|---|
+| Azure | 20, 21, 23 | 78, 80, 80 |
+| OCI | 60.5, 47.2, 51.4 | 276.9, 587.6, 281.0 |
+
 La captura de CloudPing muestra una sola corrida (16 ms y 113 ms); las demás son registro del integrante.
 
 **Interpretación de nuestras mediciones:** desde la red de Diego, la región de Querétaro tuvo una mediana menor que Virginia del Norte en ambos proveedores: **76.1 % menos en AWS** (27 frente a 113 ms) y **60.8 % menos en GCP** (112.9 frente a 287.7 ms). La mediana de AWS está por debajo de la referencia de 50 ms del acortador, pero esto **no demuestra que el sistema cumpla esa meta**: se midió el acceso a un endpoint de la región, no una redirección de nuestra aplicación desplegada. Los milisegundos de AWS y GCP no deben compararse entre sí porque se usaron métodos distintos. En GCP, una corrida de 2551.7 ms hacia EE. UU. fue un valor atípico; la mediana limita su efecto. Son solo tres mediciones, desde una red y en un momento, así que no representan el desempeño general.
+    Desde la red de Juan en el Estado de México (Infinitum, Wi-Fi), tanto Azure como OCI confirmaron la ventaja de usar Querétaro: en Azure (`AzureSpeed`), `Mexico Central` registró una mediana de **21 ms** frente a **80 ms** en `East US` (**73.8 %** menos); en OCI (`curl.exe`, `time_starttransfer`), `mx-queretaro-1` obtuvo **51.4 ms** frente a **281.0 ms** en `us-ashburn-1` (**81.7 %** menos, acotando un valor atípico de 587.6 ms). Al igual que entre AWS y GCP, los milisegundos de Azure y OCI no son comparables entre sí por usar métodos distintos.
 
 ### Análisis
 
