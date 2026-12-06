@@ -369,12 +369,20 @@ Referencia de las 7 R: Rehost, Replatform, Refactor, Repurchase, Retire, Retain 
 
 Declarar supuestos: transferencia, tamaño del cómputo, respaldos, alta disponibilidad, licencias y soporte.
 
-| Concepto | Configuración y supuestos | USD/mes |
-|---|---|---:|
-| [JUAN] | [JUAN] | [JUAN] |
-| **Total** | | **[JUAN]** |
+Estimación bajo demanda (*Pay-as-you-go*, 730 h/mes, USD sin impuestos) en la región **`Mexico Central`** (Querétaro).
 
-Captura: `evidencias/A5_calculadora.png` [PENDIENTE]
+| Componente | Servicio / Configuración | Costo mensual (USD) | Costo anual (USD) |
+|---|---|---:|---:|
+| Portal web (PHP/Laravel) | **Azure App Service** (Linux, Standard `S1`, 2 instancias) | 152.57 | 1,830.84 |
+| Base de datos (MySQL 8.x, 100 GB) | **Azure Database for MySQL – Flexible Server** (`D2ds v4`, 2 vCore, 100 GiB, Alta Disponibilidad) | 299.92 | 3,599.04 |
+| Archivos compartidos (2 TB) | **Azure Files** (Standard HDD, LRS, Pay-as-you-go, 2,048 GiB + transacciones básicas) | 64.82 | 777.84 |
+| Transferencia de salida | **Bandwidth** (Internet Egress, `Microsoft Global Network`, 1,000 GB/mes) | 78.30 | 939.60 |
+| **Subtotal infraestructura Azure** | **Cotización en Azure Pricing Calculator** | **595.61** | **7,147.32*** |
+| Correo corporativo (200 empleados) | **Exchange Online Plan 1** (SaaS, 200 licencias × 4.00 USD/usuario/mes) | 800.00 | 9,600.00 |
+| Inventario en Visual Basic 6 | **Retain** (*on-premises* aislado; sin cargo nuevo en nube) | 0.00 | 0.00 |
+| **TOTAL ESTIMADO** | **Infraestructura Azure + Licenciamiento SaaS** | **1,395.61** | **16,747.32** |
+
+*\*Nota: La calculadora de Azure muestra 7,147.27 USD/año por redondeo interno de tarifas por hora. Evidencia: [Cotización Plan de Migración Azure](evidencias/P04/A5_calculadora.png).*
 
 ### Riesgos
 
@@ -413,7 +421,11 @@ Nuestra recomendación para una PyME sería comenzar con una nube, usar varias z
 5. **Costos y latencia:** [COMPLETAR después de las Actividades 2 y 4: proveedor más económico, diferencia anual y efecto de usar la región de México]
 
 <!-- INICIO JUAN: CONCLUSIÓN -->
-**Aporte de Juan:** [Conclusión sobre Azure o el plan de migración]
+### Conclusiones — Juan Antonio Mirón Xochipa
+
+El análisis comparativo entre AWS, Azure, Google Cloud y Oracle Cloud demostró que no existe un proveedor «mejor» en abstracto, sino opciones más adecuadas según el perfil de la carga de trabajo y la arquitectura. En nuestra cotización en Querétaro (Actividad 2), **Azure (`Mexico Central`) resultó la alternativa más económica bajo demanda con 207.42 USD/mes**, logrando un ahorro del **17.21 %** frente a AWS (250.55 USD/mes), impulsado por menores costos en base de datos gestionada y salida a internet; sin embargo, también comprobamos que ese ahorro no justificaría por sí solo migrar un sistema ya en producción debido al costo y tiempo de retorno de la ingeniería de migración.
+
+En el plano técnico, las pruebas de red desde el Estado de México confirmaron el impacto directo de contar con regiones locales en Querétaro: **Azure redujo la latencia en 73.8 % (21 ms frente a 80 ms en Virginia)** y **OCI en 81.7 % (51.4 ms frente a 281.0 ms)**, haciendo viable operar aplicaciones sensibles a latencia y con requisitos de residencia de datos en México. Finalmente, el análisis de SLAs y el plan de migración con las 7 R evidenciaron que la confiabilidad depende del diseño (alta disponibilidad multizona, despliegues graduales y reemplazo de software obsoleto como MySQL 5.7 o aislamiento temporal de VB6) y no únicamente del contrato del proveedor.
 <!-- FIN JUAN: CONCLUSIÓN -->
 
 ---
@@ -462,7 +474,28 @@ ThousandEyes. (2024). *Internet report: CrowdStrike update and Azure outage*. ht
 
 Wiggers, S. (2026, 3 de julio). *Oracle quietly halves free tier Ampere A1 compute limits with no public announcement*. InfoQ. https://www.infoq.com/news/2026/07/oracle-cloud-free-tier-limits/
 
-<!-- JUAN: agregar las fuentes oficiales de Azure y las que use en 3.2 y 5A -->
+AzureSpeed. (2026). *Azure Latency Test*. https://www.azurespeed.com/Azure/Latency
+
+CrowdStrike. (2024, 6 de agosto). *External technical root cause analysis — Channel File 291*. https://www.crowdstrike.com/falcon-content-update-remediation-and-guidance-hub/
+
+Microsoft. (2024, 20 de julio). *Helping our customers through the CrowdStrike outage*. The Official Microsoft Blog. https://blogs.microsoft.com/blog/2024/07/20/helping-our-customers-through-the-crowdstrike-outage/
+
+Microsoft. (2026). *Compare Exchange Online plans*. https://www.microsoft.com/microsoft-365/exchange/compare-microsoft-exchange-online-plans
+- 
+- Microsoft Azure. (2026). *Azure global infrastructure: Mexico Central region*. https://azure.microsoft.com/explore/global-infrastructure/geographies/
+  
+Microsoft Azure. (2026). *Azure Pricing Calculator*. https://azure.microsoft.com/pricing/calculator/
+  
+Microsoft Learn. (2026). *Cloud Adoption Framework for Azure: Migrate*. https://learn.microsoft.com/azure/cloud-adoption-framework/migrate/
+  
+Microsoft Licensing. (2026). *Service Level Agreements (SLA) for Online Services — Virtual Machines*. https://www.microsoft.com/licensing/docs/view/Service-Level-Agreements-SLA-for-Online-Services
+
+Oracle. (2023). *MySQL 5.7 End of Life (EOL) — Oracle Lifetime Support Policy*. https://www.mysql.com/support/eol-notice.html
+  
+Oracle Cloud Infrastructure. (2026). *OCI Cloud Pricing & Cost Estimator*.
+https://www.oracle.com/cloud/price-list/
+  
+Oracle Cloud Infrastructure. (2026). *Oracle Cloud Infrastructure Service Level Agreements (Pillar Document)*. https://www.oracle.com/cloud/sla/
 
 ---
 
