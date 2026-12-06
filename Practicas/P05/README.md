@@ -40,29 +40,89 @@ Practicas/P05/
 ## Actividad 1. Máquinas virtuales — Juan
 
 <!-- INICIO JUAN: ACTIVIDAD 1 -->
-**Entorno:** hipervisor y versión [JUAN] · SO anfitrión [JUAN] · RAM y CPU del anfitrión [JUAN]
+**Entorno:** Oracle VirtualBox 7.2.16 r174877 · SO anfitrión: Windows 11 (64 bits) · RAM y CPU del anfitrión: 16 GB RAM, Intel Core i7-14650HX
 
 **Configuración pedida:** Ubuntu Server 24.04 LTS, 2 vCPU, 2 GB de RAM, disco dinámico de 20 GB y red NAT.
 
 | Paso | Qué hacer | Qué se hizo y observó | Evidencia en `evidencias/P05/` |
 |---|---|---|---|
-| 1 | Instalar el hipervisor y comprobar la virtualización por hardware | [JUAN] | `A1_01_hipervisor.png`, `A1_02_virtualizacion.png` |
-| 2 | Crear la VM e instalar Ubuntu | [JUAN] | `A1_03_config_vm.png`, `A1_04_instalacion.png`, `A1_05_login.png` |
-| 3 | Snapshot inicial; `sudo apt update && sudo apt install -y nginx`; segundo snapshot; restaurar el primero (con la VM apagada); ejecutar `dpkg -l nginx` | [JUAN] | `A1_06_snapshot1.png`, `A1_07_nginx_instalado.png`, `A1_08_snapshot2.png`, `A1_09_restaurado_sin_nginx.png` |
-| 4 | Intentar cambiar la RAM con la VM apagada y encendida | [JUAN] | `A1_10_ram_apagada.png`, `A1_11_ram_encendida.png` |
-| 5 | Exportar a OVA | [JUAN] | `A1_12_exportar_ova.png`, `A1_13_archivo_ova.png` |
+| 1 | Instalar el hipervisor y comprobar la virtualización por hardware | Se verificó la instalación de Oracle VirtualBox 7.2.16 y se confirmó en el Administrador de tareas de Windows que la virtualización por hardware (Intel VT-x) está habilitada en el procesador i7-14650HX. | [`A1_01_hipervisor.png`](evidencias/P05/A1_01_hipervisor.png), [`A1_02_virtualizacion.png`](evidencias/P05/A1_02_virtualizacion.png) |
+| 2 | Crear la VM e instalar Ubuntu | Se creó la VM `ubuntu-p05` con 2 vCPU, 2048 MB de RAM, disco VDI dinámico de 20 GB y red NAT. Se completó la instalación de Ubuntu Server 24.04.5 LTS y se validó el inicio de sesión en consola con `lsb_release -a`. | [`A1_03_config_vm.png`](evidencias/P05/A1_03_config_vm.png), [`A1_04_instalacion.png`](evidencias/P05/A1_04_instalacion.png), [`A1_05_login.png`](evidencias/P05/A1_05_login.png) |
+| 3 | Snapshot inicial; `sudo apt update && sudo apt install -y nginx`; segundo snapshot; restaurar el primero (con la VM apagada); ejecutar `dpkg -l nginx` | Se tomó el snapshot `estado-inicial` limpio, se instaló `nginx` verificando con `dpkg -l nginx` y se tomó el snapshot `con-nginx`. Tras apagar la VM y restaurar `estado-inicial`, `dpkg -l nginx` confirmó que el paquete desapareció por completo. | [`A1_06_snapshot1.png`](evidencias/P05/A1_06_snapshot1.png), [`A1_07_nginx_instalado.png`](evidencias/P05/A1_07_nginx_instalado.png), [`A1_08_snapshot2.png`](evidencias/P05/A1_08_snapshot2.png), [`A1_09_restaurado_sin_nginx.png`](evidencias/P05/A1_09_restaurado_sin_nginx.png) |
+| 4 | Intentar cambiar la RAM con la VM apagada y encendida | Con la VM apagada VirtualBox permitió ajustar la memoria RAM libremente; con la VM encendida el control de memoria apareció deshabilitado (gris), confirmando que no soporta *hot-plug* de RAM en esta configuración. | [`A1_10_ram_apagada.png`](evidencias/P05/A1_10_ram_apagada.png), [`A1_11_ram_encendida.png`](evidencias/P05/A1_11_ram_encendida.png) |
+| 5 | Exportar a OVA | Con la VM apagada se exportó el servicio virtualizado en formato OVA, generando un único archivo portable con la configuración y el disco comprimido (no se subió a GitHub por su tamaño). | [`A1_12_exportar_ova.png`](evidencias/P05/A1_12_exportar_ova.png), [`A1_13_archivo_ova.png`](evidencias/P05/A1_13_archivo_ova.png) |
 
 | Cambio | ¿VM encendida? | ¿VM apagada? | Observación |
 |---|---|---|---|
-| RAM | [JUAN] | [JUAN] | [JUAN] |
+| RAM | No | Sí | En VirtualBox 7.2 la asignación de RAM requiere apagar la VM; en caliente solo se permiten cambios como conectar/desconectar adaptadores de red, medios ópticos o dispositivos USB. |
 
-**¿Qué contiene un OVA y por qué ayuda a la portabilidad?** [JUAN]
+### Evidencias de la Actividad 1
 
-**a) NAT frente a Bridge:** [JUAN]
+**Figura A1-1. Hipervisor instalado.** Oracle VirtualBox versión 7.2.16 r174877 en Windows 11.
 
-**b) Disco dinámico frente a fijo:** [JUAN]
+![Figura A1-1. Hipervisor instalado](evidencias/P05/A1_01_hipervisor.png)
 
-**c) ¿Por qué la nube no usa VirtualBox o Workstation en producción? Hipervisor de AWS, Azure y Google Cloud:** [JUAN]
+**Figura A1-2. Virtualización por hardware.** Virtualización habilitada en el procesador Intel Core i7-14650HX.
+
+![Figura A1-2. Virtualización por hardware](evidencias/P05/A1_02_virtualizacion.png)
+
+**Figura A1-3. Configuración de la VM.** Resumen de `ubuntu-p05` con 2 vCPU, 2048 MB de RAM, disco dinámico de 20 GB y red NAT.
+
+![Figura A1-3. Configuración de la VM](evidencias/P05/A1_03_config_vm.png)
+
+**Figura A1-4. Instalación de Ubuntu Server.** Proceso de instalación y actualización del sistema en curso.
+
+![Figura A1-4. Instalación de Ubuntu Server](evidencias/P05/A1_04_instalacion.png)
+
+**Figura A1-5. Inicio de sesión en Ubuntu Server.** Sesión activa y confirmación de Ubuntu 24.04.5 LTS mediante `lsb_release -a`.
+
+![Figura A1-5. Inicio de sesión en Ubuntu Server](evidencias/P05/A1_05_login.png)
+
+**Figura A1-6. Snapshot inicial.** Instantánea `estado-inicial` creada con el sistema limpio.
+
+![Figura A1-6. Snapshot inicial](evidencias/P05/A1_06_snapshot1.png)
+
+**Figura A1-7. Instalación de nginx.** Verificación del paquete instalado mediante `dpkg -l nginx`.
+
+![Figura A1-7. Instalación de nginx](evidencias/P05/A1_07_nginx_instalado.png)
+
+**Figura A1-8. Segundo snapshot.** Árbol de instantáneas mostrando `estado-inicial` y `con-nginx`.
+
+![Figura A1-8. Segundo snapshot](evidencias/P05/A1_08_snapshot2.png)
+
+**Figura A1-9. Restauración del primer snapshot.** Comprobación con `dpkg -l nginx` de que el paquete ya no existe tras restaurar `estado-inicial`.
+
+![Figura A1-9. Restauración del primer snapshot](evidencias/P05/A1_09_restaurado_sin_nginx.png)
+
+**Figura A1-10. Modificación de RAM con VM apagada.** Control de memoria base habilitado para ajustes en frío.
+
+![Figura A1-10. Modificación de RAM con VM apagada](evidencias/P05/A1_10_ram_apagada.png)
+
+**Figura A1-11. Intento de modificación de RAM con VM encendida.** Control de memoria base bloqueado (en gris) durante la ejecución.
+
+![Figura A1-11. Intento de modificación de RAM con VM encendida](evidencias/P05/A1_11_ram_encendida.png)
+
+**Figura A1-12. Exportación a formato OVA.** Asistente de exportación de servicio virtualizado en VirtualBox.
+
+![Figura A1-12. Exportación a formato OVA](evidencias/P05/A1_12_exportar_ova.png)
+
+**Figura A1-13. Archivo OVA generado.** Archivo `.ova` resultante en el explorador de archivos (excluido del repositorio Git).
+
+![Figura A1-13. Archivo OVA generado](evidencias/P05/A1_13_archivo_ova.png)
+**¿Qué contiene un OVA y por qué ayuda a la portabilidad?**  
+Un archivo **OVA** (*Open Virtualization Appliance*) es un archivo empaquetado en formato TAR basado en el estándar abierto **OVF** (*Open Virtualization Format*). En su interior contiene: un descriptor XML (`.ovf`) con la configuración de hardware virtual (vCPU, RAM, red), las imágenes de disco comprimidas (generalmente `.vmdk`) y un archivo de manifiesto (`.mf`) con sumas de verificación SHA para validar la integridad. Facilita la portabilidad porque agrupa toda la máquina virtual en un solo archivo estandarizado que puede importarse en distintos hipervisores (VirtualBox, VMware, Proxmox/KVM) sin reconstruir la configuración desde cero.
+
+**a) NAT frente a Bridge:**  
+En modo **NAT** (*Network Address Translation*), el hipervisor actúa como un router privado: la VM recibe una IP interna (ej. `10.0.2.15`) y comparte la IP del anfitrión para salir a internet, quedando oculta e inaccesible desde otros equipos de la red local (salvo que se configuren reglas de reenvío de puertos). En modo **Bridge** (adaptador puente), la VM se conecta directamente a la red física del anfitrión y obtiene su propia IP del router/DHCP local, comportándose como un equipo independiente más. **Escenarios:** NAT es ideal para laboratorios locales, desarrollo seguro o cuando solo se necesita salida a internet; Bridge se usa cuando la VM debe ofrecer servicios accesibles desde otros dispositivos de la LAN (por ejemplo, un servidor web o SSH en red local).
+
+**b) Disco dinámico frente a fijo:**  
+Un **disco dinámico** crece conforme el sistema operativo huésped escribe datos (hasta el límite configurado de 20 GB), por lo que ahorra espacio en el disco físico del anfitrión al inicio. Un **disco de tamaño fijo** reserva de inmediato los 20 GB completos en el anfitrión. El **disco fijo ofrece mejor rendimiento** porque el espacio se asigna en bloques contiguos desde su creación, reduciendo la fragmentación y evitando la sobrecarga (*overhead*) de expandir el archivo virtual cada vez que la VM guarda información nueva.
+
+**c) ¿Por qué la nube no usa VirtualBox o Workstation en producción? Hipervisor de AWS, Azure y Google Cloud:**  
+VirtualBox y VMware Workstation son **hipervisores Tipo 2 (*hosted*)**: se ejecutan como aplicaciones sobre un sistema operativo anfitrión (Windows, macOS o Linux), lo que introduce una capa extra de latencia, mayor consumo de recursos, menor densidad de VMs y una superficie de ataque más amplia. En producción, los proveedores de nube usan **hipervisores Tipo 1 (*bare-metal*)** instalados directamente sobre el hardware físico para obtener rendimiento cercano al nativo, aislamiento estricto y administración masiva por API:
+- **AWS:** **AWS Nitro System** (basado en un hipervisor ligero derivado de **KVM** con hardware dedicado para red, almacenamiento y seguridad; históricamente inició con Xen).
+- **Microsoft Azure:** **Microsoft Hyper-V** (versión personalizada para infraestructura de nube).
+- **Google Cloud:** **KVM** (Kernel-based Virtual Machine) endurecido y personalizado por Google.
 
 ---
 
@@ -588,8 +648,7 @@ Para quienes egresamos del IPN, la implicación es clara: aprender un solo produ
 1. Compose resuelve el trabajo local con varios servicios; Kubernetes agrega la reconciliación del estado deseado, el escalado y las actualizaciones graduales.
 2. Elegir entre máquina virtual, contenedor, microVM y WebAssembly depende del aislamiento, la compatibilidad y el costo de operación.
 3. **Resultados de nuestras pruebas:** multi-stage con distroless redujo la imagen de 443 MB a 14.2 MB en disco (96.8 %). En Kubernetes, el Deployment volvió a tener dos Pods listos 4.4 s después de eliminar uno, y el rollback regresó de nginx 1.27 a 1.25 con 2/2 réplicas disponibles. Es una sola medición en un clúster local de un nodo, así que el tiempo no debe generalizarse.
-4. **Aporte de Juan:** [JUAN: aprendizaje sobre snapshots, recursos y exportación OVA]
-
+4. **Aporte de Juan:** Trabajar directamente con VirtualBox 7.2 permitió comprobar en la práctica el valor de los snapshots para revertir cambios del sistema de forma segura, las limitaciones de modificar recursos críticos como la RAM en caliente frente a configuraciones en frío, y la utilidad del formato OVA para empaquetar y transportar máquinas virtuales completas entre distintos entornos.
 ---
 
 ## Referencias (APA, 7.ª ed.)
@@ -629,6 +688,10 @@ Hykes, S. [@solomonstre]. (2019, 27 de marzo). *If WASM+WASI existed in 2008, we
 Microsoft Azure. (2026). *Confidential VMs on Azure overview*. Microsoft Learn. https://learn.microsoft.com/en-us/azure/confidential-computing/confidential-vm-overview
 
 Proxmox. (2025). *Proxmox Virtual Environment (VE) documentation*. https://pve.proxmox.com/wiki/Main_Page
+
+Canonical. (2024). *Ubuntu Server 24.04 LTS documentation*. https://ubuntu.com/server/docs
+
+Oracle. (2026). *Oracle VirtualBox 7.2 User Manual*. https://www.virtualbox.org/manual/
 
 ---
 
