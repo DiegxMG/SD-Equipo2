@@ -497,6 +497,36 @@ https://www.oracle.com/cloud/price-list/
   
 Oracle Cloud Infrastructure. (2026). *Oracle Cloud Infrastructure Service Level Agreements (Pillar Document)*. https://www.oracle.com/cloud/sla/
 
+- Microsoft Azure. (2026). *Azure Cosmos DB pricing*. https://azure.microsoft.com/en-us/pricing/details/cosmos-db/
+  
+- Microsoft Azure. (2026). *Azure Database for PostgreSQL – Flexible Server pricing*. https://azure.microsoft.com/en-us/pricing/details/postgresql/flexible-server/
+  
+- Microsoft Azure. (2026). *Azure DNS pricing*. https://azure.microsoft.com/en-us/pricing/details/dns/
+  
+- Microsoft Azure. (2026). *Azure Front Door pricing*. https://azure.microsoft.com/en-us/pricing/details/frontdoor/
+  
+- Microsoft Azure. (2026). *Azure Functions pricing*. https://azure.microsoft.com/en-us/pricing/details/functions/
+  
+- Microsoft Azure. (2026). *Azure Kubernetes Service (AKS) pricing*. https://azure.microsoft.com/en-us/pricing/details/kubernetes-service/
+  
+- Microsoft Azure. (2026). *Azure Monitor pricing*. https://azure.microsoft.com/en-us/pricing/details/monitor/
+  
+- Microsoft Azure. (2026). *Blob Storage pricing*. https://azure.microsoft.com/en-us/pricing/details/storage/blobs/
+  
+- Microsoft Azure. (2026). *Linux Virtual Machines pricing*. https://azure.microsoft.com/en-us/pricing/details/virtual-machines/linux/
+  
+- Microsoft Azure. (2026). *Microsoft Foundry (Azure AI) pricing*. https://azure.microsoft.com/en-us/pricing/details/microsoft-foundry/
+  
+- Oracle Cloud Infrastructure. (2026). *Calculating cost in OCI Generative AI*. Oracle Help Center. https://docs.oracle.com/en-us/iaas/Content/generative-ai/calculate-cost.htm
+  
+- Oracle Cloud Infrastructure. (2026). *DNS and Traffic Management documentation*. Oracle Help Center. https://docs.oracle.com/en-us/iaas/Content/DNS/home.htm
+  
+- Oracle Cloud Infrastructure. (2026). *OCI Functions concepts*. Oracle Help Center. https://docs.oracle.com/en-us/iaas/Content/Functions/Concepts/functionsconcepts.htm
+  
+- Oracle Cloud Infrastructure. (2026). *OCI IaaS and PaaS services highlights*. https://www.oracle.com/cloud/iaas-paas/
+  
+- Oracle Cloud Infrastructure. (2026). *Oracle Cloud Infrastructure (OCI) services overview*. https://www.oracle.com/cloud/
+
 ---
 
 ## Lista de verificación antes de entregar
