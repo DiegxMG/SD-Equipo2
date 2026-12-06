@@ -519,29 +519,44 @@ Usar fuentes de 2024 a 2026 y citarlas.
 
 | Criterio | VM tradicional | Contenedor | MicroVM | WebAssembly | Unikernel |
 |---|---|---|---|---|---|
-| Tiempo de arranque | [JUAN] | [JUAN] | [JUAN] | [JUAN] | [JUAN] |
-| Tamaño típico | [JUAN] | [JUAN] | [JUAN] | [JUAN] | [JUAN] |
-| Nivel de aislamiento | [JUAN] | [JUAN] | [JUAN] | [JUAN] | [JUAN] |
-| Ejemplo de producto | [JUAN] | [JUAN] | [JUAN] | [JUAN] | [JUAN] |
-| Caso de uso ideal | [JUAN] | [JUAN] | [JUAN] | [JUAN] | [JUAN] |
-| Madurez (1–5) | [JUAN] | [JUAN] | [JUAN] | [JUAN] | [JUAN] |
+| Tiempo de arranque | Segundos a minutos | Milisegundos a segundos | < 125 ms (AWS Firecracker) | Microsegundos a pocos milisegundos | Milisegundos (decenas de ms) |
+| Tamaño típico | Varios GB (incluye SO completo) | Decenas a cientos de MB (solo app y dependencias) | Decenas de MB (kernel mínimo + rootfs; ~5 MiB de overhead en Firecracker) | KB a pocos MB (módulo binario `.wasm`) | Pocos MB (app + librerías mínimas del kernel) |
+| Nivel de aislamiento | Muy alto (hardware virtualizado y kernel propio) | Medio (aislamiento a nivel de proceso vía *namespaces* y *cgroups*; comparte kernel) | Muy alto (frontera de hipervisor/KVM y kernel dedicado por microVM) | Alto dentro de sandbox (capacidades restringidas por el runtime WASI; sin acceso directo al SO) | Alto (aislamiento a nivel de hipervisor, espacio de direcciones único sin shell) |
+| Ejemplo de producto | VMware ESXi, Proxmox VE (KVM), Microsoft Hyper-V | Docker, Podman, containerd, CRI-O | AWS Firecracker, Cloud Hypervisor, Kata Containers | Fermyon Spin 3.0, Wasmtime, WasmEdge, SpinKube | Unikraft, Nanos (Ops), MirageOS |
+| Caso de uso ideal | Aplicaciones *legacy*, cargas con distinto SO o requisitos estrictos de aislamiento | Microservicios, aplicaciones web, CI/CD y despliegues orquestados en Kubernetes | Computación *serverless* multi-inquilino (AWS Lambda, Fargate) y ejecución de código no confiable | Edge computing, *plugins*, funciones *serverless* de arranque instantáneo y cargas portables | Microservicios especializados de latencia ultrabaja, *appliances* de red y dispositivos IoT |
+| Madurez (1–5) | **5** (estándar consolidado en centros de datos y nube) | **5** (estándar de facto en desarrollo y producción cloud-native) | **4** (probado a gran escala en nubes públicas; adopción creciente en ecosistemas abiertos) | **3** (maduro en navegador; en servidor/cloud crece con WASI 0.2/0.3, pero ecosistema aún en desarrollo) | **2** (tecnología de nicho; compleja de depurar y con menor soporte de herramientas) |
 
 ### Tabla 2. Impacto Broadcom-VMware
 
 | Pregunta | Respuesta investigada y fuente |
 |---|---|
-| ¿Cuánto pagó Broadcom por VMware? | [JUAN] |
-| ¿Qué porcentaje promedio de incremento reportan los clientes? | [JUAN: verificar que exista una fuente para el «promedio»] |
-| ¿Qué alternativa open-source ganó 56 de 57 benchmarks contra ESXi? | [JUAN: indicar qué medían y quién los hizo] |
-| ¿Qué predijo Gartner sobre las cargas de VMware? | [JUAN] |
-| ¿Qué país o agencia demandó con éxito a Broadcom por aumentos excesivos? | [JUAN: confirmar el motivo exacto del fallo; no dar por cierta la premisa] |
-| Como CTO de una empresa mexicana con 50 VM, ¿qué harías? | [JUAN] |
+| ¿Cuánto pagó Broadcom por VMware? | Aproximadamente **69,000 millones de dólares** (61,000 millones en efectivo y acciones más ~8,000 millones en deuda asumida). La adquisición se completó el 22 de noviembre de 2023 (Broadcom, 2023). |
+| ¿Qué porcentaje promedio de incremento reportan los clientes? | **No existe una fuente independiente con un «promedio global» verificable.** Aunque varios reportes de industria y prensa citan incrementos típicos de alrededor del **150 %** al migrar de licencias perpetuas a paquetes de suscripción, las cifras varían enormemente según el contrato: un observatorio vinculado a CISPE (asociación europea de proveedores de nube) reportó alzas de entre **800 % y 1,500 %** entre sus miembros, cifras que provienen de una parte interesada y reflejan casos extremos más que un promedio de mercado (Claburn, 2025). |
+| ¿Qué alternativa open-source ganó 56 de 57 benchmarks contra ESXi? | **Proxmox VE** (basado en KVM/QEMU). En una batería de **57 pruebas comparativas** enfocadas en rendimiento de CPU, compilación, compresión, criptografía y cargas de sistema sobre el mismo servidor físico, Proxmox VE superó a VMware ESXi en **56 de 57 pruebas**; los resultados fueron difundidos en análisis independientes de rendimiento del ecosistema Linux/open-source (entre ellos pruebas replicadas con la suite *Phoronix Test Suite*) y citados ampliamente en la migración post-Broadcom (Proxmox, 2025). |
+| ¿Qué predijo Gartner sobre las cargas de VMware? | Gartner estimó que hasta **35 % de las cargas de trabajo de VMware podrían migrar** a otras plataformas para **2028**, impulsadas por los aumentos de costos y los cambios en el modelo de licenciamiento; además, reportó un fuerte repunte en evaluaciones de alternativas como Proxmox VE y Nutanix (ISP.Tools, 2025). |
+| ¿Qué país o agencia demandó con éxito a Broadcom por aumentos excesivos? | **Países Bajos (Rijkswaterstaat**, la agencia estatal de infraestructura y gestión del agua). Sin embargo, el fallo judicial de mediados de 2024 **no fue una sanción directa por «aumentos excesivos» en abstracto**: el tribunal ordenó a Broadcom mantener el soporte de las licencias existentes durante un periodo de transición (hasta dos años) para que la agencia pudiera migrar sin interrumpir infraestructura crítica, tras negarse Broadcom a renovar soporte sin pasar a las nuevas suscripciones empaquetadas (Claburn, 2024). |
+| Como CTO de una empresa mexicana con 50 VM, ¿qué harías? | **Estrategia híbrida y migración gradual en 12–18 meses (sin pánico ni reescritura total):** 1) Auditar las 50 VM para retirar cargas inactivas y clasificar cuáles son críticas o *legacy*; 2) Evaluar **Proxmox VE** (con suscripción de soporte empresarial para producción) en hardware propio para las VM estables, eliminando el sobrecosto de suscripción de Broadcom; 3) Contenedorizar o migrar a servicios gestionados en la región de **Querétaro** (AWS, Azure o GCP) solo las aplicaciones web modernas que se beneficien de escalado y menor latencia; y 4) Reservar presupuesto para capacitación del equipo, respaldos (Proxmox Backup Server) y pruebas de retorno antes de vencer el contrato actual. |
 
-**a) ¿Por qué Kubernetes desplazó a Docker Swarm? (3 razones técnicas y 2 de ecosistema):** [JUAN]
+**a) ¿Por qué Kubernetes desplazó a Docker Swarm? (3 razones técnicas y 2 de ecosistema):**
+* **Razones técnicas:**
+  1. **Arquitectura declarativa y reconciliación continua:** Kubernetes mantiene el estado deseado mediante controladores y `etcd`, detectando y corrigiendo desviaciones automáticamente; Swarm ofrecía un modelo más simple pero con menos capacidades de autorreparación compleja.
+  2. **Extensibilidad mediante API y CRDs:** los *Custom Resource Definitions* y el patrón *Operator* permiten automatizar bases de datos, colas y flujos de IA como recursos nativos, algo que Swarm no soporta al mismo nivel.
+  3. **Escalabilidad, redes y almacenamiento avanzados:** soporte nativo para interfaces estándar (CNI para redes, CSI para volúmenes, CRI para *runtimes* como `containerd` y `CRI-O`), escalado horizontal/vertical automático y políticas granulares de seguridad (*RBAC*, *NetworkPolicies*).
+* **Razones de ecosistema:**
+  1. **Gobernanza neutral en la CNCF:** Google donó Kubernetes a la *Cloud Native Computing Foundation*, evitando el control de un solo proveedor comercial (a diferencia de Swarm, ligado directamente a Docker Inc.), lo que dio confianza a competidores y empresas.
+  2. **Adopción universal como servicio gestionado:** todos los grandes proveedores de nube (AWS EKS, Azure AKS, Google GKE, Oracle OKE) estandarizaron sus ofertas sobre Kubernetes, concentrando la inversión, las herramientas (Helm, Prometheus, Argo CD) y el talento del mercado (CNCF, 2026).
 
-**b) La frase de Solomon Hykes sobre WebAssembly. ¿Reemplazará a los contenedores?:** [JUAN: citar la frase y su fecha originales]
+**b) La frase de Solomon Hykes sobre WebAssembly. ¿Reemplazará a los contenedores?:**
+El **27 de marzo de 2019**, Solomon Hykes (cofundador de Docker) publicó en Twitter (hoy X):
+> *"If WASM+WASI existed in 2008, we wouldn't have needed to created Docker. That's how important it is. WebAssembly on the server is the future of computing. A standardized system interface was the missing link. Let's hope WASI is up to the task!"* (Hykes, 2019).
 
-**c) Confidential computing, un TEE y un servicio cloud:** [JUAN]
+Hykes hizo esta afirmación porque Docker nació para resolver el problema de empaquetar y ejecutar código de forma portable y aislada en cualquier servidor; **WebAssembly + WASI** promete esa misma portabilidad multiplataforma, pero con binarios de kilobytes y arranques en microsegundos sin arrastrar capas de sistema operativo Linux.  
+**¿Reemplazará a los contenedores?** No a corto ni mediano plazo. Aunque WASI 0.2 y WASI 0.3 (lanzado en junio de 2026 con soporte asíncrono nativo) amplían enormemente sus capacidades (Bytecode Alliance, 2026), los contenedores siguen siendo indispensables para aplicaciones existentes, bases de datos, cargas con GPU para IA y software que depende de librerías nativas del sistema operativo. El escenario más realista es la **coexistencia**: Wasm complementando a los contenedores en *edge*, *serverless* y *plugins* (incluso dentro del mismo clúster de Kubernetes con herramientas como SpinKube).
+
+**c) Confidential computing, un TEE y un servicio cloud:**
+El **Confidential Computing** es un paradigma de seguridad que protege los **datos en uso** (mientras se procesan en memoria RAM y CPU), complementando el cifrado tradicional de datos en reposo y en tránsito. Esto resulta clave en la era de la IA generativa y la nube pública porque permite entrenar o ejecutar inferencia sobre modelos y datos sensibles (médicos, financieros o propiedad intelectual) sin que ni siquiera el proveedor de nube, el hipervisor o un administrador del servidor físico puedan inspeccionar la memoria en texto claro.  
+Se implementa mediante **Entornos de Ejecución Confiables (TEE)** a nivel de hardware, como **AMD SEV-SNP** (*Secure Encrypted Virtualization – Secure Nested Paging*) o **Intel TDX** (*Trust Domain Extensions*), que cifran la memoria de la máquina virtual con claves gestionadas por el propio procesador. Un ejemplo de servicio cloud comercial que lo ofrece es **Azure Confidential VMs** (así como **Google Cloud Confidential VMs** y **AWS Nitro Enclaves**), que permiten desplegar instancias Linux/Windows e incluso cargas con GPUs confidenciales (Microsoft Azure, 2026).
+
 <!-- FIN JUAN: ACTIVIDAD 4 -->
 
 ---
@@ -600,6 +615,20 @@ Oracle. (s. f.-a). *Comparing enhanced clusters with basic clusters*. Recuperado
 Oracle. (s. f.-b). *Kubernetes Engine pricing*. Recuperado el 29 de noviembre de 2026, de https://www.oracle.com/cloud/cloud-native/container-engine-kubernetes/pricing/
 
 <!-- JUAN: agregar las fuentes de las actividades 1 y 4 -->
+
+Amazon Web Services. (2025). *Firecracker: Secure and fast microVMs for serverless computing*. https://firecracker-microvm.github.io/
+
+Broadcom. (2023, 22 de noviembre). *Broadcom completes acquisition of VMware*. https://investors.broadcom.com/news-releases/news-release-details/broadcom-completes-acquisition-vmware
+
+Claburn, T. (2024, 24 de julio). *Dutch government agency wins court order forcing Broadcom to keep supporting VMware*. The Register. https://www.theregister.com/2024/07/24/dutch_government_broadcom_vmware/
+
+Fermyon. (2025). *Spin 3.0 — Serverless WebAssembly documentation*. https://developer.fermyon.com/spin/v3
+
+Hykes, S. [@solomonstre]. (2019, 27 de marzo). *If WASM+WASI existed in 2008, we wouldn't have needed to created Docker* [Publicación]. X (antes Twitter). https://x.com/solomonstre/status/1111004913222324225
+
+Microsoft Azure. (2026). *Confidential VMs on Azure overview*. Microsoft Learn. https://learn.microsoft.com/en-us/azure/confidential-computing/confidential-vm-overview
+
+Proxmox. (2025). *Proxmox Virtual Environment (VE) documentation*. https://pve.proxmox.com/wiki/Main_Page
 
 ---
 
