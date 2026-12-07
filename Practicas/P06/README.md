@@ -83,19 +83,6 @@ Las cifras del PDF **no** se tomaron como correctas. Lo siguiente viene de docum
 
 Revisar en *Billing → Overview*: debe decir **Free trial account**, con crédito y días restantes. Si dice **Paid account** o la prueba ya cerró, ver el plan en la sección 12. Resultado: `[PENDIENTE: capturar y registrar]`
 
-## 5. Observaciones al PDF (señaladas, **no** modificadas)
-
-1. **Nombre de la red:** Act. 1, Paso 1 pide `vcn-practica4` en la práctica 6.
-2. **Práctica de VirtualBox:** la Act. 1 (pregunta c) y los requisitos previos mencionan la Práctica 3 como la de VM locales con VirtualBox. En nuestro repo la práctica de virtualización es la **P05** y la P03 trata modelos de servicio y despliegue. Además, la P05 que hicimos usa Docker y Kind. `[PENDIENTE: confirmar si el equipo creó alguna VM en VirtualBox y en qué práctica]`
-3. **Fechas desactualizadas:** el encabezado dice "Marzo 2026" y el marco teórico dice estar actualizado a marzo de 2026, pero la portada dice "Octubre 2026". Hoy es noviembre de 2026. Las cifras de mercado y los datos de proveedores pueden estar viejos.
-4. **Paginación:** todas las páginas dicen "Página 6 de 11" aunque el PDF tiene 14.
-5. **Cifras no verificadas del PDF:** límites Always Free de OCI, porcentajes de mercado, "4 VMs ARM / 24 GB", "$300 por 30 días" en OCI, y "160 OCPUs / 1 TB" en Ampere A1. Como se usa GCP, solo importan para la Act. 4. `[JUAN: verificar contra fuentes oficiales antes de citarlas]`
-6. **Tabla 3.2, fila "Procesador ARM" de Google:** dice "Axion (T2A)". T2A es otra serie de Google distinta de Axion. `[JUAN: verificar en la documentación de Compute Engine]`
-7. **Tabla 3.2, fila "Imagen de SO" de Google:** dice "Machine Image". En GCP una *image* y una *machine image* son recursos distintos. `[JUAN: verificar]`
-8. **Fechas de regiones en México (sección 3.7.5):** conviene verificar la fecha de AWS ("mayo de 2025") y de Azure ("2023"). `[JUAN: verificar en anuncios oficiales]`
-9. **Act. 3, Paso 3:** dice "Detalla la VM" (probable error por "Detén"). Se interpreta como detenerla.
-10. **Act. 3, Paso 4:** sube `/var/log/syslog`, que puede no existir en la imagen elegida. Se usa un archivo de prueba propio. `[JUAN]`
-11. **Entregables:** el PDF pide capturas del "OCI console"; aquí corresponden a la consola de GCP.
 
 ## 5. Observaciones al PDF (señaladas, **no** modificadas)
 
@@ -110,9 +97,6 @@ Revisar en *Billing → Overview*: debe decir **Free trial account**, con crédi
 9. **Act. 3, Paso 3:** dice "Detalla la VM" (probable error por "Detén"). Se interpreta como detenerla.
 10. **Act. 3, Paso 4:** sube `/var/log/syslog`, que puede no existir en la imagen elegida. Se usa un archivo de prueba propio. **Aplicado:** en la Sección 9.5 se generó y subió `prueba_p06.log` (74 bytes) a Cloud Storage verificando su integridad mediante `md5_hash` y `crc32c_hash`.
 11. **Entregables:** el PDF pide capturas del "OCI console"; aquí corresponden a la consola de GCP.
-
-*(Nota rápida: dejé el punto 2 sin tocar porque no tiene tu etiqueta `[JUAN]`, pero cuando le avises a Diego puedes comentarle que tú sí creaste la VM de Ubuntu Server 24.04 en **VirtualBox 7.2** dentro de la Actividad 1 de la **P05**, para que él cierre ese `[PENDIENTE]`[cite: 1, 10].)*
-
 
 ## 6. Arquitectura y convenciones
 
