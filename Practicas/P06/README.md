@@ -489,7 +489,7 @@ Recordar: el Free Tier de Cloud Storage solo cubre regiones de EE. UU. (ver 4.1)
 ## 10. Actividad 4 — Análisis comparativo (20 pts) · Juan
 
 <!-- [JUAN] INICIO: Actividad 4 -->
-*Fecha de consulta y verificación de fuentes oficiales: 7 de diciembre de 2026.*
+*Fecha de consulta y verificación de fuentes oficiales: 6 de diciembre de 2026.*
 
 ### 10.1 Verificación de observaciones del PDF (Sección 5, puntos 5 a 8)
 
@@ -556,9 +556,6 @@ Los procesadores ARM modernos (Graviton4, Cobalt 100, Axion, Ampere) ofrecen ent
   - **Para una empresa grande con cargas predecibles y estables**, **AWS** ofrece el mayor potencial de ahorro total al combinar **Savings Plans / Reserved Instances a 3 años (hasta 72 %)** con migración a **Graviton4** (hasta 40 % mejor precio-rendimiento) y **Spot Instances** para procesamiento por lotes, superando la profundidad de descuento de GCP cuando existe madurez de FinOps para proyectar la capacidad a largo plazo.
 <!-- [JUAN] FIN: Actividad 4 -->
 
-
-## 11. Actividad 5 — Ensayo integrador (15 pts) · `[JUAN]`
-
 ## 11. Actividad 5 — Ensayo integrador (15 pts) · Juan
 
 <!-- [JUAN] INICIO: Actividad 5 -->
@@ -593,13 +590,6 @@ Para capitalizar esta demanda, el ingeniero del IPN deberá dominar cinco compet
 #### Conclusión
 
 El recorrido desde la consola web hasta la infraestructura autónoma confirma que la gestión de VMs en la nube dejó de ser un ejercicio operativo aislado para convertirse en una disciplina de ingeniería guiada por datos, automatización y cumplimiento regulatorio. La IA generativa impulsa tanto la escala del cómputo requerido como las herramientas capaces de optimizarlo, mientras que las regiones cloud en Querétaro y Monterrey abren la puerta a una nube soberana viable en México. Frente a este panorama, el diferencial del ingeniero en sistemas computacionales del IPN no será saber dónde hacer clic, sino diseñar sistemas distribuidos resilientes, seguros, eficientes en costos y alineados con las necesidades tecnológicas del país.
-<!-- [JUAN] FIN: Actividad 5 -->
-
-
-<!-- [JUAN] INICIO: Actividad 5 -->
-> **[JUAN]** Sección sin resolver.
->
-> Pendientes: ensayo "De la consola web a la infraestructura autónoma: cómo la IA está transformando la gestión de VMs en la nube" de 800 a 1200 palabras, con al menos 5 referencias de 2024 a 2026, contexto mexicano y perfil del ingeniero IPN. Archivo sugerido: `Practicas/P06/ensayo_P06.md` o integrarlo al reporte Word.
 <!-- [JUAN] FIN: Actividad 5 -->
 
 ---
@@ -669,18 +659,19 @@ Carpeta: `Practicas/P06/evidencias/P06/`. Solo se suben capturas **ya editadas**
 
 ## 14. Conclusiones
 
+
+
 **Aporte de Juan (Actividades 3, 4 y 5):**  
 En la Actividad 3 se comprobó de forma práctica cómo las herramientas nativas de Google Cloud permiten construir una estrategia integral de respaldo y recuperación: el snapshot manual de `vm-web-01` (704.02 MB en `us-central1`) y la programación semanal `politica-silver-semanal` automatizan la protección de discos incrementales, mientras que la creación de la Custom Image `img-vm-web-01` permitió aprovisionar `vm-web-02` con `nginx` operativo desde el primer arranque, reduciendo drásticamente el RTO. Asimismo, la carga de `prueba_p06.log` a Cloud Storage y la coincidencia exacta de los hashes locales (`md5_hash` y `crc32c_hash`) contra los metadatos del objeto demostraron cómo verificar la integridad de respaldos externos en Object Storage.
 
 En las Actividades 4 y 5, el contraste con documentación oficial vigente (2024–2026) permitió corregir imprecisiones del enunciado —como la distinción entre Google Axion (`C4A`) y `T2A`, la diferencia entre *Custom Image* y *Machine Image* en GCP, el ajuste de 2026 a la capa gratuita de OCI y las fechas reales de las cinco regiones cloud en México— y fundamentar decisiones de arquitectura bajo criterios de latencia, cumplimiento regulatorio y costos (FinOps). En conjunto, la práctica evidencia que la gestión moderna de VMs exige combinar automatización por CLI/IaC, esquemas de DR medibles (RPO/RTO) y criterio crítico ante el avance de la IA y la nube soberana en México.
-`[PENDIENTE: se redactan al terminar, solo con lo realmente observado. Parte de Diego: Act. 1 y 2. Parte de Juan: Act. 3 a 5.]` `[JUAN]`
+
 
 ## 15. Uso de IA
 
 Se usó **Claude (Anthropic)** como asistente de apoyo para: revisar el PDF de la práctica y señalar posibles errores, consultar documentación oficial de Google Cloud, proponer el reparto y la estructura del README y redactar comandos y borradores de respuestas. Las respuestas de reflexión son **borradores** que el equipo debe contrastar con lo observado y con las fuentes. Los comandos, resultados y capturas deben ser ejecutados y comprobados por el equipo. La IA no ejecutó recursos en la nube, no accedió a cuentas del equipo y no generó evidencias. `[CONFIRMAR: Diego y Juan revisan y ajustan esta declaración; Juan agrega cómo usó IA en sus secciones]`
 Se utilizó **Gemini (Google)** como asistente de apoyo para estructurar y depurar los comandos `gcloud` de la Actividad 3 en Cloud Shell (snapshots, programación semanal, Custom Image y verificación de hashes en Cloud Storage), contrastar las observaciones técnicas de la Actividad 4, y apoyar en la redacción y revisión de estilo del ensayo integrador de la Actividad 5. Todas las acciones en Google Cloud, capturas de pantalla, verificación de integridad y eliminación del bucket fueron ejecutadas directamente por Juan en su cuenta.
 
-## 16. Referencias (APA 7)
 
 ## 16. Referencias (APA 7)
 
