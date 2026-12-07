@@ -12,13 +12,7 @@ y al terminar cada sesión sigue la sección *Apagar y limpiar*.
 
 1. Entra a https://console.cloud.google.com con una cuenta de Google y activa la prueba gratuita (pide una tarjeta, no cobra mientras haya créditos).
 2. Crea un proyecto nuevo (por ejemplo `acortador-urls`) y anota su **ID**.
-3. En Cloud Shell, descarga el código (sube antes este proyecto a tu repositorio de GitHub):
-
-```bash
-git clone https://github.com/AntonyCanseco12/acortadorURLS_SD.git
-cd acortadorURLS_SD
-```
-
+3. En Cloud Shell, descarga el código (sube antes este proyecto a tu repositorio de GitHub)
 4. Define las variables (cámbialas y **vuelve a ejecutarlas** cada vez que Cloud Shell se reinicie):
 
 ```bash
