@@ -622,7 +622,12 @@ gcloud compute images delete img-vm-web-01
 gcloud compute snapshots delete snap-vm-web-01-manual
 gcloud compute resource-policies delete politica-silver-semanal --region=$REGION
 # El bucket gs://p06-respaldos-juan-1796563630 se eliminó al terminar la Act. 3
-gcloud compute instances list; gcloud compute disks list; gcloud compute snapshots list; gcloud compute images list --no-standard-images; gcloud compute resource-policies list; gcloud compute networks list; gcloud storage buckets list
+gcloud compute instances list;
+gcloud compute disks list; gcloud compute snapshots list;
+gcloud compute images list --no-standard-images;
+gcloud compute resource-policies list;
+gcloud compute networks list;
+gcloud storage buckets list
 ```
 
 Capturar el resultado vacío y, al día siguiente, el reporte de facturación. Si se creó un proyecto exclusivo para la práctica, también se puede eliminar el proyecto completo. `[PENDIENTE]`
