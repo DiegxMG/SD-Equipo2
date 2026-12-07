@@ -165,19 +165,6 @@ Exportaciones: `evidencias/P01/costos/` → `gcp_mexico.csv`, `gcp_eeuu.csv`
 * **Evidencias exportadas:** [PDF México](evidencias/costos/aws_mexico.csv) · [PDF EE. UU.](evidencias/costos/aws_eeuu.csv)
 Capturas: ![P01_A3_aws_Johnny06spider_1](evidencias/P01/P01_A3_aws_Johnny06spider_1.png) ![P01_A3_aws_Johnny06spider_2](evidencias/P01/P01_A3_aws_Johnny06spider_2.png)
 
-| Recurso | Unidad de cobro | Cantidad | Subtotal México (USD/mes) | Subtotal EE. UU. (USD/mes) | ¿Capa gratuita? |
-|---|---|---|---|---|---|
-| VM 2 vCPU / 4 GB + 30 GB SSD (EC2 `t3.medium`: 2 vCPU / 4 GB + EBS gp3) | Segundo/hora de instancia + GB-mes de disco | 730 h · 30 GB | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] |
-| BD relacional gestionada (RDS, p. ej. PostgreSQL `db.t3.small`: 2 vCPU / 2 GB) | Instancia-hora + GB-mes | 730 h · 20 GB | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] |
-| Almacenamiento de objetos 50 GB (S3 Standard) | GB-mes + solicitudes | 50 GB · 100 000 | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] |
-| Balanceador de carga de aplicación (ALB) | Hora de balanceador + LCU | 730 h | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] |
-| Salida a internet 100 GB (Data Transfer Out) | GB de salida | 100 GB | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] |
-| **Total mensual** | | | **[COMPLETAR]** | **[COMPLETAR]** | |
-| **Total anual** | | | **[COMPLETAR]** | **[COMPLETAR]** | |
-| **Diferencia México vs. EE. UU. (%)** | | | **[COMPLETAR]** | | |
-
-Capturas: ![P01_A3_aws_DiegxMG_1](evidencias/P01/P01_A3_aws_DiegxMG_1.png) ![P01_A3_aws_DiegxMG_2](evidencias/P01/P01_A3_aws_DiegxMG_2.png)
-Exportaciones: `evidencias/P01/costos/` → `aws_mexico.csv`, `aws_eeuu.csv`
 
 > Cálculo de la diferencia: `(Total México − Total EE. UU.) / Total EE. UU. × 100`.
 
@@ -219,29 +206,6 @@ AWS     y     Google Cloude
 | **Google Cloud** | Cloud Storage | Objetos | Durabilidad y replicación | Objetos y permisos | GiB-hora / GB-mes (`$0.000035616 USD/GiB-h` en Standard) + operaciones + GB salida | Sí (*Always Free*: 5 GB en EE. UU. + créditos `$300 USD`) | Sí (`northamerica-south1`) | [Ver captura](evidencias/P01/P01_B1_gcp_Johnny06spider_6.png) |
 | **Google Cloud** | Vertex AI | IA gestionada | Modelo, GPU/TPU, inferencia y plataforma de entrenamiento | Prompts, datos y configuración | Hora de máquina/GPU/TPU (`$0.1136926 USD/h` en `n4-standard-2`) o millón de tokens (IA generativa) | Sí (créditos `$300 USD` / 90 días; sin *Always Free*) | Sí (`northamerica-south1`) | [Ver captura](evidencias/P01/P01_B1_gcp_Johnny06spider_7.png) |
 
-**Google Cloud**
-
-| Servicio | Modelo | Administra el proveedor | Administras tú | Unidad de cobro | Capa gratuita | En México | Captura |
-|---|---|---|---|---|---|---|---|
-| Compute Engine | IaaS | Hardware, virtualización, red física | SO, runtime, aplicación, datos | Segundo de vCPU/RAM + GB-mes de disco + GB de salida | [COMPLETAR] | [COMPLETAR] | [1](evidencias/P01/P01_B1_gcp_DiegxMG_1.png) |
-| App Engine / Cloud Run | PaaS | SO, runtime, parches, escalado | Aplicación y datos | vCPU-segundo / instancia-hora | [COMPLETAR] | [COMPLETAR] | [2](evidencias/P01/P01_B1_gcp_DiegxMG_2.png) |
-| Cloud Run functions | FaaS | Ejecución, escalado, disponibilidad | Código de la función | Invocación + GB-segundo | [COMPLETAR] | [COMPLETAR] | [3](evidencias/P01/P01_B1_gcp_DiegxMG_3.png) |
-| Google Kubernetes Engine (GKE) | Contenedores gestionados | Plano de control del orquestador | Imágenes y manifiestos | Nodos por hora + cuota de clúster | [COMPLETAR] | [COMPLETAR] | [4](evidencias/P01/P01_B1_gcp_DiegxMG_4.png) |
-| Cloud SQL | BD gestionada | Instalación, parches, respaldos, réplicas | Esquema y datos | Instancia-hora + GB-mes | [COMPLETAR] | [COMPLETAR] | [5](evidencias/P01/P01_B1_gcp_DiegxMG_5.png) |
-| Cloud Storage | Almacenamiento de objetos | Durabilidad y replicación | Objetos y permisos | GB-mes + solicitudes + GB de salida | [COMPLETAR] | [COMPLETAR] | [6](evidencias/P01/P01_B1_gcp_DiegxMG_6.png) |
-| Vertex AI | IA gestionada | Modelo, GPU, inferencia | Prompts y datos | Por millón de tokens / hora de nodo | [COMPLETAR] | [COMPLETAR] | [7](evidencias/P01/P01_B1_gcp_DiegxMG_7.png) |
-
-**AWS**
-
-| Servicio | Modelo | Administra el proveedor | Administras tú | Unidad de cobro | Capa gratuita | En México | Captura |
-|---|---|---|---|---|---|---|---|
-| EC2 | IaaS | Hardware, virtualización, red física | SO, runtime, aplicación, datos | Segundo/hora de instancia + GB-mes de disco + GB de salida | [COMPLETAR] | [COMPLETAR] | [1](evidencias/P01/P01_B1_aws_DiegxMG_1.png) |
-| Elastic Beanstalk / App Runner | PaaS | SO, runtime, parches, escalado | Aplicación y datos | Instancia-hora / vCPU-segundo | [COMPLETAR] | [COMPLETAR] | [2](evidencias/P01/P01_B1_aws_DiegxMG_2.png) |
-| Lambda | FaaS | Ejecución, escalado, disponibilidad | Código de la función | Invocación + GB-segundo | [COMPLETAR] | [COMPLETAR] | [3](evidencias/P01/P01_B1_aws_DiegxMG_3.png) |
-| EKS / ECS | Contenedores gestionados | Plano de control del orquestador | Imágenes y manifiestos | Nodos por hora; plano de control de EKS: 0.10 USD/h | [COMPLETAR] | [COMPLETAR] | [4](evidencias/P01/P01_B1_aws_DiegxMG_4.png) |
-| RDS / DynamoDB | BD gestionada | Instalación, parches, respaldos, réplicas | Esquema y datos | Instancia-hora + GB-mes + IOPS | [COMPLETAR] | [COMPLETAR] | [5](evidencias/P01/P01_B1_aws_DiegxMG_5.png) |
-| S3 | Almacenamiento de objetos | Durabilidad y replicación | Objetos y permisos | GB-mes + solicitudes + GB de salida | [COMPLETAR] | [COMPLETAR] | [6](evidencias/P01/P01_B1_aws_DiegxMG_6.png) |
-| Bedrock | IA gestionada | Modelo, GPU, inferencia | Prompts y datos | Por millón de tokens | [COMPLETAR] | [COMPLETAR] | [7](evidencias/P01/P01_B1_aws_DiegxMG_7.png) |
 
 #### Servicio SaaS identificado (GitHub)
 
@@ -250,14 +214,6 @@ AWS     y     Google Cloude
 * **¿Por qué no aparece en la consola de AWS o Google Cloud?** Porque un SaaS entrega la aplicación final lista para el usuario bajo suscripción y abstrae por completo la infraestructura, el sistema operativo, el runtime y el código, a diferencia de las consolas de nube de infraestructura enfocadas en aprovisionar y administrar recursos técnicos.
 * **Evidencia:** ![Ver captura de precios de GitHub](evidencias/P01/P01_B1_SaaS_Johnny06spider_1.png)
 
-
-
-### SaaS (captura de precios)
-
-- **SaaS elegido:** GitHub (plan de pago por usuario)
-- **Unidad de cobro:** usuario por mes — [COMPLETAR precio visto en la captura]
-- **Captura:** ![P01_B1_saas_DiegxMG_1](evidencias/P01/P01_B1_saas_DiegxMG_1.png)
-- **¿Por qué no aparece en la consola de una nube de infraestructura?** Porque en SaaS el proveedor administra toda la pila y el cliente solo usa y configura la aplicación; las consolas de nube de infraestructura exponen servicios que el cliente combina y administra parcialmente (IaaS, PaaS, FaaS), no productos finales de licencia por usuario.
 
 ---
 
