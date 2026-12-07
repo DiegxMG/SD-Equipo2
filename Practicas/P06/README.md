@@ -22,9 +22,9 @@ Repositorio: <https://github.com/DiegxMG/SD-Equipo2> · Enunciado: `Practicas/P0
 | Preparación y verificación de condiciones de GCP | Diego | — | ☐ |
 | Act. 1 — VM en la nube | Diego | 20 | ☐ |
 | Act. 2 — Redes y comunicación entre VMs | Diego | 25 | ☐ |
-| Act. 3 — Respaldos y recuperación | Juan | 20 | ☐ `[JUAN]` |
-| Act. 4 — Análisis comparativo | Juan | 20 | ☐ `[JUAN]` |
-| Act. 5 — Ensayo integrador | Juan | 15 | ☐ `[JUAN]` |
+| Act. 3 — Respaldos y recuperación | Juan | 20 | ☐  |
+| Act. 4 — Análisis comparativo | Juan | 20 | ☐  |
+| Act. 5 — Ensayo integrador | Juan | 15 | ☐  |
 | Integración: README, reporte Word, evidencias, referencias, Uso de IA, limpieza | Diego | — | ☐ |
 
 ## 2. Introducción y alcance
@@ -97,6 +97,23 @@ Revisar en *Billing → Overview*: debe decir **Free trial account**, con crédi
 10. **Act. 3, Paso 4:** sube `/var/log/syslog`, que puede no existir en la imagen elegida. Se usa un archivo de prueba propio. `[JUAN]`
 11. **Entregables:** el PDF pide capturas del "OCI console"; aquí corresponden a la consola de GCP.
 
+## 5. Observaciones al PDF (señaladas, **no** modificadas)
+
+1. **Nombre de la red:** Act. 1, Paso 1 pide `vcn-practica4` en la práctica 6.
+2. **Práctica de VirtualBox:** la Act. 1 (pregunta c) y los requisitos previos mencionan la Práctica 3 como la de VM locales con VirtualBox. En nuestro repo la práctica de virtualización es la **P05** y la P03 trata modelos de servicio y despliegue. **Confirmado:** además de Docker y Kind (Actividades 2 y 3), en la Actividad 1 de la **P05** sí se creó una VM local (`ubuntu-p05`, Ubuntu Server 24.04.5 LTS, 2 vCPU, 2 GB de RAM, disco dinámico de 20 GB y red NAT) utilizando **Oracle VirtualBox 7.2.16**, por lo que la comparación de la Act. 1 (pregunta c) debe referirse a esa actividad de la P05.
+3. **Fechas desactualizadas:** el encabezado dice "Marzo 2026" y el marco teórico dice estar actualizado a marzo de 2026, pero la portada dice "Octubre 2026". Hoy es noviembre de 2026. Las cifras de mercado y los datos de proveedores pueden estar viejos.
+4. **Paginación:** todas las páginas dicen "Página 6 de 11" aunque el PDF tiene 14.
+5. **Cifras no verificadas del PDF:** límites Always Free de OCI, porcentajes de mercado, "4 VMs ARM / 24 GB", "$300 por 30 días" en OCI, y "160 OCPUs / 1 TB" en Ampere A1. Como se usa GCP, solo importan para la Act. 4. **Verificado (7/dic/2026):** en agosto de 2026 OCI redujo el límite *Always Free* de `VM.Standard.A1.Flex` para cuentas puramente gratuitas de 4 OCPUs / 24 GB RAM a **2 OCPUs / 12 GB RAM** (1,500 OCPU-h/mes), manteniendo las 2 `E2.1.Micro`, los $300 USD por 30 días de crédito inicial y el tope de 160 OCPUs / 1 TB en instancias *bare-metal* Ampere A1 (`BM.Standard.A1.160`). En cuota de mercado (Synergy Research Group, cierre 2025): AWS ~29–30 %, Azure ~20–21 %, Google Cloud ~13–14 % y OCI ~3 % (ver Sección 10.1).
+6. **Tabla 3.2, fila "Procesador ARM" de Google:** dice "Axion (T2A)". T2A es otra serie de Google distinta de Axion. **Verificado (7/dic/2026):** la serie **Tau T2A** utiliza procesadores **Ampere Altra**, mientras que **Google Axion** (Arm Neoverse V2, lanzado en 2024) impulsa la serie **`C4A`** (ver Sección 10.1).
+7. **Tabla 3.2, fila "Imagen de SO" de Google:** dice "Machine Image". En GCP una *image* y una *machine image* son recursos distintos. **Verificado (7/dic/2026):** el equivalente directo a una AMI / imagen de SO es una **Custom Image** (o *OS Image*); una **Machine Image** captura la VM completa (todos sus discos, metadatos y configuración de instancia) (ver Sección 10.1).
+8. **Fechas de regiones en México (sección 3.7.5):** conviene verificar la fecha de AWS ("mayo de 2025") y de Azure ("2023"). **Verificado (7/dic/2026):** las fechas oficiales de disponibilidad general (*GA*) son **mayo de 2024** para Azure `Mexico Central` (no 2023) y **14 de enero de 2025** para AWS `mx-central-1` (no mayo de 2025); además, OCI Querétaro abrió en julio de 2022, OCI Monterrey en octubre de 2023 y GCP Querétaro (`northamerica-south1`) el 5 de diciembre de 2024 (ver Sección 10.1).
+9. **Act. 3, Paso 3:** dice "Detalla la VM" (probable error por "Detén"). Se interpreta como detenerla.
+10. **Act. 3, Paso 4:** sube `/var/log/syslog`, que puede no existir en la imagen elegida. Se usa un archivo de prueba propio. **Aplicado:** en la Sección 9.5 se generó y subió `prueba_p06.log` (74 bytes) a Cloud Storage verificando su integridad mediante `md5_hash` y `crc32c_hash`.
+11. **Entregables:** el PDF pide capturas del "OCI console"; aquí corresponden a la consola de GCP.
+
+*(Nota rápida: dejé el punto 2 sin tocar porque no tiene tu etiqueta `[JUAN]`, pero cuando le avises a Diego puedes comentarle que tú sí creaste la VM de Ubuntu Server 24.04 en **VirtualBox 7.2** dentro de la Actividad 1 de la **P05**, para que él cierre ese `[PENDIENTE]`[cite: 1, 10].)*
+
+
 ## 6. Arquitectura y convenciones
 
 ### 6.1 Equivalencias OCI → GCP usadas
@@ -108,9 +125,9 @@ Revisar en *Billing → Overview*: debe decir **Free trial account**, con crédi
 | Red virtual | VCN (regional) | VPC (global, subredes regionales) |
 | Firewall | Security List / NSG | Reglas de firewall de VPC (con etiquetas) |
 | Disco de arranque | Boot volume | Boot disk (Persistent Disk) |
-| Respaldo de disco | Volume backup | Snapshot `[JUAN]` |
-| Imagen propia | Custom image | Custom image `[JUAN]` |
-| Almacenamiento de objetos | Object Storage | Cloud Storage `[JUAN]` |
+| Respaldo de disco | Volume backup (política Silver) | Snapshot + Snapshot schedule (`politica-silver-semanal`) |
+| Imagen propia | Custom image | Custom image (`img-vm-web-01`) |
+| Almacenamiento de objetos | Object Storage | Cloud Storage (bucket regional en `us-central1`) |
 | Terminal en el navegador | Cloud Shell | Cloud Shell |
 
 ### 6.2 Nombres y rangos
