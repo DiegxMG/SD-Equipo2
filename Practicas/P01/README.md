@@ -5,6 +5,7 @@
 - **Equipo:** Equipo 2
 - **Proveedores usados:** Google Cloud, Amazon Web Services (AWS) y Azure
 - **Sesiones:** A (1 de septiembre de 2026) · B (8 de septiembre de 2026)
+
 ---
 
 ## 0. Integrantes
@@ -13,6 +14,7 @@
 |---|--------|--------|----------------|---------------------------------|
 | 1 | Diego Mendieta Gonzalez | 2024630077 | DiegxMG | dmendieta2005@gmail.com |
 | 2 | Mirón Xochipa Juan Antonio | 2020630680 | Johnny06spider | jmironx1600@alumno.ipn.mx |
+
 ---
 
 ## 1. Cuentas del equipo y reconocimiento de la consola (Actividad A1)
@@ -23,8 +25,8 @@
 |---|---|---|---|---|---|---|
 | Diego Mendieta Gonzalez | Google Cloud | ID del proyecto: `project-6800c28f-c7a6-492a-84e` (nombre: My First Project · número: 403204069542) | Cuenta de facturación + proyecto | Sí · `northamerica-south1` (Querétaro) | Crédito de bienvenida de MXN 5,344.19 (equivalente a los 300 USD de la prueba; la cuenta factura en pesos) · vence el 4 de enero de 2027 (41 días restantes al 24 nov 2026) | dmendieta2005@gmail.com |
 | Diego Mendieta Gonzalez | AWS | ID de cuenta: `739854784028` (nombre de la cuenta: Diego Mendieta) | Cuenta de AWS | Sí · `mx-central-1` (Querétaro), habilitada y seleccionada en la consola | 0.00 USD de crédito disponible (Billing → Credits, 24 nov 2026) | dmendieta2005@gmail.com |
-| Mirón Xochipa Juan Antonio | Azure | ID del proyecto: `f94bf4d9-8097-4794-adf6-a5466ca28563` | Suscripción (Azure for Students) | Sí · `Mexico Central` (Querétaro) | 100 USD por 12 meses + servicios gratuitos; renovable cada año mientras seas estudiante (Expira el viernes, 15 de octubre de 2027) | jmironx1600@alumno.ipn.mx |
-| Mirón Xochipa Juan Antonio | AWS | ID de cuenta (12 dígitos): `934225420805` | Cuenta de AWS | Sí · `mx-central-1` (Querétaro) | 100 USD al abrir la cuenta + hasta 100 USD más por completar cinco actividades guiadas (una de ellas es crear un presupuesto (Vence Abril 15 del 2027)) | jmironx1600@alumno.ipn.mx |
+| Mirón Xochipa Juan Antonio | Azure | ID del proyecto: `f94bf4d9-8097-4794-adf6-a5466ca28563` | Suscripción (Azure for Students) | Sí · `Mexico Central` (Querétaro) | 100 USD por 12 meses + servicios gratuitos; renovable cada año mientras seas estudiante (expira el viernes 15 de octubre de 2027) | jmironx1600@alumno.ipn.mx |
+| Mirón Xochipa Juan Antonio | AWS | ID de cuenta (12 dígitos): `934225420805` | Cuenta de AWS | Sí · `mx-central-1` (Querétaro) | 100 USD al abrir la cuenta + hasta 100 USD más por completar cinco actividades guiadas (una de ellas es crear un presupuesto) · vence el 15 de abril de 2027 | jmironx1600@alumno.ipn.mx |
 
 ### Evidencias A1 — Diego Mendieta Gonzalez (DiegxMG)
 
@@ -48,9 +50,9 @@
 
 | Captura | Azure | AWS |
 |---|---|---|
-| Panel de inicio con ID de cuenta/proyecto | ![PruebaAzure](evidencias/P01/P01_A1_azure_Johnny06spider_1.png) | ![P01_A1_aws_Johnny06spider_1](evidencias/P01/P01_A1_aws_Johnny06spider_1.png) |
-| Lista de regiones con México | ![P01_A1_gcp_Johnny06spider_2](evidencias/P01/P01_A1_azure_Johnny06spider_2.png) | ![P01_A1_aws_Johnny06spider_2](evidencias/P01/P01_A1_aws_Johnny06spider_2.png) |
-| Gasto 0.00 y créditos con vencimiento | ![P01_A1_gcp_Johnny06spider_3](evidencias/P01/P01_A1_azure_Johnny06spider_3.png) | ![P01_A1_aws_Johnny06spider_3](evidencias/P01/P01_A1_aws_Johnny06spider_3.png) |
+| Panel de inicio con ID de cuenta/proyecto | ![P01_A1_azure_Johnny06spider_1](evidencias/P01/P01_A1_azure_Johnny06spider_1.png) | ![P01_A1_aws_Johnny06spider_1](evidencias/P01/P01_A1_aws_Johnny06spider_1.png) |
+| Lista de regiones con México | ![P01_A1_azure_Johnny06spider_2](evidencias/P01/P01_A1_azure_Johnny06spider_2.png) | ![P01_A1_aws_Johnny06spider_2](evidencias/P01/P01_A1_aws_Johnny06spider_2.png) |
+| Gasto 0.00 y créditos con vencimiento | ![P01_A1_azure_Johnny06spider_3](evidencias/P01/P01_A1_azure_Johnny06spider_3.png) | ![P01_A1_aws_Johnny06spider_3](evidencias/P01/P01_A1_aws_Johnny06spider_3.png) |
 
 ---
 
@@ -65,30 +67,50 @@
 | Nombre | `P1-DiegxMG-gcp` |
 | Periodo | Mensual |
 | Alcance | Esta cuenta de facturación (todos los proyectos) · todos los servicios |
-| Créditos | Se **desmarcó** «Promotions and others» (para medir el consumo real contra los 300 USD) |
-| Monto | 5.00 (importe especificado; la cuenta de facturación está en pesos mexicanos, MXN)|
+| Créditos (configuración) | Se **desmarcó** «Promotions and others» (para medir el consumo real contra los 300 USD) |
+| Monto | 5.00 (importe especificado; la cuenta de facturación está en pesos mexicanos, MXN) |
 | Umbrales | 50 % ($2.50) · 90 % ($4.50) · 100 % ($5.00) del gasto real · 100 % ($5.00) del pronóstico (previsto) |
 | Notificación | Alertas por correo a administradores de facturación y usuarios (dmendieta2005@gmail.com); alertas a propietarios del proyecto desactivadas |
-| Créditos | La lista del presupuesto indica «No se usaron créditos» |
+| Créditos (estado) | La lista del presupuesto indica «No se usaron créditos» |
 | ID de la cuenta/proyecto visible | `project-6800c28f-c7a6-492a-84e` (en la tarjeta «Project info» de la captura A1_1) |
 
 | Fecha | Captura |
 |---|---|
-| 24 nov 2026 (presupuesto creado, `$0.00/$5.00`) \vert{} ![P01_A2_gcp_DiegxMG_1](evidencias/P01/P01_A2_gcp_DiegxMG_1.png) \vert{} \vert{} 1 dic 2026 (presupuesto vivo, 0.00) \vert{} ![P01_A2_gcp_DiegxMG_2](evidencias/P01/P01_A2_gcp_DiegxMG_2.png) \vert{} \vert{} 7 dic 2026 (estado OK) \vert{} ![P01_A2_gcp_DiegxMG_3](evidencias/P01/P01_A2_gcp_DiegxMG_3.png) \vert{} \vert{} Detalle del presupuesto (umbrales y destinatario) \vert{} ![P01_A2_gcp_DiegxMG_4](evidencias/P01/P01_A2_gcp_DiegxMG_4.png) \vert{}  ### 2.2 Diego Mendieta Gonzalez — AWS  \vert{} Campo \vert{} Presupuesto 1 \vert{} Presupuesto 2 \vert{} \vert{}---\vert{}---\vert{}---\vert{} \vert{} Nombre \vert{} `P1-DiegxMG-aws-cero` \vert{} `P1-DiegxMG-aws` \vert{} \vert{} Tipo \vert{} Presupuesto de costos · plantilla «Zero spend budget» \vert{} Presupuesto de costos · plantilla «Monthly cost budget» \vert{} \vert{} Periodo \vert{} Mensual · inicio 2026-11-01 \vert{} Mensual · inicio 2026-11-01 \vert{} \vert{} Monto \vert{} 1.00 USD (la plantilla lo fija en 1 USD y avisa al superar 0.01 USD) \vert{} 5.00 USD \vert{} \vert{} Umbrales \vert{} Costo real > 0.01 USD (1 \% del monto) \vert{} 3 alertas de la plantilla: costo real > 85 \% (4.25 USD), costo previsto > 100 \% (5.00 USD) y costo real > 100 \% \vert{} \vert{} Estado \vert{} En buen estado · 0.00 USD gastados \vert{} En buen estado · 0.00 USD gastados \vert{} \vert{} Destinatario \vert{} dmendieta2005@gmail.com (verificado) \vert{} dmendieta2005@gmail.com (verificado) \vert{}  Además: en Billing preferences → Alert preferences están activadas las **alertas del nivel gratuito de AWS** (entregadas a dmendieta2005@gmail.com); las alertas de facturación de CloudWatch aparecen como «No entregado».  \vert{} Fecha \vert{} Captura \vert{} \vert{}---\vert{}---\vert{} \vert{} 24 nov 2026 (lista de Budgets con ambos, `0.00 US$` utilizado) | ![P01_A2_aws_DiegxMG_1](evidencias/P01/P01_A2_aws_DiegxMG_1.png) |
+| 24 nov 2026 (presupuesto creado, `$0.00/$5.00`) | ![P01_A2_gcp_DiegxMG_1](evidencias/P01/P01_A2_gcp_DiegxMG_1.png) |
+| 1 dic 2026 (presupuesto vivo, 0.00) | ![P01_A2_gcp_DiegxMG_2](evidencias/P01/P01_A2_gcp_DiegxMG_2.png) |
+| 7 dic 2026 (estado OK) | ![P01_A2_gcp_DiegxMG_3](evidencias/P01/P01_A2_gcp_DiegxMG_3.png) |
+| Detalle del presupuesto (umbrales y destinatario) | ![P01_A2_gcp_DiegxMG_4](evidencias/P01/P01_A2_gcp_DiegxMG_4.png) |
+
+### 2.2 Diego Mendieta Gonzalez — AWS
+
+| Campo | Presupuesto 1 | Presupuesto 2 |
+|---|---|---|
+| Nombre | `P1-DiegxMG-aws-cero` | `P1-DiegxMG-aws` |
+| Tipo | Presupuesto de costos · plantilla «Zero spend budget» | Presupuesto de costos · plantilla «Monthly cost budget» |
+| Periodo | Mensual · inicio 2026-11-01 | Mensual · inicio 2026-11-01 |
+| Monto | 1.00 USD (la plantilla lo fija en 1 USD y avisa al superar 0.01 USD) | 5.00 USD |
+| Umbrales | Costo real > 0.01 USD (1 % del monto) | 3 alertas de la plantilla: costo real > 85 % (4.25 USD), costo previsto > 100 % (5.00 USD) y costo real > 100 % |
+| Estado | En buen estado · 0.00 USD gastados | En buen estado · 0.00 USD gastados |
+| Destinatario | dmendieta2005@gmail.com (verificado) | dmendieta2005@gmail.com (verificado) |
+
+Además: en Billing preferences → Alert preferences están activadas las **alertas del nivel gratuito de AWS** (entregadas a dmendieta2005@gmail.com); las alertas de facturación de CloudWatch aparecen como «No entregado».
+
+| Fecha | Captura |
+|---|---|
+| 24 nov 2026 (lista de Budgets con ambos, `0.00 US$` utilizado) | ![P01_A2_aws_DiegxMG_1](evidencias/P01/P01_A2_aws_DiegxMG_1.png) |
 | 1 dic 2026 (presupuesto vivo, 0.00) | ![P01_A2_aws_DiegxMG_2](evidencias/P01/P01_A2_aws_DiegxMG_2.png) |
 | 7 dic 2026 (estado OK) | ![P01_A2_aws_DiegxMG_3](evidencias/P01/P01_A2_aws_DiegxMG_3.png) |
 | Detalle del presupuesto de gasto cero | ![P01_A2_aws_DiegxMG_4](evidencias/P01/P01_A2_aws_DiegxMG_4.png) |
 | Detalle del presupuesto mensual | ![P01_A2_aws_DiegxMG_5](evidencias/P01/P01_A2_aws_DiegxMG_5.png) |
 | Preferencias de alertas: alertas del nivel gratuito activadas | ![P01_A2_aws_DiegxMG_6](evidencias/P01/P01_A2_aws_DiegxMG_6.png) |
 
-
-  ### 2.3 Mirón Xochipa Juan Antonio (Johnny06spider) — Azure y AWS
+### 2.3 Mirón Xochipa Juan Antonio (Johnny06spider) — Azure y AWS
 
 | Campo | Azure | AWS |
 |---|---|---|
 | Nombre(s) del presupuesto | `P1-Johnny-azure` | `P1-Johnny-aws-cero` y `P2-5US-Johnny-aws` |
-| Monto y periodo | 5 USD · Mensual (Inició 1/10/2026) | El P1 fue de 1 Dollar USD y el P2 fue de 5 Dollars USD (Mensual-Inició 1/10/2026)|
-| Umbrales |Coste previsto 100% USD 5, Coste real 50% USD 3, Coste real 80% USD 4, Coste real 100% USD 5 | Costo real > 0,01 US$ (1 USD), Referenced by Costo real > 100% Costo real > 85% Costo previsto > 100 % (5 USD) |
+| Monto y periodo | 5 USD · Mensual (inició 1/10/2026) | P1: 1 USD · P2: 5 USD · Mensual (inició 1/10/2026) |
+| Umbrales | Coste previsto 100 % (5 USD), coste real 50 % (3 USD), coste real 80 % (4 USD) y coste real 100 % (5 USD) | P1: costo real > 0.01 USD (1 USD) · P2: costo real > 85 %, costo previsto > 100 % (5 USD) y costo real > 100 % |
 | Destinatario | jmironx1600@alumno.ipn.mx | jmironx1600@alumno.ipn.mx |
 
 | Fecha | Azure | AWS |
@@ -96,7 +118,7 @@
 | 1/10/2026 | ![P01_A2_azure_Johnny06spider_1](evidencias/P01/P01_A2_azure_Johnny06spider_1.png) | ![P01_A2_aws_Johnny06spider_1](evidencias/P01/P01_A2_aws_Johnny06spider_1.png) |
 | 2/10/2026 | ![P01_A2_azure_Johnny06spider_2](evidencias/P01/P01_A2_azure_Johnny06spider_2.png) | ![P01_A2_aws_Johnny06spider_2](evidencias/P01/P01_A2_aws_Johnny06spider_2.png) |
 | Al día actual | ![P01_A2_azure_Johnny06spider_3](evidencias/P01/P01_A2_azure_Johnny06spider_3.png) | ![P01_A2_aws_Johnny06spider_3](evidencias/P01/P01_A2_aws_Johnny06spider_3.png) |
-| Detalle y correo de notificación| ![P01_A2_azure_Johnny06spider_4](evidencias/P01/P01_A2_azure_Johnny06spider_4.png) | ![P01_A2_aws_Johnny06spider_4](evidencias/P01/P01_A2_aws_Johnny06spider_4.png) ![P01_A2_aws_Johnny06spider_5](evidencias/P01/P01_A2_aws_Johnny06spider_5.png) |
+| Detalle y correo de notificación | ![P01_A2_azure_Johnny06spider_4](evidencias/P01/P01_A2_azure_Johnny06spider_4.png) | ![P01_A2_aws_Johnny06spider_4](evidencias/P01/P01_A2_aws_Johnny06spider_4.png) ![P01_A2_aws_Johnny06spider_5](evidencias/P01/P01_A2_aws_Johnny06spider_5.png) |
 
 ---
 
@@ -121,6 +143,7 @@ Comparación: región de México contra la región de EE. UU. más barata (`us-c
 | **Diferencia México vs. EE. UU. (%)** | | | **+9.34 %** (+7.16 USD/mes) | | |
 
 Capturas: ![P01_A3_gcp_DiegxMG_1](evidencias/P01/P01_A3_gcp_DiegxMG_1.png) ![P01_A3_gcp_DiegxMG_2](evidencias/P01/P01_A3_gcp_DiegxMG_2.png)
+
 Exportaciones: `evidencias/P01/costos/` → `gcp_mexico.csv`, `gcp_eeuu.csv`
 
 ### Tabla 2b. AWS
@@ -139,9 +162,10 @@ Exportaciones: `evidencias/P01/costos/` → `gcp_mexico.csv`, `gcp_eeuu.csv`
 
 - **Diferencia porcentual (México vs. EE. UU.):** `+4.44 %` (+$4.85 USD/mes · +$58.20 USD/año)
 - **Enlaces de estimación:** [AWS México (Central)](https://calculator.aws/#/estimate?id=cfa292b89ddff6c7625a7ecdf85fc81085112d00) · [AWS US East (N. Virginia)](https://calculator.aws/#/estimate?id=d0c7f6c075cbb17344b8c7f0ff7b1d77d38a5caf)
-- **Evidencias exportadas:** [PDF México](evidencias/costos/aws_mexico.csv) · [PDF EE. UU.](evidencias/costos/aws_eeuu.csv)
+- **Evidencias exportadas:** [CSV México](evidencias/P01/costos/aws_mexico.csv) · [CSV EE. UU.](evidencias/P01/costos/aws_eeuu.csv)
 
 Capturas: ![P01_A3_aws_Johnny06spider_1](evidencias/P01/P01_A3_aws_Johnny06spider_1.png) ![P01_A3_aws_Johnny06spider_2](evidencias/P01/P01_A3_aws_Johnny06spider_2.png)
+
 Exportaciones: `evidencias/P01/costos/` → `aws_mexico.csv`, `aws_eeuu.csv`
 
 > Cálculo de la diferencia: `(Total México − Total EE. UU.) / Total EE. UU. × 100`.
@@ -149,6 +173,7 @@ Exportaciones: `evidencias/P01/costos/` → `aws_mexico.csv`, `aws_eeuu.csv`
 ### Estimación preliminar del proyecto (punto de partida de la Tarea 14 y la Fase 1)
 
 **Proveedor candidato:** Google Cloud
+
 **Idea del proyecto en una línea:** Servicio web acortador de URLs con redirección rápida, generación de enlaces personalizados y conteo básico de clics.
 
 | Recurso del proyecto | Servicio | Unidad de cobro | Cantidad estimada | USD/mes | ¿Capa gratuita? |
@@ -188,7 +213,7 @@ Se revisaron 7 servicios por proveedor **sin crear ningún recurso** (asistente 
 - **Servicio:** GitHub (modelo SaaS)
 - **Unidad de cobro:** Usuario por mes (`$0 USD` Free · `$4 USD`/usuario/mes Team · `$21 USD`/usuario/mes Enterprise)
 - **¿Por qué no aparece en la consola de AWS o Google Cloud?** Porque un SaaS entrega la aplicación final lista para el usuario bajo suscripción y abstrae por completo la infraestructura, el sistema operativo, el runtime y el código, a diferencia de las consolas de nube de infraestructura enfocadas en aprovisionar y administrar recursos técnicos.
-- **Evidencia:** ![Ver captura de precios de GitHub](evidencias/P01/P01_B1_SaaS_Johnny06spider_1.png)
+- **Evidencia:** ![Captura de precios de GitHub](evidencias/P01/P01_B1_SaaS_Johnny06spider_1.png)
 
 #### Capturas adicionales de Diego Mendieta Gonzalez (DiegxMG)
 
@@ -220,7 +245,7 @@ Se revisaron 7 servicios por proveedor **sin crear ningún recurso** (asistente 
 |---|---|---|
 | Inventario sin cómputo, red ni almacenamiento encendidos | ![P01_B3_gcp_DiegxMG_1](evidencias/P01/P01_B3_gcp_DiegxMG_1.png) | ![P01_B3_aws_DiegxMG_1](evidencias/P01/P01_B3_aws_DiegxMG_1.png) |
 | Gasto del mes 0.00 y saldo de créditos (con fecha visible) | ![P01_B3_gcp_DiegxMG_2](evidencias/P01/P01_B3_gcp_DiegxMG_2.png) | ![P01_B3_aws_DiegxMG_2](evidencias/P01/P01_B3_aws_DiegxMG_2.png) |
-| Listado de presupuestos en estado OK (8 sep) | ![P01_A2_gcp_DiegxMG_3](evidencias/P01/P01_A2_gcp_DiegxMG_3.png) | ![P01_A2_aws_DiegxMG_3](evidencias/P01/P01_A2_aws_DiegxMG_3.png) |
+| Listado de presupuestos en estado OK (7 dic) | ![P01_A2_gcp_DiegxMG_3](evidencias/P01/P01_A2_gcp_DiegxMG_3.png) | ![P01_A2_aws_DiegxMG_3](evidencias/P01/P01_A2_aws_DiegxMG_3.png) |
 | Recursos que existían y justificación | Ninguno: el panel de Compute Engine no muestra instancias | Sin cómputo, red ni almacenamiento. Resource Explorer lista 4 recursos de gestión: dos de `resource-explorer-2` (índice y vista), un presupuesto (`budgets`) y un rol de servicio de IAM creado por Resource Explorer. No generan costo. |
 
 ### Mirón Xochipa Juan Antonio (Johnny06spider)
@@ -230,7 +255,7 @@ Se revisaron 7 servicios por proveedor **sin crear ningún recurso** (asistente 
 | Inventario sin cómputo, red ni almacenamiento encendidos | ![P01_B3_azure_Johnny06spider_1](evidencias/P01/P01_B3_azure_Johnny06spider_1.png) | ![P01_B3_aws_Johnny06spider_1](evidencias/P01/P01_B3_aws_Johnny06spider_1.png) |
 | Gasto del mes 0.00 y saldo de créditos | ![P01_B3_azure_Johnny06spider_2](evidencias/P01/P01_B3_azure_Johnny06spider_2.png) | ![P01_B3_aws_Johnny06spider_2](evidencias/P01/P01_B3_aws_Johnny06spider_2.png) |
 | Listado de presupuestos en estado OK (8 sep) | ![P01_A2_azure_Johnny06spider_3](evidencias/P01/P01_A2_azure_Johnny06spider_3.png) | ![P01_A2_aws_Johnny06spider_3](evidencias/P01/P01_A2_aws_Johnny06spider_3.png) |
-| Recursos que existían y justificación | NINGUNO | NINGUNO |
+| Recursos que existían y justificación | Ninguno | Ninguno |
 
 ---
 
@@ -243,7 +268,7 @@ Google Cloud factura a nivel de cuenta de facturación y proyecto, y AWS a nivel
 Con nuestras estimaciones, la región de México resultó 9.34 % más cara en Google Cloud (total de 83.80 vs. 76.64 USD/mes, es decir, 7.16 USD más al mes y unos 86 USD más al año) y 4.44 % más cara en AWS (total 114.08 vs. 109.23 USD/mes). En Google Cloud la mayor diferencia en dólares estuvo en la VM con su disco (49.49 vs. 45.40 USD, 4.09 USD de diferencia); en porcentaje fue el almacenamiento de objetos (1.53 vs. 1.12 USD, 36.6 %), aunque con montos pequeños. En AWS la mayor diferencia estuvo en la base de datos relacional gestionada (RDS MySQL), con 2.31 USD (52.06 vs. 49.75 USD/mes). Elegiríamos México de todos modos cuando importe la latencia para usuarios en el país, cuando los datos personales deban quedar bajo jurisdicción mexicana o convenga facilitar el cumplimiento de la LFPDPPP, o cuando la residencia de datos sea un requisito del cliente. Para un proyecto escolar sin restricciones legales o de latencia crítica, conviene elegir la región de EE. UU. por su menor costo mensual y anual.
 
 **3. ¿Qué sigue cobrando si apago la máquina virtual?**
-En la arquitectura de referencia siguen cobrando: el disco SSD de 30 GB (GB-mes), las instantáneas si existen (GB-mes), la dirección IPv4 pública (en AWS 0.005 USD por hora, unos 3.6 USD al mes), el balanceador de carga (por hora, haya o no tráfico), la base de datos gestionada (instancia-hora, aunque nadie la consulte), el almacenamiento de objetos de 50 GB (GB-mes más solicitudes) y el tráfico de salida a internet (por GB). Apagar la VM solo detiene el cargo del cómputo; los demás recursos deben eliminarse o detenerse por separado. <!-- opcional: añade los montos que vieron en su calculadora -->
+En la arquitectura de referencia siguen cobrando: el disco SSD de 30 GB (GB-mes), las instantáneas si existen (GB-mes), la dirección IPv4 pública (en AWS 0.005 USD por hora, unos 3.6 USD al mes), el balanceador de carga (por hora, haya o no tráfico), la base de datos gestionada (instancia-hora, aunque nadie la consulte), el almacenamiento de objetos de 50 GB (GB-mes más solicitudes) y el tráfico de salida a internet (por GB). Apagar la VM solo detiene el cargo del cómputo; los demás recursos deben eliminarse o detenerse por separado.
 
 **4. Modelo de servicio para el cómputo del proyecto**
 Para un servicio web acortador de URLs con redirección rápida y conteo de clics conviene **PaaS / Serverless basado en contenedores (Cloud Run)** porque escala automáticamente a cero cuando no hay peticiones, absorbe picos de tráfico en las redirecciones sin tener que administrar ni parchar un sistema operativo, y evita pagar por una máquina virtual encendida las 24 horas. Eso implica una unidad de cobro por uso real: **vCPU-segundo (`$0.000018 USD`), GiB-segundo (`$0.000002 USD`) y millón de solicitudes (`$0.40 USD`)**. En la consola de Google Cloud vimos que el servicio está disponible en la región de México (`northamerica-south1`), cuenta con capa gratuita permanente (*Always Free* de 240,000 vCPU-s, 450,000 GiB-s y 2 millones de solicitudes al mes) y el excedente se cubre con el crédito de bienvenida de 300 USD.
@@ -286,18 +311,29 @@ Al comparar Google Cloud y AWS vimos que las unidades de cobro, la organización
 
 ## 10. Referencias
 
-AWS. (2025, 15 de julio). *AWS Free Tier now offers $200 in credits and 6-month free plan*. https://aws.amazon.com/about-aws/whats-new/2025/07/aws-free-tier-credits-month-free-plan/
-AWS. (2026). *Using a budget template (simplified)*. AWS Cost Management User Guide. https://docs.aws.amazon.com/cost-management/latest/userguide/budget-templates.html
-AWS. (2024). *New – AWS Public IPv4 Address Charge*. https://aws.amazon.com/blogs/aws/new-aws-public-ipv4-address-charge-public-ip-insights/
-AWS. (2026a). *Configuring budget actions*. AWS Cost Management User Guide. https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-controls.html
 AWS. (2020, 15 de octubre). *Announcing AWS Budgets Actions*. https://aws.amazon.com/about-aws/whats-new/2020/10/announcing-aws-budgets-actions/
-AWS. (2026). *AWS Pricing Calculator*. https://calculator.aws/
-Google Cloud. (2026). *Free Trial and Free Tier*. https://cloud.google.com/free
-Google Cloud. (2026). *Create, edit, or delete budgets and budget alerts*. https://cloud.google.com/billing/docs/how-to/budgets
-Google Cloud. (2026). *Pricing Calculator*. https://cloud.google.com/products/calculator
-Wiggers, S. (2026, 3 de julio). *Oracle Quietly Halves Free Tier Ampere A1 Compute Limits with No Public Announcement*. InfoQ. https://www.infoq.com/news/2026/07/oracle-cloud-free-tier-limits/
-Mell, P. y Grance, T. (2011). *The NIST Definition of Cloud Computing* (SP 800-145). NIST. https://doi.org/10.6028/NIST.SP.800-145
+
+AWS. (2024). *New – AWS Public IPv4 Address Charge*. https://aws.amazon.com/blogs/aws/new-aws-public-ipv4-address-charge-public-ip-insights/
+
+AWS. (2025, 15 de julio). *AWS Free Tier now offers $200 in credits and 6-month free plan*. https://aws.amazon.com/about-aws/whats-new/2025/07/aws-free-tier-credits-month-free-plan/
+
+AWS. (2026a). *Configuring budget actions*. AWS Cost Management User Guide. https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-controls.html
+
+AWS. (2026b). *Using a budget template (simplified)*. AWS Cost Management User Guide. https://docs.aws.amazon.com/cost-management/latest/userguide/budget-templates.html
+
+AWS. (2026c). *AWS Pricing Calculator*. https://calculator.aws/
+
 FinOps Foundation. (2026). *FinOps Framework*. https://www.finops.org/framework/
+
+Google Cloud. (2026a). *Create, edit, or delete budgets and budget alerts*. https://cloud.google.com/billing/docs/how-to/budgets
+
+Google Cloud. (2026b). *Free Trial and Free Tier*. https://cloud.google.com/free
+
+Google Cloud. (2026c). *Pricing Calculator*. https://cloud.google.com/products/calculator
+
+Mell, P. y Grance, T. (2011). *The NIST Definition of Cloud Computing* (SP 800-145). NIST. https://doi.org/10.6028/NIST.SP.800-145
+
+Wiggers, S. (2026, 3 de julio). *Oracle Quietly Halves Free Tier Ampere A1 Compute Limits with No Public Announcement*. InfoQ. https://www.infoq.com/news/2026/07/oracle-cloud-free-tier-limits/
 
 ---
 
