@@ -32,12 +32,12 @@
 
 ## SLO 3: Frescura de métricas de clics (De dominio)
 * **Servicio:** `analitica-service` (pipeline `Pub/Sub` → `Analítica` → `Firestore`)
-* **SLI (definición):** Proporción de eventos de clic publicados en Pub/Sub que se procesan y quedan visibles en el panel web en $\le 2\text{ s}$.
-* **SLI (implementación):** Métrica `pubsub.googleapis.com/subscription/oldest_unacked_message_age` $\le 2\text{ s}$ en Cloud Monitoring dividida entre el total de mensajes publicados.
+* **SLI (definición):** Proporción de ventanas de 1 minuto en las que la antigüedad del mensaje sin confirmar más viejo en Pub/Sub se mantiene en $\le 2\text{ s}$, garantizando que los eventos de clic se procesen y se reflejen en el panel web dentro de ese umbral.
+* **SLI (implementación):** `(Minutos_válidos_con_oldest_unacked_message_age <= 2s) / Total_minutos_válidos`, medido mediante la métrica `pubsub.googleapis.com/subscription/oldest_unacked_message_age` en Cloud Monitoring sobre la ventana móvil de 30 días.
 * **Ventana:** 30 días móviles
 * **Objetivo (SLO):** ≥ 99.0%
 * **Presupuesto de error:** $1.0\% \times 43,200\text{ min} = 432\text{ min-equivalentes}$ por ventana de 30 días.
 * **Alertas:** Aviso al consumir 50% (216 min-eq); Crítica al 100% (432 min-eq).
 * **Política:** Si se agota el presupuesto, se pausan cambios en el esquema de analítica y se escalan consumidores en GKE Autopilot hasta recuperar el 25% del presupuesto.
-* **Responsable:** Juan Antonio Mirón
+* **Responsable:** Juan Antonio Mirón (`Johnny06spider`)
 * **Revisión:** Cada cierre parcial

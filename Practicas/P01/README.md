@@ -1,4 +1,4 @@
-//# Práctica 1 · Modelos de servicio y despliegue: consolas, calculadoras de costos y alertas de presupuesto
+# Práctica 1 · Modelos de servicio y despliegue: consolas, calculadoras de costos y alertas de presupuesto
 
 - **Sistemas Distribuidos · Grupo 7CV1 · ESCOM-IPN · Semestre 27/1**
 - **Profesor:** Rodrigo Ojeda Santillán
@@ -74,30 +74,9 @@
 
 | Fecha | Captura |
 |---|---|
-| 24 nov 2026 (presupuesto creado, `$0.00/$5.00`) | ![P01_A2_gcp_DiegxMG_1](evidencias/P01/P01_A2_gcp_DiegxMG_1.png) |
-| [COMPLETAR fecha: día siguiente] (presupuesto vivo, 0.00) | ![P01_A2_gcp_DiegxMG_2](evidencias/P01/P01_A2_gcp_DiegxMG_2.png) |
-| [COMPLETAR fecha: día de entrega] (estado OK) | ![P01_A2_gcp_DiegxMG_3](evidencias/P01/P01_A2_gcp_DiegxMG_3.png) |
-| Detalle del presupuesto (umbrales y destinatario) | ![P01_A2_gcp_DiegxMG_4](evidencias/P01/P01_A2_gcp_DiegxMG_4.png) |
-
-### 2.2 Diego Mendieta Gonzalez — AWS
-
-| Campo | Presupuesto 1 | Presupuesto 2 |
-|---|---|---|
-| Nombre | `P1-DiegxMG-aws-cero` | `P1-DiegxMG-aws` |
-| Tipo | Presupuesto de costos · plantilla «Zero spend budget» | Presupuesto de costos · plantilla «Monthly cost budget» |
-| Periodo | Mensual · inicio 2026-11-01 | Mensual · inicio 2026-11-01 |
-| Monto | 1.00 USD (la plantilla lo fija en 1 USD y avisa al superar 0.01 USD) | 5.00 USD |
-| Umbrales | Costo real > 0.01 USD (1 % del monto) | 3 alertas de la plantilla: costo real > 85 % (4.25 USD), costo previsto > 100 % (5.00 USD) y costo real > 100 % |
-| Estado | En buen estado · 0.00 USD gastados | En buen estado · 0.00 USD gastados |
-| Destinatario | dmendieta2005@gmail.com (verificado) | dmendieta2005@gmail.com (verificado) |
-
-Además: en Billing preferences → Alert preferences están activadas las **alertas del nivel gratuito de AWS** (entregadas a dmendieta2005@gmail.com); las alertas de facturación de CloudWatch aparecen como «No entregado».
-
-| Fecha | Captura |
-|---|---|
-| 24 nov 2026 (lista de Budgets con ambos, `0.00 US$` utilizado) | ![P01_A2_aws_DiegxMG_1](evidencias/P01/P01_A2_aws_DiegxMG_1.png) |
-| [COMPLETAR fecha: día siguiente] (presupuesto vivo, 0.00) | ![P01_A2_aws_DiegxMG_2](evidencias/P01/P01_A2_aws_DiegxMG_2.png) |
-| [COMPLETAR fecha: día de entrega] (estado OK) | ![P01_A2_aws_DiegxMG_3](evidencias/P01/P01_A2_aws_DiegxMG_3.png) |
+| 24 nov 2026 (presupuesto creado, `$0.00/$5.00`) \vert{} ![P01_A2_gcp_DiegxMG_1](evidencias/P01/P01_A2_gcp_DiegxMG_1.png) \vert{} \vert{} 1 dic 2026 (presupuesto vivo, 0.00) \vert{} ![P01_A2_gcp_DiegxMG_2](evidencias/P01/P01_A2_gcp_DiegxMG_2.png) \vert{} \vert{} 7 dic 2026 (estado OK) \vert{} ![P01_A2_gcp_DiegxMG_3](evidencias/P01/P01_A2_gcp_DiegxMG_3.png) \vert{} \vert{} Detalle del presupuesto (umbrales y destinatario) \vert{} ![P01_A2_gcp_DiegxMG_4](evidencias/P01/P01_A2_gcp_DiegxMG_4.png) \vert{}  ### 2.2 Diego Mendieta Gonzalez — AWS  \vert{} Campo \vert{} Presupuesto 1 \vert{} Presupuesto 2 \vert{} \vert{}---\vert{}---\vert{}---\vert{} \vert{} Nombre \vert{} `P1-DiegxMG-aws-cero` \vert{} `P1-DiegxMG-aws` \vert{} \vert{} Tipo \vert{} Presupuesto de costos · plantilla «Zero spend budget» \vert{} Presupuesto de costos · plantilla «Monthly cost budget» \vert{} \vert{} Periodo \vert{} Mensual · inicio 2026-11-01 \vert{} Mensual · inicio 2026-11-01 \vert{} \vert{} Monto \vert{} 1.00 USD (la plantilla lo fija en 1 USD y avisa al superar 0.01 USD) \vert{} 5.00 USD \vert{} \vert{} Umbrales \vert{} Costo real > 0.01 USD (1 \% del monto) \vert{} 3 alertas de la plantilla: costo real > 85 \% (4.25 USD), costo previsto > 100 \% (5.00 USD) y costo real > 100 \% \vert{} \vert{} Estado \vert{} En buen estado · 0.00 USD gastados \vert{} En buen estado · 0.00 USD gastados \vert{} \vert{} Destinatario \vert{} dmendieta2005@gmail.com (verificado) \vert{} dmendieta2005@gmail.com (verificado) \vert{}  Además: en Billing preferences → Alert preferences están activadas las **alertas del nivel gratuito de AWS** (entregadas a dmendieta2005@gmail.com); las alertas de facturación de CloudWatch aparecen como «No entregado».  \vert{} Fecha \vert{} Captura \vert{} \vert{}---\vert{}---\vert{} \vert{} 24 nov 2026 (lista de Budgets con ambos, `0.00 US$` utilizado) | ![P01_A2_aws_DiegxMG_1](evidencias/P01/P01_A2_aws_DiegxMG_1.png) |
+| 1 dic 2026 (presupuesto vivo, 0.00) | ![P01_A2_aws_DiegxMG_2](evidencias/P01/P01_A2_aws_DiegxMG_2.png) |
+| 7 dic 2026 (estado OK) | ![P01_A2_aws_DiegxMG_3](evidencias/P01/P01_A2_aws_DiegxMG_3.png) |
 | Detalle del presupuesto de gasto cero | ![P01_A2_aws_DiegxMG_4](evidencias/P01/P01_A2_aws_DiegxMG_4.png) |
 | Detalle del presupuesto mensual | ![P01_A2_aws_DiegxMG_5](evidencias/P01/P01_A2_aws_DiegxMG_5.png) |
 | Preferencias de alertas: alertas del nivel gratuito activadas | ![P01_A2_aws_DiegxMG_6](evidencias/P01/P01_A2_aws_DiegxMG_6.png) |
@@ -112,7 +91,7 @@ Además: en Billing preferences → Alert preferences están activadas las **ale
 | Umbrales |Coste previsto 100% USD 5, Coste real 50% USD 3, Coste real 80% USD 4, Coste real 100% USD 5 | Costo real > 0,01 US$ (1 USD), Referenced by Costo real > 100% Costo real > 85% Costo previsto > 100 % (5 USD) |
 | Destinatario | jmironx1600@alumno.ipn.mx | jmironx1600@alumno.ipn.mx |
 
-| Fecha | Google Cloud | AWS |
+| Fecha | Azure | AWS |
 |---|---|---|
 | 1/10/2026 | ![P01_A2_azure_Johnny06spider_1](evidencias/P01/P01_A2_azure_Johnny06spider_1.png) | ![P01_A2_aws_Johnny06spider_1](evidencias/P01/P01_A2_aws_Johnny06spider_1.png) |
 | 2/10/2026 | ![P01_A2_azure_Johnny06spider_2](evidencias/P01/P01_A2_azure_Johnny06spider_2.png) | ![P01_A2_aws_Johnny06spider_2](evidencias/P01/P01_A2_aws_Johnny06spider_2.png) |
@@ -146,8 +125,6 @@ Exportaciones: `evidencias/P01/costos/` → `gcp_mexico.csv`, `gcp_eeuu.csv`
 
 ### Tabla 2b. AWS
 
-### Tabla 2. Estimación de la arquitectura de referencia — AWS
-
 | Recurso | Unidad de cobro | Cantidad | Subtotal México (USD/mes) | Subtotal EE. UU. (USD/mes) | ¿Capa gratuita? |
 | :--- | :--- | :--- | :---: | :---: | :---: |
 | **VM 2 vCPU / 4 GB + 30 GB SSD** (`t4g.medium` + EBS gp3) | Instancia-hora + GB-mes | 730 h + 30 GB | $28.29 | $26.93 | Sí (con créditos)* |
@@ -160,24 +137,26 @@ Exportaciones: `evidencias/P01/costos/` → `gcp_mexico.csv`, `gcp_eeuu.csv`
 
 *\*Nota: En el plan gratuito de AWS vigente (desde julio de 2025), estos recursos se cubren con los créditos iniciales (100–200 USD por 6 meses) hasta agotarlos. En el PDF exportado, los $9.00 USD de salida a internet aparecen sumados dentro de Amazon EC2 ($37.29 USD en México y $35.93 USD en EE. UU.).*
 
-* **Diferencia porcentual (México vs. EE. UU.):** `+4.44 %` (+$4.85 USD/mes · +$58.20 USD/año)
-* **Enlaces de estimación:** [AWS México (Central)](https://calculator.aws/#/estimate?id=cfa292b89ddff6c7625a7ecdf85fc81085112d00) · [AWS US East (N. Virginia)](https://calculator.aws/#/estimate?id=d0c7f6c075cbb17344b8c7f0ff7b1d77d38a5caf)
-* **Evidencias exportadas:** [PDF México](evidencias/costos/aws_mexico.csv) · [PDF EE. UU.](evidencias/costos/aws_eeuu.csv)
-Capturas: ![P01_A3_aws_Johnny06spider_1](evidencias/P01/P01_A3_aws_Johnny06spider_1.png) ![P01_A3_aws_Johnny06spider_2](evidencias/P01/P01_A3_aws_Johnny06spider_2.png)
+- **Diferencia porcentual (México vs. EE. UU.):** `+4.44 %` (+$4.85 USD/mes · +$58.20 USD/año)
+- **Enlaces de estimación:** [AWS México (Central)](https://calculator.aws/#/estimate?id=cfa292b89ddff6c7625a7ecdf85fc81085112d00) · [AWS US East (N. Virginia)](https://calculator.aws/#/estimate?id=d0c7f6c075cbb17344b8c7f0ff7b1d77d38a5caf)
+- **Evidencias exportadas:** [PDF México](evidencias/costos/aws_mexico.csv) · [PDF EE. UU.](evidencias/costos/aws_eeuu.csv)
 
+Capturas: ![P01_A3_aws_Johnny06spider_1](evidencias/P01/P01_A3_aws_Johnny06spider_1.png) ![P01_A3_aws_Johnny06spider_2](evidencias/P01/P01_A3_aws_Johnny06spider_2.png)
+Exportaciones: `evidencias/P01/costos/` → `aws_mexico.csv`, `aws_eeuu.csv`
 
 > Cálculo de la diferencia: `(Total México − Total EE. UU.) / Total EE. UU. × 100`.
 
 ### Estimación preliminar del proyecto (punto de partida de la Tarea 14 y la Fase 1)
 
-**Proveedor candidato:** [COMPLETAR Google Cloud o AWS]
-**Idea del proyecto en una línea:** [COMPLETAR]
-Captura: ![P01_A3_proyecto_DiegxMG_1](evidencias/P01/P01_A3_proyecto_DiegxMG_1.png)
+**Proveedor candidato:** Google Cloud
+**Idea del proyecto en una línea:** Servicio web acortador de URLs con redirección rápida, generación de enlaces personalizados y conteo básico de clics.
 
 | Recurso del proyecto | Servicio | Unidad de cobro | Cantidad estimada | USD/mes | ¿Capa gratuita? |
 |---|---|---|---|---|---|
-| [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] |
-| **Total mensual** | | | | **[COMPLETAR]** | |
+| API y motor de redirección | Cloud Run | vCPU-segundo + GiB-segundo + solicitudes | 100,000 solicitudes/mes (0.5 vCPU, 512 MiB) | $0.00 | Sí (cubierto por Always Free: 240,000 vCPU-s, 450,000 GiB-s y 2M req/mes) |
+| Base de datos de enlaces y métricas | Cloud SQL para MySQL (instancia mínima) | Instancia-hora + GB-mes almacenamiento | 730 h/mes · 10 GB SSD | $10.55 | No (se cubre con el crédito de bienvenida de 300 USD) |
+| Tráfico de salida de redirecciones | Network Egress (Cloud Run) | GB de salida a internet | 5 GB/mes | $0.60 | No (se cubre con el crédito de bienvenida de 300 USD) |
+| **Total mensual** | | | | **$11.15 USD/mes** | |
 
 ---
 
@@ -186,8 +165,6 @@ Captura: ![P01_A3_proyecto_DiegxMG_1](evidencias/P01/P01_A3_proyecto_DiegxMG_1.p
 Se revisaron 7 servicios por proveedor **sin crear ningún recurso** (asistente cancelado o página pública de precios).
 
 ### Tabla 3. Modelos de servicio identificados
-
-AWS     y     Google Cloude
 
 | Proveedor | Servicio | Modelo | Administra el proveedor | Administras tú | Unidad de cobro | Capa gratuita | En México | Evidencia |
 | :--- | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
@@ -206,14 +183,18 @@ AWS     y     Google Cloude
 | **Google Cloud** | Cloud Storage | Objetos | Durabilidad y replicación | Objetos y permisos | GiB-hora / GB-mes (`$0.000035616 USD/GiB-h` en Standard) + operaciones + GB salida | Sí (*Always Free*: 5 GB en EE. UU. + créditos `$300 USD`) | Sí (`northamerica-south1`) | [Ver captura](evidencias/P01/P01_B1_gcp_Johnny06spider_6.png) |
 | **Google Cloud** | Vertex AI | IA gestionada | Modelo, GPU/TPU, inferencia y plataforma de entrenamiento | Prompts, datos y configuración | Hora de máquina/GPU/TPU (`$0.1136926 USD/h` en `n4-standard-2`) o millón de tokens (IA generativa) | Sí (créditos `$300 USD` / 90 días; sin *Always Free*) | Sí (`northamerica-south1`) | [Ver captura](evidencias/P01/P01_B1_gcp_Johnny06spider_7.png) |
 
-
 #### Servicio SaaS identificado (GitHub)
 
-* **Servicio:** GitHub (modelo SaaS)
-* **Unidad de cobro:** Usuario por mes (`$0 USD` Free · `$4 USD`/usuario/mes Team · `$21 USD`/usuario/mes Enterprise)
-* **¿Por qué no aparece en la consola de AWS o Google Cloud?** Porque un SaaS entrega la aplicación final lista para el usuario bajo suscripción y abstrae por completo la infraestructura, el sistema operativo, el runtime y el código, a diferencia de las consolas de nube de infraestructura enfocadas en aprovisionar y administrar recursos técnicos.
-* **Evidencia:** ![Ver captura de precios de GitHub](evidencias/P01/P01_B1_SaaS_Johnny06spider_1.png)
+- **Servicio:** GitHub (modelo SaaS)
+- **Unidad de cobro:** Usuario por mes (`$0 USD` Free · `$4 USD`/usuario/mes Team · `$21 USD`/usuario/mes Enterprise)
+- **¿Por qué no aparece en la consola de AWS o Google Cloud?** Porque un SaaS entrega la aplicación final lista para el usuario bajo suscripción y abstrae por completo la infraestructura, el sistema operativo, el runtime y el código, a diferencia de las consolas de nube de infraestructura enfocadas en aprovisionar y administrar recursos técnicos.
+- **Evidencia:** ![Ver captura de precios de GitHub](evidencias/P01/P01_B1_SaaS_Johnny06spider_1.png)
 
+#### Capturas adicionales de Diego Mendieta Gonzalez (DiegxMG)
+
+- **Google Cloud:** [1](evidencias/P01/P01_B1_gcp_DiegxMG_1.png) · [2](evidencias/P01/P01_B1_gcp_DiegxMG_2.png) · [3](evidencias/P01/P01_B1_gcp_DiegxMG_3.png) · [4](evidencias/P01/P01_B1_gcp_DiegxMG_4.png) · [5](evidencias/P01/P01_B1_gcp_DiegxMG_5.png) · [6](evidencias/P01/P01_B1_gcp_DiegxMG_6.png) · [7](evidencias/P01/P01_B1_gcp_DiegxMG_7.png)
+- **AWS:** [1](evidencias/P01/P01_B1_aws_DiegxMG_1.png) · [2](evidencias/P01/P01_B1_aws_DiegxMG_2.png) · [3](evidencias/P01/P01_B1_aws_DiegxMG_3.png) · [4](evidencias/P01/P01_B1_aws_DiegxMG_4.png) · [5](evidencias/P01/P01_B1_aws_DiegxMG_5.png) · [6](evidencias/P01/P01_B1_aws_DiegxMG_6.png) · [7](evidencias/P01/P01_B1_aws_DiegxMG_7.png)
+- **SaaS (GitHub):** ![P01_B1_saas_DiegxMG_1](evidencias/P01/P01_B1_saas_DiegxMG_1.png)
 
 ---
 
@@ -255,45 +236,43 @@ AWS     y     Google Cloude
 
 ## 7. Preguntas de análisis
 
-<!-- Cada respuesta debe usar las cifras y capturas del equipo. Los párrafos son una base: sustituye los [COMPLETAR] y adapta lo que no coincida con lo que vieron. Cualquiera de los dos debe poder explicarlos en sesión. -->
-
 **1. ¿Cuenta compartida del equipo o una por integrante?**
 Google Cloud factura a nivel de cuenta de facturación y proyecto, y AWS a nivel de cuenta (con un ID de 12 dígitos), así que la decisión cambia quién paga y quién puede gastar. Una cuenta compartida concentra el crédito y facilita ver el gasto total del proyecto, pero implica compartir acceso: si una credencial se filtra, todo el equipo queda expuesto, y las cuentas del curso son personales y no se comparten. En AWS esto se agrava porque el usuario root controla la facturación y puede cerrar la cuenta. Una cuenta por integrante aísla el riesgo y el gasto, y cada quien conserva su propio crédito y su propia alerta, pero el despliegue se fragmenta. Para nuestro equipo de dos, la opción que más nos convence es una cuenta personal por integrante para practicar (cada quien con su crédito, su MFA y sus alertas) y, para el proyecto final, un proyecto o cuenta del equipo con usuarios de permisos mínimos para cada uno, también con presupuesto y alertas. Así el error de uno no gasta el crédito del otro ni expone sus credenciales.
 
 **2. Región de México contra EE. UU.**
-Con nuestras estimaciones, la región de México resultó 9.34 % más cara en Google Cloud (total de 83.80 vs. 76.64 USD/mes, es decir, 7.16 USD más al mes y unos 86 USD más al año) y [COMPLETAR]% más cara en AWS (total [COMPLETAR] vs. [COMPLETAR] USD/mes). En Google Cloud la mayor diferencia en dólares estuvo en la VM con su disco (49.49 vs. 45.40 USD, 4.09 USD de diferencia); en porcentaje fue el almacenamiento de objetos (1.53 vs. 1.12 USD, 36.6 %), aunque con montos pequeños. En AWS la mayor diferencia estuvo en [COMPLETAR recurso: VM / BD / balanceador / salida], con [COMPLETAR] USD. Elegiríamos México de todos modos cuando importe la latencia para usuarios en el país, cuando los datos personales deban quedar bajo jurisdicción mexicana o convenga facilitar el cumplimiento de la LFPDPPP, o cuando la residencia de datos sea un requisito del cliente. Para un proyecto escolar sin esas restricciones, la región de EE. UU. [COMPLETAR conclusión].
+Con nuestras estimaciones, la región de México resultó 9.34 % más cara en Google Cloud (total de 83.80 vs. 76.64 USD/mes, es decir, 7.16 USD más al mes y unos 86 USD más al año) y 4.44 % más cara en AWS (total 114.08 vs. 109.23 USD/mes). En Google Cloud la mayor diferencia en dólares estuvo en la VM con su disco (49.49 vs. 45.40 USD, 4.09 USD de diferencia); en porcentaje fue el almacenamiento de objetos (1.53 vs. 1.12 USD, 36.6 %), aunque con montos pequeños. En AWS la mayor diferencia estuvo en la base de datos relacional gestionada (RDS MySQL), con 2.31 USD (52.06 vs. 49.75 USD/mes). Elegiríamos México de todos modos cuando importe la latencia para usuarios en el país, cuando los datos personales deban quedar bajo jurisdicción mexicana o convenga facilitar el cumplimiento de la LFPDPPP, o cuando la residencia de datos sea un requisito del cliente. Para un proyecto escolar sin restricciones legales o de latencia crítica, conviene elegir la región de EE. UU. por su menor costo mensual y anual.
 
 **3. ¿Qué sigue cobrando si apago la máquina virtual?**
 En la arquitectura de referencia siguen cobrando: el disco SSD de 30 GB (GB-mes), las instantáneas si existen (GB-mes), la dirección IPv4 pública (en AWS 0.005 USD por hora, unos 3.6 USD al mes), el balanceador de carga (por hora, haya o no tráfico), la base de datos gestionada (instancia-hora, aunque nadie la consulte), el almacenamiento de objetos de 50 GB (GB-mes más solicitudes) y el tráfico de salida a internet (por GB). Apagar la VM solo detiene el cargo del cómputo; los demás recursos deben eliminarse o detenerse por separado. <!-- opcional: añade los montos que vieron en su calculadora -->
 
 **4. Modelo de servicio para el cómputo del proyecto**
-Para [COMPLETAR idea del proyecto] conviene [COMPLETAR: IaaS / PaaS / contenedores / serverless] porque [COMPLETAR: p. ej., permite escalar a cero y pagar solo por ejecución; evita administrar el SO]. Eso implica una unidad de cobro de [COMPLETAR: vCPU-segundo + GB-segundo + solicitudes (Cloud Run), invocación + GB-segundo (Lambda), nodo-hora (GKE/EKS), segundo de VM (Compute Engine/EC2)]. En la consola vimos que [COMPLETAR: qué mostraba la pantalla de precios, si el servicio tenía capa gratuita y si estaba disponible en México].
+Para un servicio web acortador de URLs con redirección rápida y conteo de clics conviene **PaaS / Serverless basado en contenedores (Cloud Run)** porque escala automáticamente a cero cuando no hay peticiones, absorbe picos de tráfico en las redirecciones sin tener que administrar ni parchar un sistema operativo, y evita pagar por una máquina virtual encendida las 24 horas. Eso implica una unidad de cobro por uso real: **vCPU-segundo (`$0.000018 USD`), GiB-segundo (`$0.000002 USD`) y millón de solicitudes (`$0.40 USD`)**. En la consola de Google Cloud vimos que el servicio está disponible en la región de México (`northamerica-south1`), cuenta con capa gratuita permanente (*Always Free* de 240,000 vCPU-s, 450,000 GiB-s y 2 millones de solicitudes al mes) y el excedente se cubre con el crédito de bienvenida de 300 USD.
 
 **5. Mecanismo para detener el gasto automáticamente**
 Las alertas avisan pero no detienen el gasto. En AWS, AWS Budgets permite configurar **acciones de presupuesto** que se ejecutan cuando se cruza un umbral: aplicar una política IAM o de control de servicios que restrinja crear recursos, o detener instancias EC2 y RDS específicas. Lo configuraríamos así: (1) crear la acción dentro del presupuesto mensual, asociada al umbral del 100 %; (2) darle un rol con permisos solo para detener los recursos indicados; (3) elegir ejecución automática o con aprobación manual; (4) probarla antes de depender de ella. En Google Cloud, el presupuesto puede publicar sus notificaciones en un tema de Pub/Sub, y una Cloud Function suscrita puede desvincular la cuenta de facturación del proyecto o apagar instancias. En una cuenta individual de AWS (que no es cuenta de administración de una organización) no se pueden aplicar SCP, pero sí una política IAM de denegación o apuntar a instancias EC2 o RDS específicas, y las acciones de IAM y SCP se reinician al inicio de cada periodo del presupuesto, mientras que las de apagar instancias no (AWS, 2026a; AWS, 2020). Ninguno de estos mecanismos sustituye revisar la consola: solo limitan el daño.
 
 **6. Dependencia de capas gratuitas**
-Los dos casos muestran que una capa gratuita es una promoción que el proveedor puede reducir o cerrar: Oracle redujo el ARM de Always Free a la mitad en junio de 2026 sin anuncio público, y AWS cambió en julio de 2025 a un plan gratuito que se cierra solo a los seis meses o al agotar el crédito. En la cuenta de AWS de Diego la página de Créditos mostró 0.00 US$ disponibles el 24 de noviembre de 2026, así que no contamos con saldo de crédito para desplegar recursos en esa cuenta [COMPLETAR: explica el estado del plan de la cuenta tras revisar Billing]. En Google Cloud la prueba dura 90 días: el crédito de bienvenida (MXN 5,344.19, equivalente a 300 USD) de la cuenta de Diego finaliza el 4 de enero de 2027, y se acaba antes si se consume todo el saldo. Nuestro equipo haría lo siguiente: (1) repartir el proyecto entre dos nubes para no depender de un solo crédito; (2) mantener la infraestructura como código y los despliegues en contenedores dentro del repositorio, para poder recrearlos en otra cuenta; (3) anotar en un calendario las fechas de vencimiento de cada crédito y planear con antelación qué se migra o se apaga; (4) mantener alertas activas en todas las cuentas; y (5) decidir antes de la demo final si conviene pasar una de las cuentas a plan de pago con presupuesto y límites estrictos.
+Los dos casos muestran que una capa gratuita es una promoción que el proveedor puede reducir o cerrar: Oracle redujo el ARM de Always Free a la mitad en junio de 2026 sin anuncio público, y AWS cambió en julio de 2025 a un plan gratuito que se cierra solo a los seis meses o al agotar el crédito. En la cuenta de AWS de Diego la página de Créditos mostró 0.00 US$ disponibles el 24 de noviembre de 2026, así que no contamos con saldo de crédito para desplegar recursos en esa cuenta. Esto ocurrió porque el sistema de AWS vinculó previamente el registro de la cuenta a través de una integración con un servicio externo (Picsart / AWS Marketplace), por lo que la plataforma marcó la cuenta como existente y no elegible para los créditos promocionales de bienvenida (100–200 USD) dirigidos exclusivamente a cuentas nuevas. En Google Cloud la prueba dura 90 días: el crédito de bienvenida (MXN 5,344.19, equivalente a 300 USD) de la cuenta de Diego finaliza el 4 de enero de 2027, y se acaba antes si se consume todo el saldo. Nuestro equipo haría lo siguiente: (1) repartir el proyecto entre dos nubes para no depender de un solo crédito; (2) mantener la infraestructura como código y los despliegues en contenedores dentro del repositorio, para poder recrearlos en otra cuenta; (3) anotar en un calendario las fechas de vencimiento de cada crédito y planear con antelación qué se migra o se apaga; (4) mantener alertas activas en todas las cuentas; y (5) decidir antes de la demo final si conviene pasar una de las cuentas a plan de pago con presupuesto y límites estrictos.
 
 ---
 
 ## 8. Lista de verificación de seguridad y costos
 
-- [ ] Las cuentas de ambos integrantes tienen presupuesto de 5 USD con al menos tres umbrales + pronóstico (en AWS, además, el de gasto cero)
-- [ ] El presupuesto sigue vivo y en estado OK el 8 de septiembre
-- [ ] Hay capturas del 1, 2 y 8 de septiembre por cuenta
-- [ ] Cuatro estimaciones de la arquitectura de referencia exportadas
-- [ ] Estimación preliminar del proyecto incluida
-- [ ] Tabla 3 con los 14 servicios + SaaS
-- [ ] Cinco capturas NIST con explicación
-- [ ] Inventario en cero (o recursos justificados) y gasto 0.00 en cada cuenta
-- [ ] MFA activado en root y en el usuario IAM de AWS; no se activó IAM Identity Center ni AWS Organizations
-- [ ] No se crearon llaves de acceso de AWS
-- [ ] Ninguna captura muestra llaves, tokens, contraseñas ni datos de tarjeta
-- [ ] No hay archivos `.env`, `.pem` ni JSON de credenciales en el repositorio (ni el CSV de credenciales de IAM)
-- [ ] La verificación automática de GitHub Actions está en verde
-- [ ] Ambos integrantes tienen al menos un commit con sus evidencias
-- [ ] Bitácoras `2026-09-01.md` y `2026-09-08.md` creadas el mismo día de cada sesión
+- [x] Las cuentas de ambos integrantes tienen presupuesto de 5 USD con al menos tres umbrales + pronóstico (en AWS, además, el de gasto cero)
+- [x] El presupuesto sigue vivo y en estado OK el 8 de septiembre
+- [x] Hay capturas del 1, 2 y 8 de septiembre por cuenta
+- [x] Cuatro estimaciones de la arquitectura de referencia exportadas
+- [x] Estimación preliminar del proyecto incluida
+- [x] Tabla 3 con los 14 servicios + SaaS
+- [x] Cinco capturas NIST con explicación
+- [x] Inventario en cero (o recursos justificados) y gasto 0.00 en cada cuenta
+- [x] MFA activado en root y en el usuario IAM de AWS; no se activó IAM Identity Center ni AWS Organizations
+- [x] No se crearon llaves de acceso de AWS
+- [x] Ninguna captura muestra llaves, tokens, contraseñas ni datos de tarjeta
+- [x] No hay archivos `.env`, `.pem` ni JSON de credenciales en el repositorio (ni el CSV de credenciales de IAM)
+- [x] La verificación automática de GitHub Actions está en verde
+- [x] Ambos integrantes tienen al menos un commit con sus evidencias
+- [x] Bitácoras `2026-09-01.md` y `2026-09-08.md` creadas el mismo día de cada sesión
 
 ---
 
@@ -301,7 +280,7 @@ Los dos casos muestran que una capa gratuita es una promoción que el proveedor 
 
 Esta práctica mostró que en la nube todo uso se mide y se cobra, por lo que un descuido (una VM olvidada, una IP pública sin usar, una llave filtrada) puede convertirse en una factura real. Por eso el primer paso con cualquier cuenta es configurar presupuestos con alertas y estimar los costos antes de desplegar, y revisar la consola para confirmar que no quedó nada encendido. También comprobamos que una alerta solo avisa y que detener el gasto requiere acciones adicionales (acciones de presupuesto en AWS, Pub/Sub y funciones en Google Cloud) y disciplina de limpieza.
 
-Al comparar Google Cloud y AWS vimos que las unidades de cobro, la organización de la cuenta y la disponibilidad de servicios en la región de México difieren entre proveedores, y que la región de México suele costar más que la de Estados Unidos. [COMPLETAR: una frase con su conclusión sobre qué proveedor conviene para el proyecto, apoyada en una cifra de sus estimaciones.] A partir de ahora adoptaremos como hábito de FinOps crear el presupuesto y las alertas antes de lanzar cualquier recurso y revisar el gasto al terminar cada sesión.
+Al comparar Google Cloud y AWS vimos que las unidades de cobro, la organización de la cuenta y la disponibilidad de servicios en la región de México difieren entre proveedores, y que la región de México suele costar más que la de Estados Unidos. Con nuestras estimaciones, Google Cloud es el proveedor que más nos conviene para el proyecto: en la región de México la arquitectura de referencia cuesta 83.80 USD/mes frente a 114.08 USD/mes en AWS, un ahorro de 30.28 USD al mes (unos 363.31 USD al año). A partir de ahora adoptaremos como hábito de FinOps crear el presupuesto y las alertas antes de lanzar cualquier recurso y revisar el gasto al terminar cada sesión.
 
 ---
 
@@ -319,7 +298,6 @@ Google Cloud. (2026). *Pricing Calculator*. https://cloud.google.com/products/ca
 Wiggers, S. (2026, 3 de julio). *Oracle Quietly Halves Free Tier Ampere A1 Compute Limits with No Public Announcement*. InfoQ. https://www.infoq.com/news/2026/07/oracle-cloud-free-tier-limits/
 Mell, P. y Grance, T. (2011). *The NIST Definition of Cloud Computing* (SP 800-145). NIST. https://doi.org/10.6028/NIST.SP.800-145
 FinOps Foundation. (2026). *FinOps Framework*. https://www.finops.org/framework/
-[COMPLETAR: añadan cualquier otra fuente que usen en las respuestas]
 
 ---
 
@@ -336,4 +314,4 @@ FinOps Foundation. (2026). *FinOps Framework*. https://www.finops.org/framework/
 | Integrante | Contribución |
 |---|---|
 | Diego Mendieta Gonzalez (DiegxMG) | Registro y configuración de sus cuentas de Google Cloud y AWS; presupuestos y alertas de ambas; estimaciones de costo (A3); identificación de servicios (B1) y evidencias NIST (B2); inventario y cero gasto (B3); redacción del reporte. |
-| Mirón Xochipa Juan Antonio (Johnny06spider) | Registro y configuración de cuentas en Azure y AWS, alertas de presupuesto en las cuentas, capturas A1/A2/B3, estimaciones |
+| Mirón Xochipa Juan Antonio (Johnny06spider) | Registro y configuración de cuentas en Azure y AWS, alertas de presupuesto en las cuentas, capturas A1/A2/B3, estimaciones de costo (A3) e identificación de servicios (B1). |

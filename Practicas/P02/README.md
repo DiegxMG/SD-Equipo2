@@ -2,9 +2,12 @@
 
 * **Proyecto:** Acortador de URLs con estadísticas de uso (Equipo 2 — Grupo 7CV1)
 * **Proveedor principal:** Google Cloud Platform (GCP)
+* **Profesor:** Rodrigo Ojeda Santillán
+* **Sesión:** 15 de septiembre de 2026
 * **Integrantes:**
   * Diego Mendieta González (`DiegxMG`)
   * Juan Antonio Mirón Xochipa (`Johnny06spider`)
+
 ---
 
 ## 1. Anatomía de los SLAs reales (Tabla 1)
@@ -32,6 +35,8 @@ Diagrama de arquitectura de dependencias: [docs/arquitectura/cadena_dependencias
 | **Compuesto sin / con redundancia** | **98.9035%** *(con ref. SQL)* | **99.8401%** | — | — |
 | **Minutos al mes sin / con redundancia** | **473.7 min/mes** | **69.1 min/mes** | — | — |
 
+*\*Nota: Cloud SQL sin Alta Disponibilidad (HA) no cuenta con cobertura contractual de SLA; se toma 99.50 % como referencia operativa para estimar la disponibilidad compuesta sin redundancia.*
+
 ---
 
 ## 3. SLOs y presupuesto de error del proyecto (Tabla 3)
@@ -42,7 +47,7 @@ Especificación completa y políticas de presupuesto de error en: [docs/slo.md](
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Disponibilidad** | Peticiones HTTP válidas sin error `5xx` ÷ peticiones válidas totales (excluye health checks y `4xx`) | Cloud Load Balancing | 30 d | ≥ 99.5% | 216 min | 108 min / 216 min | Cloud Monitoring + UptimeRobot |
 | **Latencia p95** | Redirecciones válidas (`301`/`302`) respondidas en ≤ 150 ms ÷ redirecciones válidas totales | Cloud Load Balancing | 30 d | ≥ 95.0% | 2,160 min-eq | 1,080 min-eq / 2,160 min-eq | Cloud Monitoring + Managed Prometheus |
-| **De dominio (Frescura)** | Eventos de clic visibles en panel en ≤ 2 s ÷ clics publicados en Pub/Sub | Suscripción de Pub/Sub | 30 d | ≥ 99.0% | 432 min-eq | 216 min-eq / 432 min-eq | Cloud Monitoring (Pub/Sub metrics) |
+| **De dominio (Frescura)** | Minutos con antigüedad máxima sin confirmar (oldest_unacked_message_age) ≤ 2 s ÷ minutos válidos totales | Suscripción de Pub/Sub | 30 d | ≥ 99.0% | 432 min-eq | 216 min-eq / 432 min-eq | Cloud Monitoring (Pub/Sub metrics) |
 
 ---
 
@@ -57,8 +62,8 @@ Nuestro SLO interno (99.5%) es más estricto que este SLA contractual (99.0%) pa
 
 ## 5. Preguntas de análisis
 
-1. **Falla fuera del SLA del proveedor:** `[PENDIENTE: redactar ejemplo de imagen defectuosa / CrashLoopBackOff en GKE Autopilot, cae del lado del cliente según exclusión #3 del SLA de GKE y lo detecta nuestro SLI de disponibilidad 5xx en el balanceador]`.
-2. **Caída de 8 horas vs. factura mensual:** `[PENDIENTE: 480 min / 43,200 = 1.11% indisponibilidad → 98.89% disponibilidad → crédito de 10% sobre $60–$120 USD = $6–$12 USD]`.
+1. **Falla fuera del SLA del proveedor:** Un escenario realista ocurre al desplegar una nueva imagen de contenedor de `redireccion-service` con un error de configuración o una dependencia rota, lo que provoca que los Pods de **GKE Autopilot** entren en estado `CrashLoopBackOff` y el servicio deje de responder. Esta caída **no está cubierta por el SLA de Google Cloud**, ya que cae dentro de la **exclusión #3 del SLA de GKE** (fallas originadas en los Pods, contenedores o código del usuario): la infraestructura de Google funciona correctamente y el fallo es responsabilidad del equipo, por lo que no procede ningún crédito de servicio. Quien la detecta de inmediato es nuestro **SLI de disponibilidad** (errores `5xx` en Cloud Load Balancing), junto con el monitor sintético externo de **UptimeRobot**, lo que activa la alerta de consumo de presupuesto de error y, de ser necesario, el congelamiento de despliegues y un *rollback* a la versión estable anterior.
+2. **Caída de 8 horas vs. factura mensual:** Una caída de **8 horas** equivale a 480 minutos de indisponibilidad en un mes estándar de 43,200 minutos (30 días), es decir, 480 ÷ 43,200 = **1.11 % de indisponibilidad** y una **disponibilidad mensual de 98.89 %**. Al quedar por debajo del umbral de 99.0 % (dentro del rango **95.0 %–<99.0 %** de los contratos de GKE, Cloud Load Balancing, Cloud SQL y Cloud Storage de nuestra Tabla 1), corresponde un **crédito de servicio del 25 %**, que es el remedio único y se aplica a facturas futuras. Sobre una factura mensual estimada de **$60 a $120 USD** del servicio específico afectado, el crédito ascendería a **$15 a $30 USD**. Cabe aclarar que Google Cloud aplica el porcentaje únicamente sobre el costo mensual del producto que incumplió su SLA y no sobre el total de la cuenta.
 3. **99.99% y residencia de datos en México:** Aunque Google Cloud ya equiparó los compromisos de Querétaro (`northamerica-south1`) con el estándar global en Compute Engine (99.99% balanceo) y GKE (99.9% Autopilot Pods), solo existe **una región** de Google Cloud en México. Para alcanzar una disponibilidad compuesta de 99.99% eliminando el riesgo regional sin salir de territorio mexicano se requeriría una arquitectura híbrida o multi-nube activo-activo dentro del país (por ejemplo, combinando GCP Querétaro con AWS `mx-central-1` en Querétaro), lo que duplicaría el costo base de infraestructura (~$120–$240 USD/mes) más sincronización de datos entre nubes.
 4. **Por qué el SLO no puede superar al compuesto:** Un sistema distribuido en serie no puede ser más confiable que la multiplicación de las disponibilidades de los servicios de los que depende. En nuestra Tabla 2, la disponibilidad compuesta con redundancia es de **99.8401%** (69.1 min/mes de caída permitida por el proveedor), lo que hace viable nuestro SLO interno de **99.5%** (216 min/mes) y deja un margen de **146.9 min/mes** para fallas propias de código o despliegues; en contraste, sin redundancia el techo cae a **98.9035%** (473.7 min/mes, usando 99.50% como referencia operativa porque Cloud SQL individual no tiene SLA contractual), haciendo imposible cumplir el 99.5%. Dos cambios concretos para elevar ese techo serían: (1) actualizar Cloud SQL de Enterprise HA (99.95%) a **Enterprise Plus HA (99.99%)**, subiendo el compuesto a **99.88%** (~51.8 min/mes) por ~$15–$35 USD/mes adicionales, y (2) implementar una arquitectura **activo-activo multi-región** en GKE Autopilot con réplicas de lectura, superando el eslabón débil de GKE (99.90%) para rebasar el 99.95% compuesto, con un costo extra aproximado de ~$40–$80 USD/mes al duplicar el cómputo base.
 5. **Incidente público (Cloudflare, 18 de noviembre de 2025):** El 18 de noviembre de 2025 Cloudflare sufrió una caída global cuando un cambio de permisos en su base de datos duplicó el archivo de configuración de *Bot Management*, superando el límite de memoria del proxy y devolviendo errores HTTP `5xx` masivos. Según su informe oficial, el impacto principal duró **190 minutos** (de 11:20 a 14:30 UTC; 182 min desde los primeros errores en clientes a las 11:28) y la recuperación total de todos los servicios tardó **346 minutos** (5 h 46 min, hasta las 17:06 UTC). **¿El SLA cubrió la caída?** Solo para clientes en planes **Business** y **Enterprise** (que ofrecen SLA de 100 % con créditos proporcionales a facturas futuras como remedio único); los planes **Free** y **Pro** no tienen SLA financiero. **¿Qué SLI la habría detectado primero?** Nuestro **SLI de disponibilidad** (`5xx` en el balanceador / monitor sintético externo de **UptimeRobot**), que registraría de inmediato la caída en las redirecciones. **Comparación en minutos contra nuestro presupuesto de error (216 min/mes):** solo los **190 minutos** del impacto principal de Cloudflare habrían consumido el **88.0 %** de nuestros **216 minutos** mensuales (rebasando el umbral de alerta del 50 % a los 108 min y dejándonos apenas **26 minutos** de margen para todo el mes); y si se considera la duración total del incidente (**346 minutos**), habría consumido el **160.2 %** de nuestro presupuesto —superando los 216 min por **130 minutos extra**—, lo que violaría nuestro SLO de 99.5 %, activaría el congelamiento inmediato de despliegues según nuestra política y consumiría el **80.1 %** del límite de nuestro SLA externo con clientes (432 min para 99.0 %).

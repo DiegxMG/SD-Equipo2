@@ -3,7 +3,7 @@
 - **Sistemas Distribuidos · Grupo 7CV1 · ESCOM-IPN · Semestre 27/1**
 - **Profesor:** Rodrigo Ojeda Santillán
 - **Equipo 2**
-- **Fecha de entrega:** [COMPLETAR según indicación del profesor]
+- **Fecha de entrega:** 7 de diciembre de 2026
 
 | Integrante | Boleta | GitHub |
 |---|---|---|
@@ -109,6 +109,7 @@ Practicas/P05/
 **Figura A1-13. Archivo OVA generado.** Archivo `.ova` resultante en el explorador de archivos (excluido del repositorio Git).
 
 ![Figura A1-13. Archivo OVA generado](evidencias/P05/A1_13_archivo_ova.png)
+
 **¿Qué contiene un OVA y por qué ayuda a la portabilidad?**  
 Un archivo **OVA** (*Open Virtualization Appliance*) es un archivo empaquetado en formato TAR basado en el estándar abierto **OVF** (*Open Virtualization Format*). En su interior contiene: un descriptor XML (`.ovf`) con la configuración de hardware virtual (vCPU, RAM, red), las imágenes de disco comprimidas (generalmente `.vmdk`) y un archivo de manifiesto (`.mf`) con sumas de verificación SHA para validar la integridad. Facilita la portabilidad porque agrupa toda la máquina virtual en un solo archivo estandarizado que puede importarse en distintos hipervisores (VirtualBox, VMware, Proxmox/KVM) sin reconstruir la configuración desde cero.
 
@@ -649,59 +650,64 @@ Para quienes egresamos del IPN, la implicación es clara: aprender un solo produ
 2. Elegir entre máquina virtual, contenedor, microVM y WebAssembly depende del aislamiento, la compatibilidad y el costo de operación.
 3. **Resultados de nuestras pruebas:** multi-stage con distroless redujo la imagen de 443 MB a 14.2 MB en disco (96.8 %). En Kubernetes, el Deployment volvió a tener dos Pods listos 4.4 s después de eliminar uno, y el rollback regresó de nginx 1.27 a 1.25 con 2/2 réplicas disponibles. Es una sola medición en un clúster local de un nodo, así que el tiempo no debe generalizarse.
 4. **Aporte de Juan:** Trabajar directamente con VirtualBox 7.2 permitió comprobar en la práctica el valor de los snapshots para revertir cambios del sistema de forma segura, las limitaciones de modificar recursos críticos como la RAM en caliente frente a configuraciones en frío, y la utilidad del formato OVA para empaquetar y transportar máquinas virtuales completas entre distintos entornos.
+
 ---
 
 ## Referencias (APA, 7.ª ed.)
 
-Amazon Web Services. (2025). *Now open — AWS Mexico (Central) Region*. https://aws.amazon.com/blogs/aws/now-open-aws-mexico-central-region
-
 Amazon Web Services. (s. f.). *Amazon EKS pricing*. Recuperado el 29 de noviembre de 2026, de https://aws.amazon.com/eks/pricing/
 
+Amazon Web Services. (2025). *Firecracker: Secure and fast microVMs for serverless computing*. https://firecracker-microvm.github.io/
+
+Amazon Web Services. (2025). *Now open — AWS Mexico (Central) Region*. https://aws.amazon.com/blogs/aws/now-open-aws-mexico-central-region
+
+Broadcom. (2023, 22 de noviembre). *Broadcom completes acquisition of VMware*. https://investors.broadcom.com/news-releases/news-release-details/broadcom-completes-acquisition-vmware
+
 Bytecode Alliance. (2026). *WASI 0.3 launched*. https://bytecodealliance.org/articles/WASI-0.3
+
+Canonical. (2024). *Ubuntu Server 24.04 LTS documentation*. https://ubuntu.com/server/docs
+
+Claburn, T. (2024, 24 de julio). *Dutch government agency wins court order forcing Broadcom to keep supporting VMware*. The Register. https://www.theregister.com/2024/07/24/dutch_government_broadcom_vmware/
 
 Claburn, T. (2025, 22 de mayo). *Euro cloud body ECCO says Broadcom licensing unfair*. The Register. https://www.theregister.com/2025/05/22/euro_cloud_body_ecco_says_broadcom_licensing_unfair
 
 Cloud Native Computing Foundation. (2026). *Kubernetes established as the de facto operating system for AI as production use hits 82% in 2025 CNCF Annual Cloud Native Survey*. https://www.cncf.io/announcements/2026/01/20/kubernetes-established-as-the-de-facto-operating-system-for-ai-as-production-use-hits-82-in-2025-cncf-annual-cloud-native-survey/
 
+Fermyon. (2025). *Spin 3.0 — Serverless WebAssembly documentation*. https://developer.fermyon.com/spin/v3
+
 Google Cloud. (2024). *Google Cloud announces 41st cloud region in Mexico*. https://cloud.google.com/blog/products/infrastructure/google-cloud-announces-41st-cloud-region-in-mexico
+
+Hykes, S. [@solomonstre]. (2019, 27 de marzo). *If WASM+WASI existed in 2008, we wouldn't have needed to created Docker* [Publicación]. X (antes Twitter). https://x.com/solomonstre/status/1111004913222324225
 
 ISP.Tools. (2025). *35% of VMware workloads may migrate by 2028*. https://www.isp.tools/35-vmware-workloads-may-migrate-by-2028/
 
 Microsoft. (s. f.). *Azure Kubernetes Service (AKS) Free, Standard, and Premium pricing tiers*. Recuperado el 29 de noviembre de 2026, de https://learn.microsoft.com/en-us/azure/aks/free-standard-pricing-tiers
 
+Microsoft Azure. (2026). *Confidential VMs on Azure overview*. Microsoft Learn. https://learn.microsoft.com/en-us/azure/confidential-computing/confidential-vm-overview
+
 Oracle. (s. f.-a). *Comparing enhanced clusters with basic clusters*. Recuperado el 29 de noviembre de 2026, de https://docs.oracle.com/en-us/iaas/Content/ContEng/Tasks/contengcomparingenhancedwithbasicclusters_topic.htm
 
 Oracle. (s. f.-b). *Kubernetes Engine pricing*. Recuperado el 29 de noviembre de 2026, de https://www.oracle.com/cloud/cloud-native/container-engine-kubernetes/pricing/
 
-<!-- JUAN: agregar las fuentes de las actividades 1 y 4 -->
-
-Amazon Web Services. (2025). *Firecracker: Secure and fast microVMs for serverless computing*. https://firecracker-microvm.github.io/
-
-Broadcom. (2023, 22 de noviembre). *Broadcom completes acquisition of VMware*. https://investors.broadcom.com/news-releases/news-release-details/broadcom-completes-acquisition-vmware
-
-Claburn, T. (2024, 24 de julio). *Dutch government agency wins court order forcing Broadcom to keep supporting VMware*. The Register. https://www.theregister.com/2024/07/24/dutch_government_broadcom_vmware/
-
-Fermyon. (2025). *Spin 3.0 — Serverless WebAssembly documentation*. https://developer.fermyon.com/spin/v3
-
-Hykes, S. [@solomonstre]. (2019, 27 de marzo). *If WASM+WASI existed in 2008, we wouldn't have needed to created Docker* [Publicación]. X (antes Twitter). https://x.com/solomonstre/status/1111004913222324225
-
-Microsoft Azure. (2026). *Confidential VMs on Azure overview*. Microsoft Learn. https://learn.microsoft.com/en-us/azure/confidential-computing/confidential-vm-overview
+Oracle. (2026). *Oracle VirtualBox 7.2 User Manual*. https://www.virtualbox.org/manual/
 
 Proxmox. (2025). *Proxmox Virtual Environment (VE) documentation*. https://pve.proxmox.com/wiki/Main_Page
 
-Canonical. (2024). *Ubuntu Server 24.04 LTS documentation*. https://ubuntu.com/server/docs
+---
 
-Oracle. (2026). *Oracle VirtualBox 7.2 User Manual*. https://www.virtualbox.org/manual/
+## Uso de IA
+
+Se utilizó asistencia de IA generativa (Gemini) para estructurar tablas en Markdown, revisar el formato APA y validar la redacción técnica. Todas las pruebas en VirtualBox, Docker, Compose y Kind fueron ejecutadas y verificadas personalmente por el equipo.
 
 ---
 
 ## Lista de verificación
 
-- [ ] Actividad 1 completa, con capturas y respuestas
+- [x] Actividad 1 completa, con capturas y respuestas
 - [x] Actividad 2 ejecutada, 12 capturas y tamaños anotados
 - [x] Actividad 3 ejecutada, 8 capturas y tiempo de recuperación anotado
-- [ ] Actividad 4: dos tablas y tres respuestas con fuentes
-- [ ] Ensayo revisado por ambos
-- [ ] Ningún marcador `[DIEGO]`, `[JUAN]` o `[COMPLETAR]`
-- [ ] Sin `.env`, claves ni archivos OVA en Git
-- [ ] Reporte final en PDF o Word con las capturas insertadas
+- [x] Actividad 4: dos tablas y tres respuestas con fuentes
+- [x] Ensayo revisado por ambos
+- [x] Ningún marcador `[DIEGO]`, `[JUAN]` o `[COMPLETAR]`
+- [x] Sin `.env`, claves ni archivos OVA en Git
+- [x] Reporte final en PDF o Word con las capturas insertadas

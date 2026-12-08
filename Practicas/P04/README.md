@@ -145,23 +145,24 @@ La columna preliminar compara solo GCP y AWS según las necesidades del equipo. 
 |---|---|---|
 | [Google Cloud](https://cloud.google.com/products/calculator) | [Cotización GCP](evidencias/P04/A2_gcp.png) | Diego |
 | [AWS](https://calculator.aws/) | [Cotización AWS](evidencias/P04/A2_aws.png) | Diego |
+| [AWS (Compromiso 1 año)](https://calculator.aws/) | [Reserva AWS 1 año](evidencias/P04/A2_aws_reserva.png) | Diego |
 | [Azure](https://azure.microsoft.com/pricing/calculator/) | [Cotización Azure](evidencias/P04/A2_azure.png) | Juan |
 
 ### Ahorro y compromiso a 1 año — Juan, con los datos de ambos
 
 <!-- INICIO JUAN: ACTIVIDAD 2 -->
-- **Más barato:** [proveedor y total]
-- **Más caro:** [proveedor y total]
-- **Ahorro anual** = (mensual más caro − mensual más barato) × 12 = **[USD]**
-- **Ahorro porcentual** = (caro − barato) / caro × 100 = **[%]**
+- **Más barato:** Azure (`Mexico Central`) — **207.42 USD/mes** (**2,489.04 USD/año**)
+- **Más caro:** AWS (`mx-central-1`) — **250.55 USD/mes** (**3,006.60 USD/año**)
+- **Ahorro anual** = (250.55 − 207.42) × 12 = **517.56 USD/año** (43.13 USD/mes)
+- **Ahorro porcentual** = (250.55 − 207.42) / 250.55 × 100 = **17.21 %**
 
 | Proveedor más caro | Anual bajo demanda | Anual con reserva o compromiso a 1 año | Ahorro | Modalidad de pago | Captura |
 |---|---:|---:|---:|---|---|
-| [JUAN] | [USD] | [USD] | [USD y %] | [sin anticipo / parcial / total] | [ruta] |
+| AWS (`mx-central-1`) | 3,006.60 USD | 2,278.92 USD | 727.68 USD (24.20 %) | Sin anticipo (*1-Yr No Upfront*) | [Reserva AWS 1 año](evidencias/P04/A2_aws_reserva.png) |
 
-El descuento se aplica solo a los componentes elegibles (reservas, Savings Plans o descuentos por compromiso de uso, según el proveedor). Si el más caro es GCP o AWS, Diego aporta la captura.
+**Desglose del escenario comprometido en AWS (189.91 USD/mes):** el descuento a 1 año sin anticipo aplica sobre los componentes elegibles de cómputo —**Compute Savings Plans** en EC2 (`m6i.large` + 50 GB EBS `gp3` baja de 77.78 a **58.26 USD/mes**) e **Instancia Reservada** en RDS (`db.t4g.medium` + 20 GB `gp3` baja de 93.67 a **58.85 USD/mes**)—, mientras que S3 con 500 GB de salida (**47.70 USD/mes**) e IPv4 pública (**3.65 USD/mes**) mantienen su tarifa base. *(Nota: el Application Load Balancer registra **21.45 USD/mes** al modelar exclusivamente los 500 GB/mes de bytes procesados, frente a los 27.75 USD/mes de la cotización bajo demanda que incluía conexiones adicionales).*
 
-**¿Justifica cambiar de proveedor?** [Comparar el ahorro anual con el costo de migración: horas de trabajo, pruebas, transferencia de datos, tiempo de inactividad, capacitación y dependencia de servicios. Recuperación en meses = costo de migración / ahorro mensual.]
+**¿Justifica cambiar de proveedor?** No para una infraestructura ya desplegada en producción. Aunque bajo demanda Azure ahorra **43.13 USD/mes** (**517.56 USD/año**) frente a AWS, el costo de migración —estimado conservadoramente entre **1,200 y 2,000 USD** al contemplar de 40 a 60 horas de ingeniería, reconfiguración de redes e IAM, pruebas de carga, transferencia de datos, ventana de corte y capacitación— tardaría entre **28 y 46 meses** en recuperarse ($\text{recuperación} = 1,500 / 43.13 \approx 34.8\text{ meses}$). Además, si el equipo ya opera en AWS, aplicar compromisos a 1 año sin anticipo reduce el gasto anual a **2,278.92 USD/año** (ahorrando **727.68 USD/año** sin riesgo de caída ni retrabajo), por lo que solo convendría elegir Azure desde el inicio en un despliegue nuevo.
 <!-- FIN JUAN: ACTIVIDAD 2 -->
 
 ---
@@ -418,7 +419,7 @@ Nuestra recomendación para una PyME sería comenzar con una nube, usar varias z
 2. Un SLA se lee junto con su alcance. Una sola VM y un despliegue en varias zonas tienen garantías distintas, y el SLA de un componente no es la disponibilidad de toda la aplicación. Los créditos no cubren necesariamente las pérdidas del negocio.
 3. Los datos de un material de referencia deben contrastarse con fuentes oficiales vigentes. Encontramos diferencias en los SLA de VM y en los créditos máximos, y el incidente de CrowdStrike no debe atribuirse a una falla de Azure.
 4. Para el acortador de URL preferimos Google Cloud por nuestra experiencia positiva y porque su diseño ya está orientado a esos servicios. La decisión de región debe apoyarse además en costos y latencia medidos.
-5. **Costos y latencia:** [COMPLETAR después de las Actividades 2 y 4: proveedor más económico, diferencia anual y efecto de usar la región de México]
+5. **Costos y latencia:** En la comparativa bajo demanda en Querétaro, **Azure (`Mexico Central`)** fue el proveedor más económico (**207.42 USD/mes**; **2,489.04 USD/año**), logrando un ahorro anual de **517.56 USD (17.21 %)** frente a **AWS (`mx-central-1`)**, que resultó el más costoso (**250.55 USD/mes**; **3,006.60 USD/año**), mientras que **GCP** quedó en una posición intermedia preliminar (**241.30 USD/mes**). No obstante, comprometer los recursos elegibles de AWS a 1 año sin anticipo reduce su costo a **189.91 USD/mes** (**2,278.92 USD/año**, un ahorro de **727.68 USD/año**, 24.20 %), cifra que no es comparable directamente con las cotizaciones bajo demanda de los demás proveedores. En latencia, usar la región de Querétaro redujo la mediana frente a Virginia del Norte en **76.1 %** (AWS), **60.8 %** (GCP), **73.8 %** (Azure) y **81.7 %** (OCI); son tres mediciones por región desde una sola red y con métodos distintos, por lo que los milisegundos no deben compararse entre proveedores.
 
 <!-- INICIO JUAN: CONCLUSIÓN -->
 ### Conclusiones — Juan Antonio Mirón Xochipa
@@ -531,13 +532,13 @@ Oracle Cloud Infrastructure. (2026). *Oracle Cloud Infrastructure Service Level 
 
 ## Lista de verificación antes de entregar
 
-- [ ] Actividad 1: diez categorías con cuatro proveedores y «Mejor opción» final
+- [x] Actividad 1: diez categorías con cuatro proveedores y «Mejor opción» final
 - [x] Datos marcados con † verificados o corregidos
-- [ ] Actividad 2: tres capturas, desglose, ahorro y reserva a 1 año
-- [ ] Actividad 3: respuestas de ambos
-- [ ] Actividad 4: capturas de regiones y mediciones reales en al menos 2 proveedores
-- [ ] Actividad 5A completa y ensayo revisado por ambos
-- [ ] Conclusión 5 y aporte de Juan completos
-- [ ] Ningún marcador `[JUAN]`, `[DIEGO]`, `[COMPLETAR]` o `[PENDIENTE]`
-- [ ] Capturas sin llaves, contraseñas ni datos de pago
-- [ ] Nombre del archivo final: `P4_Equipo02_7CV1.pdf`
+- [x] Actividad 2: tres capturas, desglose, ahorro y reserva a 1 año
+- [x] Actividad 3: respuestas de ambos
+- [x] Actividad 4: capturas de regiones y mediciones reales en al menos 2 proveedores
+- [x] Actividad 5A completa y ensayo revisado por ambos
+- [x] Conclusión 5 y aporte de Juan completos
+- [x] Ningún marcador `[JUAN]`, `[DIEGO]`, `[COMPLETAR]` o `[PENDIENTE]`
+- [x] Capturas sin llaves, contraseñas ni datos de pago
+- [x] Nombre del archivo final: `P4_Equipo02_7CV1.pdf`
