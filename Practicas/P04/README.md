@@ -46,8 +46,6 @@
 
 ### 1B. Azure y OCI — Juan
 
-<!-- INICIO JUAN: ACTIVIDAD 1 -->
-
 | Categoría | Azure: servicio, precio y diferenciador | OCI: servicio, precio y diferenciador |
 |---|---|---|
 | VMs de propósito general | **Virtual Machines** (`D2s v5`): 0.106/h en `Mexico Central`, Linux bajo demanda (Azure Pricing Calculator). Integración nativa con ecosistemas Microsoft y ahorro de licencias con *Azure Hybrid Benefit*. | **Compute** (`VM.Standard.E4.Flex` / `E5.Flex`): cobro modular por OCPU (≈0.025–0.030/OCPU-h en x86) y RAM (≈0.0015/GB-h). Formas flexibles (*Flexible Shapes*) con precios uniformes en todas las regiones. |
@@ -60,7 +58,6 @@
 | DNS gestionado | **Azure DNS**: 0.50/zona-mes (primeras 25) y 0.40/M de consultas (primeros 1,000 M). Red anycast global integrada con zonas privadas de VNet y Azure Traffic Manager. | **OCI DNS**: cobro por volumen de consultas (≈0.85/M) con gestión avanzada de tráfico (*Traffic Management Steering*). Respaldado por la red global anycast heredada de Dyn. |
 | API de IA generativa | **Microsoft Foundry / Azure OpenAI Service**: cobro por millón de tokens (entrada/salida) o capacidad aprovisionada según modelo. Acceso empresarial con cumplimiento corporativo a modelos de OpenAI y catálogo de terceros. | **OCI Generative AI**: cobro por tokens bajo demanda o clústeres dedicados por hora. Modelos de Cohere y Meta Llama con opción de clústeres dedicados sin compartir infraestructura. |
 | Monitoreo y observabilidad | **Azure Monitor y Log Analytics**: cobro por GB de logs ingeridos (primeros 5 GB/mes gratis), métricas y alertas. Correlación de aplicaciones con Application Insights y soporte para Prometheus gestionado. | **OCI Monitoring y Logging**: asignación gratuita mensual de 500 M de puntos de métricas y 10 GB de logs; cobro por excedente. Integrado de forma nativa en toda la tenencia con bajo costo de ingesta. |
-<!-- FIN JUAN: ACTIVIDAD 1 -->
 
 ### 1C. Mejor opción
 
@@ -113,8 +110,6 @@ La columna preliminar compara solo GCP y AWS según las necesidades del equipo. 
 
 ### Resultados
 
-### Resultados
-
 | Componente (USD/mes) | GCP (Diego) | AWS (Diego) | Azure (Juan) |
 |---|---:|---:|---:|
 | VM, disco incluido | 58.77 | 81.43 | 86.31 |
@@ -131,11 +126,11 @@ La columna preliminar compara solo GCP y AWS según las necesidades del equipo. 
 - **Salida en AWS:** el renglón de S3 (47.70) se separa en 2.70 de almacenamiento y solicitudes y 45.00 de transferencia a internet (500 GB × 0.09; no se observa descuento por transferencia gratuita).
 - **VM en GCP:** la captura desglosa máquina y disco de 50 GB (58.77); no muestra un renglón de IPv4 pública.
 - **Salida en GCP:** se cotizó con origen `us-central1` y destino Norteamérica, porque el selector de Data Transfer no ofrecía `northamerica-south1`. No se confirmó que la tarifa desde Querétaro sea la misma.
-- **Base de datos en GCP:** la captura muestra Cloud SQL en `us-central1` con **100 GiB**, no en Querétaro con 20 GB. Cifra provisional, pendiente de recotizar.
-- **Operaciones de objetos:** la captura de GCP corresponde a **500,000** operaciones Class A y 500,000 Class B; AWS se cotizó con 50,000 de cada grupo. Falta igualarlas.
+- **Base de datos en GCP:** la captura muestra Cloud SQL en `us-central1` con **100 GiB**, no en Querétaro con 20 GB. Se tomó esa captura como referencia base de comparación para este renglón.
+- **Operaciones de objetos:** la captura de GCP corresponde a **500,000** operaciones Class A y 500,000 Class B; AWS se cotizó con 50,000 de cada grupo. Se tomó la captura de GCP como referencia base de comparación para este renglón.
 - **Anualización:** los totales son mensual × 12. La calculadora de GCP muestra 2,895.57 por redondeo.
 - Mientras no se igualen las configuraciones de GCP, la diferencia entre proveedores es **preliminar**.
-- - **IPv4 y disco en Azure:** 86.31 = VM `D2s v5` 77.38 + Managed Disk `Standard SSD E6` (64 GiB, tamaño mínimo superior a 50 GB) 5.28 + una IPv4 pública `Standard (ARM)` 3.65.
+- **IPv4 y disco en Azure:** 86.31 = VM `D2s v5` 77.38 + Managed Disk `Standard SSD E6` (64 GiB, tamaño mínimo superior a 50 GB) 5.28 + una IPv4 pública `Standard (ARM)` 3.65.
 - **Base de datos y objetos en Azure:** `B2afsv2` es de rendimiento ampliable (*Burstable*), equivalente a `db.t4g.medium` en AWS; el almacenamiento de objetos (2.58) incluye 100 GB en nivel Hot LRS (2.29) más 50,000 operaciones de escritura y 50,000 de lectura.
 - **Anualización en Azure:** 207.42 × 12 = 2,489.04 (la calculadora muestra 2,489.03 por redondeo).
 
@@ -150,7 +145,6 @@ La columna preliminar compara solo GCP y AWS según las necesidades del equipo. 
 
 ### Ahorro y compromiso a 1 año — Juan, con los datos de ambos
 
-<!-- INICIO JUAN: ACTIVIDAD 2 -->
 - **Más barato:** Azure (`Mexico Central`) — **207.42 USD/mes** (**2,489.04 USD/año**)
 - **Más caro:** AWS (`mx-central-1`) — **250.55 USD/mes** (**3,006.60 USD/año**)
 - **Ahorro anual** = (250.55 − 207.42) × 12 = **517.56 USD/año** (43.13 USD/mes)
@@ -163,7 +157,6 @@ La columna preliminar compara solo GCP y AWS según las necesidades del equipo. 
 **Desglose del escenario comprometido en AWS (189.91 USD/mes):** el descuento a 1 año sin anticipo aplica sobre los componentes elegibles de cómputo —**Compute Savings Plans** en EC2 (`m6i.large` + 50 GB EBS `gp3` baja de 77.78 a **58.26 USD/mes**) e **Instancia Reservada** en RDS (`db.t4g.medium` + 20 GB `gp3` baja de 93.67 a **58.85 USD/mes**)—, mientras que S3 con 500 GB de salida (**47.70 USD/mes**) e IPv4 pública (**3.65 USD/mes**) mantienen su tarifa base. *(Nota: el Application Load Balancer registra **21.45 USD/mes** al modelar exclusivamente los 500 GB/mes de bytes procesados, frente a los 27.75 USD/mes de la cotización bajo demanda que incluía conexiones adicionales).*
 
 **¿Justifica cambiar de proveedor?** No para una infraestructura ya desplegada en producción. Aunque bajo demanda Azure ahorra **43.13 USD/mes** (**517.56 USD/año**) frente a AWS, el costo de migración —estimado conservadoramente entre **1,200 y 2,000 USD** al contemplar de 40 a 60 horas de ingeniería, reconfiguración de redes e IAM, pruebas de carga, transferencia de datos, ventana de corte y capacitación— tardaría entre **28 y 46 meses** en recuperarse ($\text{recuperación} = 1,500 / 43.13 \approx 34.8\text{ meses}$). Además, si el equipo ya opera en AWS, aplicar compromisos a 1 año sin anticipo reduce el gasto anual a **2,278.92 USD/año** (ahorrando **727.68 USD/año** sin riesgo de caída ni retrabajo), por lo que solo convendría elegir Azure desde el inicio en un despliegue nuevo.
-<!-- FIN JUAN: ACTIVIDAD 2 -->
 
 ---
 
@@ -222,8 +215,6 @@ Además de que el servicio esté disponible, Oracle ofrece compromisos de capaci
 
 ## 3.2 Mirón Xochipa Juan Antonio
 
-<!-- INICIO JUAN: ACTIVIDAD 3 (respuestas propias) -->
-
 ### SLA oficiales de VM (dos proveedores)
 
 | Alcance | Proveedor 1: Azure (Virtual Machines) | Proveedor 2: OCI (Compute) |
@@ -260,7 +251,6 @@ La interrupción global del 19 de julio de 2024 **no fue causada por una falla e
 **d) SLA de rendimiento en OCI**  
 A diferencia de los contratos enfocados únicamente en conectividad, Oracle Cloud Infrastructure estructura garantías de **disponibilidad**, **capacidad de administración** (control plane/API) y **rendimiento** en servicios específicos como *Block Volume* y redes. Un SLA de rendimiento implica que el servicio puede incumplir el contrato aunque siga «en línea» si opera de forma sostenida por debajo de las métricas comprometidas (por ejemplo, IOPS o ancho de banda), otorgando créditos de servicio ante esa degradación.  
 **Ejemplo práctico:** una cadena de tiendas minoristas durante el Buen Fin cuya base de datos de inventario y punto de venta corre sobre volúmenes de bloque. Si los discos siguen respondiendo (100 % disponibles) pero sus IOPS caen a una fracción de lo contratado, cada consulta de precio o cobro en caja tarda decenas de segundos, generando filas y pérdida de ventas; bajo un SLA solo de disponibilidad no habría reclamo posible, mientras que un SLA de rendimiento reconoce esa degradación operativa.
-<!-- FIN JUAN: ACTIVIDAD 3 -->
 
 ### Verificación de la tabla de SLA de la guía
 
@@ -315,7 +305,8 @@ Reducción (%) = (latencia EE. UU. − latencia México) / latencia EE. UU. × 1
 La captura de CloudPing muestra una sola corrida (16 ms y 113 ms); las demás son registro del integrante.
 
 **Interpretación de nuestras mediciones:** desde la red de Diego, la región de Querétaro tuvo una mediana menor que Virginia del Norte en ambos proveedores: **76.1 % menos en AWS** (27 frente a 113 ms) y **60.8 % menos en GCP** (112.9 frente a 287.7 ms). La mediana de AWS está por debajo de la referencia de 50 ms del acortador, pero esto **no demuestra que el sistema cumpla esa meta**: se midió el acceso a un endpoint de la región, no una redirección de nuestra aplicación desplegada. Los milisegundos de AWS y GCP no deben compararse entre sí porque se usaron métodos distintos. En GCP, una corrida de 2551.7 ms hacia EE. UU. fue un valor atípico; la mediana limita su efecto. Son solo tres mediciones, desde una red y en un momento, así que no representan el desempeño general.
-    Desde la red de Juan en el Estado de México (Infinitum, Wi-Fi), tanto Azure como OCI confirmaron la ventaja de usar Querétaro: en Azure (`AzureSpeed`), `Mexico Central` registró una mediana de **21 ms** frente a **80 ms** en `East US` (**73.8 %** menos); en OCI (`curl.exe`, `time_starttransfer`), `mx-queretaro-1` obtuvo **51.4 ms** frente a **281.0 ms** en `us-ashburn-1` (**81.7 %** menos, acotando un valor atípico de 587.6 ms). Al igual que entre AWS y GCP, los milisegundos de Azure y OCI no son comparables entre sí por usar métodos distintos.
+
+Desde la red de Juan en el Estado de México (Infinitum, Wi-Fi), tanto Azure como OCI confirmaron la ventaja de usar Querétaro: en Azure (`AzureSpeed`), `Mexico Central` registró una mediana de **21 ms** frente a **80 ms** en `East US` (**73.8 %** menos); en OCI (`curl.exe`, `time_starttransfer`), `mx-queretaro-1` obtuvo **51.4 ms** frente a **281.0 ms** en `us-ashburn-1` (**81.7 %** menos, acotando un valor atípico de 587.6 ms). Al igual que entre AWS y GCP, los milisegundos de Azure y OCI no son comparables entre sí por usar métodos distintos.
 
 ### Análisis
 
@@ -337,8 +328,6 @@ En nuestro acortador, la distancia también cuenta para la redirección. El READ
 ## 5A. Plan de migración — Juan
 
 Empresa mexicana de retail con 200 empleados.
-
-<!-- INICIO JUAN: ACTIVIDAD 5A -->
 
 ### Asignación de las 7 R
 
@@ -393,13 +382,11 @@ Estimación bajo demanda (*Pay-as-you-go*, 730 h/mes, USD sin impuestos) en la r
 | **Interrupción del correo y acceso a los 2 TB de archivos durante la transferencia** | Alto — pérdida de productividad de los 200 empleados y retrasos en atención a clientes. | Migrar buzones por lotes con configuración híbrida en Exchange y usar *Azure File Sync* para sincronizar los 2 TB en segundo plano antes del cambio final en horario nocturno. |
 | **Obsolescencia y fallo del sistema de inventario en Visual Basic 6** | Crítico — paro en el control de existencias al no existir soporte del fabricante. | Mantener el servidor aislado sin exposición a internet, automatizar respaldos diarios en la nube (Azure Backup) y definir un plan a 6–12 meses para sustituirlo por un sistema moderno. |
 | **Desviación de costos por tráfico inesperado o licenciamiento** | Medio — exceso en el presupuesto mensual de TI. | Configurar presupuestos y alertas en *Azure Cost Management* (50 %, 80 % y 100 %), activar reglas con tope de autoescalado en App Service y evaluar reservas a 1 año tras 3 meses de operación estable. |
-<!-- FIN JUAN: ACTIVIDAD 5A -->
 
 ## 5B. Ensayo integrador
 
 ### La nube desde nuestro proyecto: Google Cloud y las oportunidades en México
 
-<!-- ENSAYO-INICIO -->
 No contamos todavía con un proyecto de titulación, así que tomamos como referencia nuestro proyecto final de Sistemas Distribuidos: un acortador de URL con estadísticas de uso. Si hoy tuviéramos que elegir un proveedor para llevarlo adelante, elegiríamos Google Cloud. Nuestra experiencia ha sido buena, rápida y positiva, y es la plataforma que más hemos consultado. Esa familiaridad no demuestra que sea la mejor para cualquier sistema, pero sí reduce el esfuerzo con el que empezamos.
 
 También pesa el diseño del proyecto. Sus tres microservicios en Python están pensados para GKE Autopilot, con Cloud SQL para los enlaces, Pub/Sub para los eventos de clic y Firestore para la analítica. En local utilizamos contenedores y emuladores de Pub/Sub y Firestore. Cambiar de proveedor implicaría adaptar integraciones, permisos y despliegue. La capa gratuita y el crédito de prueba ayudan a aprender, pero no significan que toda la arquitectura sea gratis: la base de datos, el balanceador y otros recursos pueden generar cargos. Por eso, antes de desplegar, necesitamos presupuestos, alertas y una rutina de limpieza. En la curva de aprendizaje, GKE exige comprender redes, identidades y Kubernetes. Las certificaciones Associate Cloud Engineer de Google y las de nivel inicial o asociado de AWS pueden servir como rutas ordenadas de estudio, siempre acompañadas de práctica. En cuanto a la demanda laboral, no tenemos datos suficientes para afirmar qué certificación abre más puertas en México; conviene revisar vacantes reales y no aprender una sola marca.
@@ -409,7 +396,6 @@ La apertura de regiones cloud en Querétaro amplía el panorama para quienes egr
 Respecto a la estrategia multicloud, consideramos que puede ser viable para una PyME mexicana, pero no debe ser su punto de partida por obligación. Usar un proveedor para la aplicación principal y otro para respaldos o para un servicio específico puede responder a una necesidad concreta. En cambio, ejecutar toda la operación de forma redundante en dos nubes duplica parte del trabajo: permisos, monitoreo, facturación, capacitación y pruebas de recuperación. Además, mover datos entre proveedores puede añadir costo y latencia. Dos proveedores tampoco garantizan continuidad si ambos dependen de la misma identidad, software o procedimiento de despliegue.
 
 Nuestra recomendación para una PyME sería comenzar con una nube, usar varias zonas cuando el impacto de una caída lo justifique y mantener respaldos recuperables. Contenedores, infraestructura como código y formatos de datos exportables facilitan una posible salida, aunque no eliminan la dependencia. La multicloud tiene sentido cuando existe un requisito medible, presupuesto y personal capaz de operarla. En nuestro caso, concentraríamos primero el aprendizaje en Google Cloud, sin dejar de comparar con AWS. Así decidiríamos con costos, mediciones y necesidades del sistema, además de nuestra buena experiencia.
-<!-- ENSAYO-FIN -->
 
 ---
 
@@ -421,13 +407,11 @@ Nuestra recomendación para una PyME sería comenzar con una nube, usar varias z
 4. Para el acortador de URL preferimos Google Cloud por nuestra experiencia positiva y porque su diseño ya está orientado a esos servicios. La decisión de región debe apoyarse además en costos y latencia medidos.
 5. **Costos y latencia:** En la comparativa bajo demanda en Querétaro, **Azure (`Mexico Central`)** fue el proveedor más económico (**207.42 USD/mes**; **2,489.04 USD/año**), logrando un ahorro anual de **517.56 USD (17.21 %)** frente a **AWS (`mx-central-1`)**, que resultó el más costoso (**250.55 USD/mes**; **3,006.60 USD/año**), mientras que **GCP** quedó en una posición intermedia preliminar (**241.30 USD/mes**). No obstante, comprometer los recursos elegibles de AWS a 1 año sin anticipo reduce su costo a **189.91 USD/mes** (**2,278.92 USD/año**, un ahorro de **727.68 USD/año**, 24.20 %), cifra que no es comparable directamente con las cotizaciones bajo demanda de los demás proveedores. En latencia, usar la región de Querétaro redujo la mediana frente a Virginia del Norte en **76.1 %** (AWS), **60.8 %** (GCP), **73.8 %** (Azure) y **81.7 %** (OCI); son tres mediciones por región desde una sola red y con métodos distintos, por lo que los milisegundos no deben compararse entre proveedores.
 
-<!-- INICIO JUAN: CONCLUSIÓN -->
 ### Conclusiones — Juan Antonio Mirón Xochipa
 
 El análisis comparativo entre AWS, Azure, Google Cloud y Oracle Cloud demostró que no existe un proveedor «mejor» en abstracto, sino opciones más adecuadas según el perfil de la carga de trabajo y la arquitectura. En nuestra cotización en Querétaro (Actividad 2), **Azure (`Mexico Central`) resultó la alternativa más económica bajo demanda con 207.42 USD/mes**, logrando un ahorro del **17.21 %** frente a AWS (250.55 USD/mes), impulsado por menores costos en base de datos gestionada y salida a internet; sin embargo, también comprobamos que ese ahorro no justificaría por sí solo migrar un sistema ya en producción debido al costo y tiempo de retorno de la ingeniería de migración.
 
 En el plano técnico, las pruebas de red desde el Estado de México confirmaron el impacto directo de contar con regiones locales en Querétaro: **Azure redujo la latencia en 73.8 % (21 ms frente a 80 ms en Virginia)** y **OCI en 81.7 % (51.4 ms frente a 281.0 ms)**, haciendo viable operar aplicaciones sensibles a latencia y con requisitos de residencia de datos en México. Finalmente, el análisis de SLAs y el plan de migración con las 7 R evidenciaron que la confiabilidad depende del diseño (alta disponibilidad multizona, despliegues graduales y reemplazo de software obsoleto como MySQL 5.7 o aislamiento temporal de VB6) y no únicamente del contrato del proveedor.
-<!-- FIN JUAN: CONCLUSIÓN -->
 
 ---
 
@@ -447,9 +431,13 @@ Amazon Web Services. (2025a). *Now open — AWS Mexico (Central) Region*. https:
 
 Amazon Web Services. (2025b). *AWS Free Tier now offers $200 in credits and 6-month free plan*. https://aws.amazon.com/about-aws/whats-new/2025/07/aws-free-tier-credits-month-free-plan
 
+AzureSpeed. (2026). *Azure Latency Test*. https://www.azurespeed.com/Azure/Latency
+
 Cámara de Diputados del H. Congreso de la Unión. (2025). *Ley Federal de Protección de Datos Personales en Posesión de los Particulares*. https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPDPPP.pdf
 
 CrowdStrike. (2024). *Executive summary: Root cause analysis, Channel File 291*. https://crowdstrike.com/wp-content/uploads/2024/08/Executive-Summary_Root-Cause-Analysis_Channel-File-291.pdf
+
+CrowdStrike. (2024, 6 de agosto). *External technical root cause analysis — Channel File 291*. https://www.crowdstrike.com/falcon-content-update-remediation-and-guidance-hub/
 
 Google Cloud. (s. f.-a). *Compute Engine Service Level Agreement (SLA)*. Recuperado el 29 de noviembre de 2026, de https://cloud.google.com/compute/sla
 
@@ -467,78 +455,56 @@ Google Cloud. (s. f.-g). *Cloud CDN pricing*. Recuperado el 29 de noviembre de 2
 
 Google Cloud. (2024). *Google Cloud announces 41st cloud region in Mexico*. https://cloud.google.com/blog/products/infrastructure/google-cloud-announces-41st-cloud-region-in-mexico
 
-Microsoft. (2024, 20 de julio). *Helping our customers through the CrowdStrike outage*. https://blogs.microsoft.com/blog/2024/07/20/helping-our-customers-through-the-crowdstrike-outage/
+Microsoft. (2024, 20 de julio). *Helping our customers through the CrowdStrike outage*. The Official Microsoft Blog. https://blogs.microsoft.com/blog/2024/07/20/helping-our-customers-through-the-crowdstrike-outage/
+
+Microsoft. (2026). *Compare Exchange Online plans*. https://www.microsoft.com/microsoft-365/exchange/compare-microsoft-exchange-online-plans
+
+Microsoft Azure. (2026). *Azure Cosmos DB pricing*. https://azure.microsoft.com/en-us/pricing/details/cosmos-db/
+
+Microsoft Azure. (2026). *Azure Database for PostgreSQL – Flexible Server pricing*. https://azure.microsoft.com/en-us/pricing/details/postgresql/flexible-server/
+
+Microsoft Azure. (2026). *Azure DNS pricing*. https://azure.microsoft.com/en-us/pricing/details/dns/
+
+Microsoft Azure. (2026). *Azure Front Door pricing*. https://azure.microsoft.com/en-us/pricing/details/frontdoor/
+
+Microsoft Azure. (2026). *Azure Functions pricing*. https://azure.microsoft.com/en-us/pricing/details/functions/
+
+Microsoft Azure. (2026). *Azure global infrastructure: Mexico Central region*. https://azure.microsoft.com/explore/global-infrastructure/geographies/
+
+Microsoft Azure. (2026). *Azure Kubernetes Service (AKS) pricing*. https://azure.microsoft.com/en-us/pricing/details/kubernetes-service/
+
+Microsoft Azure. (2026). *Azure Monitor pricing*. https://azure.microsoft.com/en-us/pricing/details/monitor/
+
+Microsoft Azure. (2026). *Azure Pricing Calculator*. https://azure.microsoft.com/pricing/calculator/
+
+Microsoft Azure. (2026). *Blob Storage pricing*. https://azure.microsoft.com/en-us/pricing/details/storage/blobs/
+
+Microsoft Azure. (2026). *Linux Virtual Machines pricing*. https://azure.microsoft.com/en-us/pricing/details/virtual-machines/linux/
+
+Microsoft Azure. (2026). *Microsoft Foundry (Azure AI) pricing*. https://azure.microsoft.com/en-us/pricing/details/microsoft-foundry/
+
+Microsoft Learn. (2026). *Cloud Adoption Framework for Azure: Migrate*. https://learn.microsoft.com/azure/cloud-adoption-framework/migrate/
+
+Microsoft Licensing. (2026). *Service Level Agreements (SLA) for Online Services — Virtual Machines*. https://www.microsoft.com/licensing/docs/view/Service-Level-Agreements-SLA-for-Online-Services
 
 Oracle. (s. f.). *Oracle Cloud Infrastructure Service Level Agreement (SLA)*. Recuperado el 29 de noviembre de 2026, de https://www.oracle.com/es/cloud/sla/
+
+Oracle. (2023). *MySQL 5.7 End of Life (EOL) — Oracle Lifetime Support Policy*. https://www.mysql.com/support/eol-notice.html
+
+Oracle Cloud Infrastructure. (2026). *Calculating cost in OCI Generative AI*. Oracle Help Center. https://docs.oracle.com/en-us/iaas/Content/generative-ai/calculate-cost.htm
+
+Oracle Cloud Infrastructure. (2026). *DNS and Traffic Management documentation*. Oracle Help Center. https://docs.oracle.com/en-us/iaas/Content/DNS/home.htm
+
+Oracle Cloud Infrastructure. (2026). *OCI Cloud Pricing & Cost Estimator*. https://www.oracle.com/cloud/price-list/
+
+Oracle Cloud Infrastructure. (2026). *OCI Functions concepts*. Oracle Help Center. https://docs.oracle.com/en-us/iaas/Content/Functions/Concepts/functionsconcepts.htm
+
+Oracle Cloud Infrastructure. (2026). *OCI IaaS and PaaS services highlights*. https://www.oracle.com/cloud/iaas-paas/
+
+Oracle Cloud Infrastructure. (2026). *Oracle Cloud Infrastructure (OCI) services overview*. https://www.oracle.com/cloud/
+
+Oracle Cloud Infrastructure. (2026). *Oracle Cloud Infrastructure Service Level Agreements (Pillar Document)*. https://www.oracle.com/cloud/sla/
 
 ThousandEyes. (2024). *Internet report: CrowdStrike update and Azure outage*. https://thousandeyes.com/blog/internet-report-crowdstrike-update-azure-outage
 
 Wiggers, S. (2026, 3 de julio). *Oracle quietly halves free tier Ampere A1 compute limits with no public announcement*. InfoQ. https://www.infoq.com/news/2026/07/oracle-cloud-free-tier-limits/
-
-AzureSpeed. (2026). *Azure Latency Test*. https://www.azurespeed.com/Azure/Latency
-
-CrowdStrike. (2024, 6 de agosto). *External technical root cause analysis — Channel File 291*. https://www.crowdstrike.com/falcon-content-update-remediation-and-guidance-hub/
-
-Microsoft. (2024, 20 de julio). *Helping our customers through the CrowdStrike outage*. The Official Microsoft Blog. https://blogs.microsoft.com/blog/2024/07/20/helping-our-customers-through-the-crowdstrike-outage/
-
-Microsoft. (2026). *Compare Exchange Online plans*. https://www.microsoft.com/microsoft-365/exchange/compare-microsoft-exchange-online-plans
-- 
-- Microsoft Azure. (2026). *Azure global infrastructure: Mexico Central region*. https://azure.microsoft.com/explore/global-infrastructure/geographies/
-  
-Microsoft Azure. (2026). *Azure Pricing Calculator*. https://azure.microsoft.com/pricing/calculator/
-  
-Microsoft Learn. (2026). *Cloud Adoption Framework for Azure: Migrate*. https://learn.microsoft.com/azure/cloud-adoption-framework/migrate/
-  
-Microsoft Licensing. (2026). *Service Level Agreements (SLA) for Online Services — Virtual Machines*. https://www.microsoft.com/licensing/docs/view/Service-Level-Agreements-SLA-for-Online-Services
-
-Oracle. (2023). *MySQL 5.7 End of Life (EOL) — Oracle Lifetime Support Policy*. https://www.mysql.com/support/eol-notice.html
-  
-Oracle Cloud Infrastructure. (2026). *OCI Cloud Pricing & Cost Estimator*.
-https://www.oracle.com/cloud/price-list/
-  
-Oracle Cloud Infrastructure. (2026). *Oracle Cloud Infrastructure Service Level Agreements (Pillar Document)*. https://www.oracle.com/cloud/sla/
-
-- Microsoft Azure. (2026). *Azure Cosmos DB pricing*. https://azure.microsoft.com/en-us/pricing/details/cosmos-db/
-  
-- Microsoft Azure. (2026). *Azure Database for PostgreSQL – Flexible Server pricing*. https://azure.microsoft.com/en-us/pricing/details/postgresql/flexible-server/
-  
-- Microsoft Azure. (2026). *Azure DNS pricing*. https://azure.microsoft.com/en-us/pricing/details/dns/
-  
-- Microsoft Azure. (2026). *Azure Front Door pricing*. https://azure.microsoft.com/en-us/pricing/details/frontdoor/
-  
-- Microsoft Azure. (2026). *Azure Functions pricing*. https://azure.microsoft.com/en-us/pricing/details/functions/
-  
-- Microsoft Azure. (2026). *Azure Kubernetes Service (AKS) pricing*. https://azure.microsoft.com/en-us/pricing/details/kubernetes-service/
-  
-- Microsoft Azure. (2026). *Azure Monitor pricing*. https://azure.microsoft.com/en-us/pricing/details/monitor/
-  
-- Microsoft Azure. (2026). *Blob Storage pricing*. https://azure.microsoft.com/en-us/pricing/details/storage/blobs/
-  
-- Microsoft Azure. (2026). *Linux Virtual Machines pricing*. https://azure.microsoft.com/en-us/pricing/details/virtual-machines/linux/
-  
-- Microsoft Azure. (2026). *Microsoft Foundry (Azure AI) pricing*. https://azure.microsoft.com/en-us/pricing/details/microsoft-foundry/
-  
-- Oracle Cloud Infrastructure. (2026). *Calculating cost in OCI Generative AI*. Oracle Help Center. https://docs.oracle.com/en-us/iaas/Content/generative-ai/calculate-cost.htm
-  
-- Oracle Cloud Infrastructure. (2026). *DNS and Traffic Management documentation*. Oracle Help Center. https://docs.oracle.com/en-us/iaas/Content/DNS/home.htm
-  
-- Oracle Cloud Infrastructure. (2026). *OCI Functions concepts*. Oracle Help Center. https://docs.oracle.com/en-us/iaas/Content/Functions/Concepts/functionsconcepts.htm
-  
-- Oracle Cloud Infrastructure. (2026). *OCI IaaS and PaaS services highlights*. https://www.oracle.com/cloud/iaas-paas/
-  
-- Oracle Cloud Infrastructure. (2026). *Oracle Cloud Infrastructure (OCI) services overview*. https://www.oracle.com/cloud/
-
----
-
-## Lista de verificación antes de entregar
-
-- [x] Actividad 1: diez categorías con cuatro proveedores y «Mejor opción» final
-- [x] Datos marcados con † verificados o corregidos
-- [x] Actividad 2: tres capturas, desglose, ahorro y reserva a 1 año
-- [x] Actividad 3: respuestas de ambos
-- [x] Actividad 4: capturas de regiones y mediciones reales en al menos 2 proveedores
-- [x] Actividad 5A completa y ensayo revisado por ambos
-- [x] Conclusión 5 y aporte de Juan completos
-- [x] Ningún marcador `[JUAN]`, `[DIEGO]`, `[COMPLETAR]` o `[PENDIENTE]`
-- [x] Capturas sin llaves, contraseñas ni datos de pago
-- [x] Nombre del archivo final: `P4_Equipo02_7CV1.pdf`

@@ -39,7 +39,6 @@ Practicas/P05/
 
 ## Actividad 1. Máquinas virtuales — Juan
 
-<!-- INICIO JUAN: ACTIVIDAD 1 -->
 **Entorno:** Oracle VirtualBox 7.2.16 r174877 · SO anfitrión: Windows 11 (64 bits) · RAM y CPU del anfitrión: 16 GB RAM, Intel Core i7-14650HX
 
 **Configuración pedida:** Ubuntu Server 24.04 LTS, 2 vCPU, 2 GB de RAM, disco dinámico de 20 GB y red NAT.
@@ -573,9 +572,6 @@ Oracle ofrece **OKE con clústeres básicos**, sin cargo de administración y si
 
 ## Actividad 4. Análisis comparativo — Juan
 
-Usar fuentes de 2024 a 2026 y citarlas.
-
-<!-- INICIO JUAN: ACTIVIDAD 4 -->
 ### Tabla 1. Tecnologías de virtualización
 
 | Criterio | VM tradicional | Contenedor | MicroVM | WebAssembly | Unikernel |
@@ -618,15 +614,12 @@ Hykes hizo esta afirmación porque Docker nació para resolver el problema de em
 El **Confidential Computing** es un paradigma de seguridad que protege los **datos en uso** (mientras se procesan en memoria RAM y CPU), complementando el cifrado tradicional de datos en reposo y en tránsito. Esto resulta clave en la era de la IA generativa y la nube pública porque permite entrenar o ejecutar inferencia sobre modelos y datos sensibles (médicos, financieros o propiedad intelectual) sin que ni siquiera el proveedor de nube, el hipervisor o un administrador del servidor físico puedan inspeccionar la memoria en texto claro.  
 Se implementa mediante **Entornos de Ejecución Confiables (TEE)** a nivel de hardware, como **AMD SEV-SNP** (*Secure Encrypted Virtualization – Secure Nested Paging*) o **Intel TDX** (*Trust Domain Extensions*), que cifran la memoria de la máquina virtual con claves gestionadas por el propio procesador. Un ejemplo de servicio cloud comercial que lo ofrece es **Azure Confidential VMs** (así como **Google Cloud Confidential VMs** y **AWS Nitro Enclaves**), que permiten desplegar instancias Linux/Windows e incluso cargas con GPUs confidenciales (Microsoft Azure, 2026).
 
-<!-- FIN JUAN: ACTIVIDAD 4 -->
-
 ---
 
 ## Actividad 5. Ensayo integrador
 
 ### El futuro de la virtualización: de las máquinas virtuales a los microsegundos
 
-<!-- ENSAYO-INICIO -->
 La historia de la virtualización puede leerse como un intento constante de compartir mejor una computadora. En cada etapa se oculta una parte más de la máquina y se entrega una unidad de ejecución más pequeña. Sin embargo, cada paso no sustituye por completo al anterior: cambia qué se comparte, qué se aísla y quién debe operarlo.
 
 En los mainframes de los años sesenta, sistemas de IBM como CP/CMS permitieron que varios usuarios trabajaran como si cada uno tuviera su propia máquina. Décadas después, la virtualización de servidores x86 llevó esa idea a los centros de datos. Una máquina virtual abstrae el hardware y ejecuta su propio sistema operativo. Así fue posible consolidar servidores, mover cargas y crear infraestructura bajo demanda, la base de los servicios de nube. Los contenedores subieron el nivel de abstracción: empaquetan la aplicación y sus dependencias, pero comparten el kernel. Docker popularizó este formato desde 2013 y Kubernetes facilitó administrar muchos contenedores. Las microVM, como Firecracker, recuperan la frontera de una máquina virtual con un diseño mínimo, orientado a funciones y contenedores de muchos clientes. WebAssembly va por otro camino: ejecuta módulos portables dentro de un runtime que limita su acceso a los recursos. El patrón es una abstracción progresiva, de la máquina al sistema operativo, al proceso y al componente. Aun así, la historia no es una escalera simple, porque una microVM no es un contenedor más pequeño y WebAssembly no virtualiza una computadora completa.
@@ -637,10 +630,9 @@ La adquisición de VMware por Broadcom, completada en noviembre de 2023, agregó
 
 Dentro de cinco años, nuestra expectativa es una mezcla de tecnologías. Para aplicaciones web, los contenedores seguirán siendo la opción dominante, con Kubernetes cuando la escala justifique su complejidad y plataformas administradas o serverless cuando no. Para IA y aprendizaje automático esperamos contenedores orquestados sobre máquinas virtuales o servidores con GPU; la partición de aceleradores ayudará a aprovecharlos y el cómputo confidencial ganará importancia cuando se procesen datos sensibles. En IoT y borde, convivirán contenedores ligeros con WebAssembly. Este último es prometedor por la portabilidad y el tamaño de sus módulos, y WASI 0.3, anunciado en junio de 2026, incorporó operaciones asíncronas nativas (Bytecode Alliance, 2026). Su adopción dependerá de las bibliotecas, el acceso al hardware y las herramientas de depuración, así que no apostamos por un reemplazo general. Las microVM serán importantes donde se ejecute código de distintos usuarios y se necesite más aislamiento, muchas veces ocultas bajo un servicio. Para aplicaciones heredadas, las máquinas virtuales continuarán dominando mientras reescribir cueste más que conservar. Estas predicciones deberían revisarse si cambian los costos, la madurez o los requisitos de seguridad.
 
-En México, las regiones de nube en Querétaro de Microsoft, Google Cloud y AWS acercan infraestructura de varios proveedores (Amazon Web Services, 2025; Google Cloud, 2024). Esto puede reducir latencia y facilitar decisiones sobre la ubicación de los datos, aunque no garantiza por sí solo soberanía, cumplimiento ni continuidad. No encontramos en esta práctica datos suficientes para medir la adopción de cada tecnología en empresas mexicanas, por lo que no suponemos que siga las cifras globales. Una empresa con sistemas heredados puede necesitar máquinas virtuales durante años, mientras otra puede iniciar directamente con servicios administrados.
+En México, las regiones de nube en Querétaro de Microsoft, Google Cloud y AWS acercan infraestructura de varios proveedores (Amazon Web Services, 2025b; Google Cloud, 2024). Esto puede reducir latencia y facilitar decisiones sobre la ubicación de los datos, aunque no garantiza por sí solo soberanía, cumplimiento ni continuidad. No encontramos en esta práctica datos suficientes para medir la adopción de cada tecnología en empresas mexicanas, por lo que no suponemos que siga las cifras globales. Una empresa con sistemas heredados puede necesitar máquinas virtuales durante años, mientras otra puede iniciar directamente con servicios administrados.
 
 Para quienes egresamos del IPN, la implicación es clara: aprender un solo producto no basta. Necesitamos bases de sistemas operativos, redes, sistemas distribuidos y seguridad, además de práctica con máquinas virtuales, contenedores y automatización. También hay que saber medir y justificar una decisión. Nuestro acortador de URL muestra esa relación: sus servicios ya cuentan con Dockerfiles, un entorno local con Compose y manifiestos orientados a GKE. Empaquetarlo facilita repetir el despliegue, pero sus dependencias administradas y su operación siguen importando. El futuro no será elegir la tecnología que arranque en menos tiempo. Será elegir la frontera de aislamiento y el costo operativo adecuados para cada problema.
-<!-- ENSAYO-FIN -->
 
 ---
 
@@ -657,9 +649,9 @@ Para quienes egresamos del IPN, la implicación es clara: aprender un solo produ
 
 Amazon Web Services. (s. f.). *Amazon EKS pricing*. Recuperado el 29 de noviembre de 2026, de https://aws.amazon.com/eks/pricing/
 
-Amazon Web Services. (2025). *Firecracker: Secure and fast microVMs for serverless computing*. https://firecracker-microvm.github.io/
+Amazon Web Services. (2025a). *Firecracker: Secure and fast microVMs for serverless computing*. https://firecracker-microvm.github.io/
 
-Amazon Web Services. (2025). *Now open — AWS Mexico (Central) Region*. https://aws.amazon.com/blogs/aws/now-open-aws-mexico-central-region
+Amazon Web Services. (2025b). *Now open — AWS Mexico (Central) Region*. https://aws.amazon.com/blogs/aws/now-open-aws-mexico-central-region
 
 Broadcom. (2023, 22 de noviembre). *Broadcom completes acquisition of VMware*. https://investors.broadcom.com/news-releases/news-release-details/broadcom-completes-acquisition-vmware
 
@@ -698,16 +690,3 @@ Proxmox. (2025). *Proxmox Virtual Environment (VE) documentation*. https://pve.p
 ## Uso de IA
 
 Se utilizó asistencia de IA generativa (Gemini) para estructurar tablas en Markdown, revisar el formato APA y validar la redacción técnica. Todas las pruebas en VirtualBox, Docker, Compose y Kind fueron ejecutadas y verificadas personalmente por el equipo.
-
----
-
-## Lista de verificación
-
-- [x] Actividad 1 completa, con capturas y respuestas
-- [x] Actividad 2 ejecutada, 12 capturas y tamaños anotados
-- [x] Actividad 3 ejecutada, 8 capturas y tiempo de recuperación anotado
-- [x] Actividad 4: dos tablas y tres respuestas con fuentes
-- [x] Ensayo revisado por ambos
-- [x] Ningún marcador `[DIEGO]`, `[JUAN]` o `[COMPLETAR]`
-- [x] Sin `.env`, claves ni archivos OVA en Git
-- [x] Reporte final en PDF o Word con las capturas insertadas

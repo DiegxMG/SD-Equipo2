@@ -144,7 +144,7 @@ Comparación: región de México contra la región de EE. UU. más barata (`us-c
 
 Capturas: ![P01_A3_gcp_DiegxMG_1](evidencias/P01/P01_A3_gcp_DiegxMG_1.png) ![P01_A3_gcp_DiegxMG_2](evidencias/P01/P01_A3_gcp_DiegxMG_2.png)
 
-Exportaciones: `evidencias/P01/costos/` → `gcp_mexico.csv`, `gcp_eeuu.csv`
+Exportaciones: [CSV México](evidencias/P01/costos/gcp_mexico.csv) · [CSV EE. UU.](evidencias/P01/costos/gcp_eeuu.csv)
 
 ### Tabla 2b. AWS
 
@@ -165,8 +165,6 @@ Exportaciones: `evidencias/P01/costos/` → `gcp_mexico.csv`, `gcp_eeuu.csv`
 - **Evidencias exportadas:** [CSV México](evidencias/P01/costos/aws_mexico.csv) · [CSV EE. UU.](evidencias/P01/costos/aws_eeuu.csv)
 
 Capturas: ![P01_A3_aws_Johnny06spider_1](evidencias/P01/P01_A3_aws_Johnny06spider_1.png) ![P01_A3_aws_Johnny06spider_2](evidencias/P01/P01_A3_aws_Johnny06spider_2.png)
-
-Exportaciones: `evidencias/P01/costos/` → `aws_mexico.csv`, `aws_eeuu.csv`
 
 > Cálculo de la diferencia: `(Total México − Total EE. UU.) / Total EE. UU. × 100`.
 
@@ -254,7 +252,7 @@ Se revisaron 7 servicios por proveedor **sin crear ningún recurso** (asistente 
 |---|---|---|
 | Inventario sin cómputo, red ni almacenamiento encendidos | ![P01_B3_azure_Johnny06spider_1](evidencias/P01/P01_B3_azure_Johnny06spider_1.png) | ![P01_B3_aws_Johnny06spider_1](evidencias/P01/P01_B3_aws_Johnny06spider_1.png) |
 | Gasto del mes 0.00 y saldo de créditos | ![P01_B3_azure_Johnny06spider_2](evidencias/P01/P01_B3_azure_Johnny06spider_2.png) | ![P01_B3_aws_Johnny06spider_2](evidencias/P01/P01_B3_aws_Johnny06spider_2.png) |
-| Listado de presupuestos en estado OK (8 sep) | ![P01_A2_azure_Johnny06spider_3](evidencias/P01/P01_A2_azure_Johnny06spider_3.png) | ![P01_A2_aws_Johnny06spider_3](evidencias/P01/P01_A2_aws_Johnny06spider_3.png) |
+| Listado de presupuestos en estado OK (octubre 2026) | ![P01_A2_azure_Johnny06spider_3](evidencias/P01/P01_A2_azure_Johnny06spider_3.png) | ![P01_A2_aws_Johnny06spider_3](evidencias/P01/P01_A2_aws_Johnny06spider_3.png) |
 | Recursos que existían y justificación | Ninguno | Ninguno |
 
 ---
@@ -281,27 +279,7 @@ Los dos casos muestran que una capa gratuita es una promoción que el proveedor 
 
 ---
 
-## 8. Lista de verificación de seguridad y costos
-
-- [x] Las cuentas de ambos integrantes tienen presupuesto de 5 USD con al menos tres umbrales + pronóstico (en AWS, además, el de gasto cero)
-- [x] El presupuesto sigue vivo y en estado OK el 8 de septiembre
-- [x] Hay capturas del 1, 2 y 8 de septiembre por cuenta
-- [x] Cuatro estimaciones de la arquitectura de referencia exportadas
-- [x] Estimación preliminar del proyecto incluida
-- [x] Tabla 3 con los 14 servicios + SaaS
-- [x] Cinco capturas NIST con explicación
-- [x] Inventario en cero (o recursos justificados) y gasto 0.00 en cada cuenta
-- [x] MFA activado en root y en el usuario IAM de AWS; no se activó IAM Identity Center ni AWS Organizations
-- [x] No se crearon llaves de acceso de AWS
-- [x] Ninguna captura muestra llaves, tokens, contraseñas ni datos de tarjeta
-- [x] No hay archivos `.env`, `.pem` ni JSON de credenciales en el repositorio (ni el CSV de credenciales de IAM)
-- [x] La verificación automática de GitHub Actions está en verde
-- [x] Ambos integrantes tienen al menos un commit con sus evidencias
-- [x] Bitácoras `2026-09-01.md` y `2026-09-08.md` creadas el mismo día de cada sesión
-
----
-
-## 9. Conclusiones
+## 8. Conclusiones
 
 Esta práctica mostró que en la nube todo uso se mide y se cobra, por lo que un descuido (una VM olvidada, una IP pública sin usar, una llave filtrada) puede convertirse en una factura real. Por eso el primer paso con cualquier cuenta es configurar presupuestos con alertas y estimar los costos antes de desplegar, y revisar la consola para confirmar que no quedó nada encendido. También comprobamos que una alerta solo avisa y que detener el gasto requiere acciones adicionales (acciones de presupuesto en AWS, Pub/Sub y funciones en Google Cloud) y disciplina de limpieza.
 
@@ -309,7 +287,7 @@ Al comparar Google Cloud y AWS vimos que las unidades de cobro, la organización
 
 ---
 
-## 10. Referencias
+## 9. Referencias
 
 AWS. (2020, 15 de octubre). *Announcing AWS Budgets Actions*. https://aws.amazon.com/about-aws/whats-new/2020/10/announcing-aws-budgets-actions/
 
@@ -337,7 +315,7 @@ Wiggers, S. (2026, 3 de julio). *Oracle Quietly Halves Free Tier Ampere A1 Compu
 
 ---
 
-## 11. Uso de IA
+## 10. Uso de IA
 
 | Herramienta | Para qué se usó |
 |---|---|
@@ -345,7 +323,7 @@ Wiggers, S. (2026, 3 de julio). *Oracle Quietly Halves Free Tier Ampere A1 Compu
 
 ---
 
-## 12. Tabla de contribución
+## 11. Tabla de contribución
 
 | Integrante | Contribución |
 |---|---|

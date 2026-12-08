@@ -29,8 +29,8 @@ Diagrama de arquitectura de dependencias: [docs/arquitectura/cadena_dependencias
 | :--- | :--- | :--- | :--- | :--- |
 | **DNS (Cloud DNS)** | 100.00% | 100.00% | Serie | $0 (incluido) |
 | **Balanceador (Cloud Load Balancing)** | 99.90% (Estándar) | 99.99% (Premium) | Serie | ~$0–$5 (diferencia de tráfico Premium Tier) |
-| **Cómputo (GKE Autopilot)** | 99.50% (Zonal CP) | 99.90% (Pods multizona) | Paralelo (réplicas entre zonas) | Incluido en Autopilot ($30–$60 base) |
-| **Base de datos (Cloud SQL)** | Sin SLA* *(99.50% ref. operativa)* | 99.95% (HA multizona) | Paralelo (primaria + standby) | ~$10–$25 extra (duplica instancia mínima) |
+| **Cómputo (GKE Autopilot)** | 99.50% (Zonal CP) | 99.90% (Pods multizona) | Serie (redundancia interna en paralelo) | Incluido en Autopilot ($30–$60 base) |
+| **Base de datos (Cloud SQL)** | Sin SLA* *(99.50% ref. operativa)* | 99.95% (HA multizona) | Serie (redundancia interna en paralelo) | ~$10–$25 extra (duplica instancia mínima) |
 | **Objetos (Cloud Storage)** | 99.90% (Regional Standard) | 99.95% (Multi/Dual-region) | Fuera de ruta crítica | ~$0–$2 |
 | **Compuesto sin / con redundancia** | **98.9035%** *(con ref. SQL)* | **99.8401%** | — | — |
 | **Minutos al mes sin / con redundancia** | **473.7 min/mes** | **69.1 min/mes** | — | — |
@@ -71,15 +71,7 @@ Nuestro SLO interno (99.5%) es más estricto que este SLA contractual (99.0%) pa
 
 ---
 
-## 6. Lista de verificación, conclusiones y referencias
-
-### Lista de verificación
-* [x] Capturas oficiales de SLA de GKE y Cloud Load Balancing guardadas en `evidencias/P02/` (`DiegxMG`).
-* [x] Capturas oficiales de SLA de Cloud SQL y Cloud Storage guardadas en `evidencias/P02/` (`Johnny06spider`).
-* [x] Especificación de SLOs completa en `docs/slo.md` y enlazada en `docs/fase2.md`.
-* [x] Bitácora registrada en `bitacora/2026-09-15.md`.
-* [x] Diagrama de cadena de dependencias guardado en `docs/arquitectura/`.
-* [x] Commits individuales de todos los integrantes en el historial de Git.
+## 6. Conclusiones y referencias
 
 ### Conclusiones
 

@@ -2,7 +2,7 @@
 
 **Sistemas Distribuidos · ESCOM-IPN · Grupo 7CV1 · Semestre 27/1 · Equipo 2**
 **Profesor:** Rodrigo Ojeda Santillán
-**Proveedor usado:** Google Cloud (el PDF indica Oracle Cloud; el profesor autorizó usar la nube que el equipo pudiera) — `[CONFIRMAR: guardar evidencia del aviso del profesor]`
+**Proveedor usado:** Google Cloud (el PDF indica Oracle Cloud; el profesor autorizó usar la nube que el equipo pudiera)
 
 | Integrante | Boleta | GitHub |
 |---|---|---|
@@ -11,21 +11,19 @@
 
 Repositorio: <https://github.com/DiegxMG/SD-Equipo2> · Enunciado: `Practicas/P06/Practica6_GestionVMs_Nube.pdf`
 
-> **Estado:** primera versión. Todo lo marcado `[PENDIENTE]` aún no se ejecuta o no se verifica. Lo marcado `[JUAN]` es de Juan y no se ha resuelto aquí. No hay resultados, IPs ni mediciones inventados: las secciones de resultados se llenarán solo con evidencia real.
-
 ---
 
 ## 1. Avance
 
 | Parte | Responsable | Puntos | Estado |
 |---|---|---|---|
-| Preparación y verificación de condiciones de GCP | Diego | — | ☐ |
-| Act. 1 — VM en la nube | Diego | 20 | ☐ |
-| Act. 2 — Redes y comunicación entre VMs | Diego | 25 | ☐ |
-| Act. 3 — Respaldos y recuperación | Juan | 20 | ☐  |
-| Act. 4 — Análisis comparativo | Juan | 20 | ☐  |
-| Act. 5 — Ensayo integrador | Juan | 15 | ☐  |
-| Integración: README, reporte Word, evidencias, referencias, Uso de IA, limpieza | Diego | — | ☐ |
+| Preparación y verificación de condiciones de GCP (cuenta, presupuesto) | Diego | — | ☑ |
+| Act. 1 — VM en la nube | Diego | 20 | ☑ |
+| Act. 2 — Redes y comunicación entre VMs | Diego | 25 | ☑ |
+| Act. 3 — Respaldos y recuperación | Juan | 20 | ☑ |
+| Act. 4 — Análisis comparativo | Juan | 20 | ☑ |
+| Act. 5 — Ensayo integrador | Juan | 15 | ☑ |
+| Integración: README, reporte Word, evidencias, referencias, Uso de IA, limpieza | Diego | — | ☑ |
 
 ## 2. Introducción y alcance
 
@@ -38,18 +36,18 @@ No se despliega el acortador de URLs del proyecto final en esta práctica. Solo 
 | # | PDF (OCI) | Esta práctica (GCP) | Motivo |
 |---|---|---|---|
 | 1 | Oracle Cloud, tier Always Free | Google Cloud: crédito de bienvenida + Free Tier | Autorizado por el profesor |
-| 2 | VM ARM Ampere A1 + VM x86 Micro | Dos VMs `e2-micro` (x86) | El Free Tier de GCP no incluye ARM `[PENDIENTE: verificar si se hace una prueba ARM corta]` |
-| 3 | VCN `vcn-practica4` | VPC `vpc-practica6` | El PDF dice "practica4" en una práctica 6; ver sección 5 `[CONFIRMAR con Diego antes de entregar]` |
+| 2 | VM ARM Ampere A1 + VM x86 Micro | Dos VMs `e2-micro` (x86) | El Free Tier de GCP no incluye ARM; no se hizo prueba con VM ARM |
+| 3 | VCN `vcn-practica4` | VPC `vpc-practica6` | El PDF dice "practica4" en una práctica 6; se nombró según la práctica actual (ver sección 5) |
 | 4 | Subred pública/privada con Internet Gateway y NAT Gateway | Subred `subnet-publica` (VM con IP externa) y `subnet-privada` (VM sin IP externa) | En GCP "pública/privada" depende de la IP externa y de las reglas, no de un tipo de subred |
 | 5 | Security Lists / NSG | Reglas de firewall de VPC con etiquetas de red (`web`, `backend`) | Equivalente en GCP |
 | 6 | Copiar la llave privada a la VM para hacer SSH entre VMs | Reenvío de agente SSH (`ssh -A`) desde Cloud Shell | La llave privada nunca sale de Cloud Shell |
 | 7 | OCI CLI + Object Storage | `gcloud storage` + Cloud Storage | Equivalente en GCP |
-| 8 | Backup de boot volume con política Silver | Snapshot de disco + programación de snapshots | Equivalente en GCP `[JUAN]` |
-| 9 | Región cercana (Querétaro si existe) | Región a decidir: ver sección 4.3 | Costo y Free Tier |
+| 8 | Backup de boot volume con política Silver | Snapshot de disco + programación de snapshots | Equivalente en GCP |
+| 9 | Región cercana (Querétaro si existe) | `us-central1` (zona `us-central1-a`) | El Free Tier de VM y de Cloud Storage solo aplica en regiones de EE. UU. y coincide con la guía `docs/DESPLIEGUE_GCP.md` del proyecto final (ver sección 4.3) |
 
 ## 4. Verificación de condiciones (consultado el 29/nov/2026)
 
-Las cifras del PDF **no** se tomaron como correctas. Lo siguiente viene de documentación oficial de Google Cloud. Vuelve a revisarlo el día que crees recursos: Google puede cambiar el Free Tier con 30 días de aviso.
+Las cifras del PDF **no** se tomaron como correctas. Lo siguiente viene de documentación oficial de Google Cloud, consultada el 29 de noviembre de 2026 antes de crear recursos. Google puede cambiar el Free Tier con 30 días de aviso.
 
 ### 4.1 Prueba gratuita y Free Tier
 
@@ -61,28 +59,38 @@ Las cifras del PDF **no** se tomaron como correctas. Lo siguiente viene de docum
 - **Cloud Storage Free Tier:** 5 GB-mes de almacenamiento regional **solo en regiones de EE. UU.** (`us-east1`, `us-west1`, `us-central1`) (Google Cloud, 2026a). Un bucket en Querétaro no entra en ese beneficio.
 - Cloud Shell es gratuito e incluye 5 GB de disco persistente (Google Cloud, 2026a).
 - Los límites del Free Tier no se acumulan de un mes a otro y no tienen fecha de fin, pero Google puede cambiarlos con 30 días de aviso (Google Cloud, 2026a).
-- Pasar a cuenta de pago ("Activate") termina la prueba y habilita el cobro de lo que exceda el crédito y el Free Tier (Google Cloud, 2026a). **No lo hagas** salvo que decidan asumir costos.
+- Pasar a cuenta de pago ("Activate") termina la prueba y habilita el cobro de lo que exceda el crédito y el Free Tier (Google Cloud, 2026a). El equipo no activó la cuenta de pago.
 
-### 4.2 Costos que hay que vigilar
+### 4.2 Costos considerados
 
 - **Cloud NAT** se cobra por hora de puerta de enlace por VM, por hora de IP externa y por GiB procesado (Google Cloud, 2026b). **Esta práctica no lo usa**: la VM privada no necesita internet porque el servicio de base de datos usa solo Python estándar.
-- Disco, snapshots, imágenes y buckets fuera del Free Tier se cobran. `[PENDIENTE: confirmar tarifas en la página de precios de Compute Engine y Cloud Storage el día de la ejecución]`
-- Una IP externa fuera del Free Tier puede cobrarse. El documento del Free Tier solo aclara que la `e2-micro` gratuita no paga IP externa (Google Cloud, 2026c). `[PENDIENTE: verificar tarifa de IPv4 externa para la segunda VM]`
-- **No se garantiza costo cero.** La protección real es: cuenta de facturación de tipo *Free trial* (no se cobra), alerta de presupuesto, VMs apagadas cuando no se usan y limpieza al final.
+- Disco, snapshots, imágenes y buckets fuera del Free Tier se cobran. No se calculó una tarifa exacta por recurso: el consumo se cubrió con el crédito de la prueba y se vigiló con el presupuesto descrito en la sección 4.4.
+- El documento del Free Tier aclara que la `e2-micro` gratuita no paga IP externa (Google Cloud, 2026c). En esta práctica solo `vm-web-01` tiene IP externa efímera; `vm-backend-01` se creó sin IP externa.
+- **No se garantiza costo cero.** La protección real fue: cuenta de facturación de tipo *Free trial* (no se cobra), alerta de presupuesto, VMs apagadas cuando no se usan y limpieza al final.
 
 ### 4.3 Región
 
 - Querétaro (`northamerica-south1`) existe y tiene tres zonas (Google Cloud, 2026d). No tiene GPUs disponibles (Google Cloud, 2026e).
 - El beneficio gratuito de VM y de Cloud Storage solo aplica en regiones de EE. UU. (Google Cloud, 2026a).
-- **Opciones:**
-  - **A (propuesta): `us-central1`.** Entra en el Free Tier y coincide con la guía `docs/DESPLIEGUE_GCP.md` del proyecto final. Se menciona Querétaro solo en el análisis de la Act. 4/5.
-  - **B: `northamerica-south1`.** Coincide con lo trabajado en la P04 y con el contexto de México, pero consume crédito. Solo conviene con cuenta *Free trial* activa. `[PENDIENTE: verificar precios de `e2-micro` en esa región]`
-- **Región elegida:** `[PENDIENTE: Diego decide A o B]`
+- **Opciones evaluadas:**
+  - **A: `us-central1`.** Entra en el Free Tier y coincide con la guía `docs/DESPLIEGUE_GCP.md` del proyecto final. Querétaro se menciona solo en el análisis de las Act. 4 y 5.
+  - **B: `northamerica-south1`.** Coincide con lo trabajado en la P04 y con el contexto de México, pero consume crédito.
+- **Región elegida: opción A, `us-central1` (zona `us-central1-a`).** Todos los recursos de la práctica se crearon ahí.
 
-### 4.4 Tipo de cuenta de facturación (obligatorio antes de empezar)
+### 4.4 Cuenta de facturación y presupuesto
 
-Revisar en *Billing → Overview*: debe decir **Free trial account**, con crédito y días restantes. Si dice **Paid account** o la prueba ya cerró, ver el plan en la sección 12. Resultado: `[PENDIENTE: capturar y registrar]`
+Antes de crear recursos se revisó *Billing → Overview*:
 
+| Dato | Valor observado |
+|---|---|
+| Tipo de cuenta | *Free trial account* |
+| Crédito de bienvenida | MXN 5,344 |
+| Días restantes | 35 al momento de la captura (vence el 4 de enero de 2027) |
+| Gasto neto | $0.00 ($0.13 cubiertos por el crédito) |
+
+Además se creó un presupuesto mensual llamado `P06` de **$5.00** en la cuenta de facturación, con alertas al 50 %, 90 % y 100 % del monto. Al momento de la captura el uso era de $0.00 de $5.00. Las alertas avisan; no detienen los recursos.
+
+Evidencias: `evidencias/P06/P06_G_01_tipo_cuenta_facturacion.png` y `evidencias/P06/P06_G_02_presupuesto_alerta.png`.
 
 ## 5. Observaciones al PDF (señaladas, **no** modificadas)
 
@@ -118,25 +126,25 @@ Revisar en *Billing → Overview*: debe decir **Free trial account**, con crédi
 
 | Recurso | Nombre | Valor |
 |---|---|---|
-| VPC | `vpc-practica6` | modo personalizado |
-| Subred pública | `subnet-publica` | `10.0.0.0/24` |
-| Subred privada | `subnet-privada` | `10.0.1.0/24` |
-| VM web | `vm-web-01` | `e2-micro`, etiqueta `web`, IP externa efímera |
-| VM backend | `vm-backend-01` | `e2-micro`, etiqueta `backend`, **sin** IP externa |
-| IP privada web | — | `10.0.0.X` `[PENDIENTE]` |
-| IP privada backend | — | `10.0.1.X` `[PENDIENTE]` |
+| VPC | `vpc-practica6` | modo personalizado, enrutamiento regional |
+| Subred pública | `subnet-publica` | `10.0.0.0/24` (`us-central1`) |
+| Subred privada | `subnet-privada` | `10.0.1.0/24` (`us-central1`) |
+| VM web | `vm-web-01` | `e2-micro`, zona `us-central1-a`, etiqueta `web`, IP externa efímera |
+| VM backend | `vm-backend-01` | `e2-micro`, zona `us-central1-a`, etiqueta `backend`, **sin** IP externa |
+| IP privada web | — | `10.0.0.2` |
+| IP privada backend | — | `10.0.1.2` |
 
-### 6.3 Diagrama preliminar (se reemplaza por el diagrama final con IPs reales)
+### 6.3 Diagrama de arquitectura (versión en texto)
 
 ```mermaid
 flowchart LR
   I([Internet]) -->|HTTP 80| FW1{{fw-allow-http<br/>etiqueta web}}
   subgraph VPC["vpc-practica6"]
     subgraph PUB["subnet-publica 10.0.0.0/24"]
-      W["vm-web-01<br/>nginx<br/>IP privada 10.0.0.X"]
+      W["vm-web-01<br/>nginx<br/>IP privada 10.0.0.2"]
     end
     subgraph PRIV["subnet-privada 10.0.1.0/24"]
-      B["vm-backend-01<br/>servicio SQLite :8080<br/>sin IP externa<br/>IP privada 10.0.1.X"]
+      B["vm-backend-01<br/>servicio SQLite :8080<br/>sin IP externa<br/>IP privada 10.0.1.2"]
     end
     FW1 --> W
     W -->|"TCP 8080 (fw-allow-db-web-to-backend)"| B
@@ -151,15 +159,15 @@ flowchart LR
 
 ### 7.1 Preparación (Cloud Shell, sin llaves locales)
 
-Abrir Cloud Shell desde la consola. Todo lo siguiente se ejecuta ahí. **No pegues el ID del proyecto ni IPs reales en el README.**
+Abrir Cloud Shell desde la consola. Todo lo siguiente se ejecuta ahí. **No se incluyen en este documento el ID del proyecto ni la IP pública real.**
 
 ```bash
 gcloud config set project TU_ID_DE_PROYECTO
-export REGION=us-central1          # o northamerica-south1 si se elige la opción B
-export ZONE=${REGION}-a            # [PENDIENTE: confirmar que la zona acepta e2-micro]
+export REGION=us-central1
+export ZONE=${REGION}-a            # zona usada para todas las VMs
 gcloud services enable compute.googleapis.com iap.googleapis.com
 gcloud compute images list --filter="family~'^debian-1[0-9]$'" --format="value(family)" | sort -u
-export IMG_FAMILY=debian-12        # [PENDIENTE: usar la familia vigente que muestre el comando anterior]
+export IMG_FAMILY=debian-12        # familia usada (Debian 12)
 ```
 
 ### 7.2 Red (Paso 1 del PDF, adaptado)
@@ -175,6 +183,10 @@ gcloud compute firewall-rules create fw-allow-ssh-iap \
 ```
 
 El rango `35.235.240.0/20` es el que usa IAP para reenviar TCP (Google Cloud, 2026f).
+
+**Resultado:** `vpc-practica6` quedó en modo de subredes personalizado y con enrutamiento regional. `subnet-publica` (`10.0.0.0/24`) y `subnet-privada` (`10.0.1.0/24`) se crearon en `us-central1`.
+
+Evidencia: `evidencias/P06/P06_A1_01_vpc_subredes.png`
 
 ### 7.3 Crear las VMs (Pasos 2 y 5 del PDF, adaptados)
 
@@ -196,6 +208,17 @@ gcloud compute instances create vm-backend-01 \
 gcloud compute instances list
 ```
 
+**Resultado:**
+
+| VM | Tipo | Zona | Etiqueta | IP privada | IP externa |
+|---|---|---|---|---|---|
+| `vm-web-01` | `e2-micro` | `us-central1-a` | `web` | `10.0.0.2` | Efímera |
+| `vm-backend-01` | `e2-micro` | `us-central1-a` | `backend` | `10.0.1.2` | Ninguna |
+
+Ambas VMs quedaron en ejecución.
+
+Evidencias: `evidencias/P06/P06_A1_02_vms_running.png` y `evidencias/P06/P06_A1_07_backend_sin_ip_publica.png`
+
 ### 7.4 Conexión SSH y hardware (Paso 3)
 
 ```bash
@@ -207,7 +230,17 @@ df -h
 uname -m
 ```
 
-Resultado: `[PENDIENTE: pegar salida real, sin usuario ni IPs]`. En una `e2-micro` se espera arquitectura x86_64; confirmar con la salida real.
+**Resultado en `vm-web-01`:**
+
+| Dato | Valor |
+|---|---|
+| Arquitectura (`uname -m`) | `x86_64` |
+| CPU | 2 vCPU, `Intel(R) Xeon(R) CPU @ 2.20GHz`, hipervisor `KVM` |
+| RAM (`free -h`) | `969Mi` totales, `616Mi` disponibles |
+| Disco (`df -h`) | `/dev/sda1` de `9.7G`: `2.1G` usados, `7.1G` disponibles |
+| Sistema | Debian 12 con kernel `6.1.192-2` (familia `debian-12`) |
+
+Evidencia: `evidencias/P06/P06_A1_03_ssh_lscpu_free.png`
 
 ### 7.5 nginx y regla de firewall (Paso 4)
 
@@ -225,26 +258,46 @@ exit
 # en Cloud Shell: la IP queda en una variable para no mostrarla
 WEB_IP=$(gcloud compute instances describe vm-web-01 --zone=$ZONE \
   --format='get(networkInterfaces[0].accessConfigs[0].natIP)')
-curl -sS -m 5 -o /dev/null -w "%{http_code}\n" http://$WEB_IP   # se espera timeout sin regla
+curl -sS -m 5 -o /dev/null -w "%{http_code}\n" http://$WEB_IP   # timeout sin regla
 
 gcloud compute firewall-rules create fw-allow-http \
   --network=vpc-practica6 --direction=INGRESS --action=allow --rules=tcp:80 \
   --source-ranges=0.0.0.0/0 --target-tags=web
 
-curl -sS -m 5 -o /dev/null -w "%{http_code}\n" http://$WEB_IP   # se espera 200
+curl -sS -m 5 -o /dev/null -w "%{http_code}\n" http://$WEB_IP   # 200
 ```
 
-Abrir `http://<IP_EXTERNA>` en el navegador y capturar la página de nginx.
+**Resultados:**
 
-Resultados: `[PENDIENTE: registrar lo observado en ambas pruebas]`
+| Prueba | Resultado observado |
+|---|---|
+| HTTP a `vm-web-01` sin regla | Timeout: `Connection timed out after 5002 milliseconds`, código `000` |
+| HTTP tras crear `fw-allow-http` (TCP 80 desde `0.0.0.0/0` hacia la etiqueta `web`) | HTTP `200` |
+| Navegador a la IP externa | Se mostró la página de bienvenida de nginx |
 
-### 7.6 Preguntas de reflexión (borradores; ajustar con lo observado)
+Evidencias: `evidencias/P06/P06_A1_04_nginx_sin_regla_timeout.png`, `evidencias/P06/P06_A1_05_firewall_http.png` y `evidencias/P06/P06_A1_06_nginx_navegador.png`
 
-**a) ARM vs x86 y por qué Oracle regala más ARM.** `[PENDIENTE]` No se crea VM ARM en GCP, así que no hay medición propia de ARM. Con la salida real de `lscpu` y `free -h` de la `e2-micro` se describe su capacidad. La comparación con Ampere A1 se apoya en cifras del PDF que no están verificadas `[JUAN: verificar fuente oficial de OCI]`. Sobre el motivo de la oferta, solo se puede plantear como hipótesis (incentivar la adopción de ARM y atraer desarrolladores) hasta citar una fuente.
+### 7.6 Preguntas de reflexión
 
-**b) Acceso a nginx sin la regla.** `[PENDIENTE: confirmar con la captura]` Sin una regla de ingreso que lo permita, el firewall de la VPC descarta el tráfico entrante al puerto 80 y la petición expira, aunque nginx esté activo en la VM. El modelo "denegar todo por defecto" reduce la superficie de ataque: solo se expone lo que se abre de forma explícita (principio de mínimo privilegio).
+**a) ARM vs x86 y por qué Oracle regala más ARM**
 
-**c) Crear una VM en la nube vs. VirtualBox.** `[PENDIENTE: depende de la nota 2 de la sección 5]` Diferencias candidatas: el hardware es de un proveedor y no de tu equipo; se aprovisiona por consola, CLI o API y no con un asistente local; la red es definida por software y regional, y el cobro es por uso. Similitudes candidatas: ambas parten de una imagen de SO y se administran por SSH. Requiere que Diego confirme qué hizo realmente en VirtualBox.
+La VM creada en GCP es x86: `lscpu` reportó 2 vCPU `Intel(R) Xeon(R) CPU @ 2.20GHz` sobre KVM, con `969Mi` de RAM total. Según la tabla comparativa de la Act. 4 (sección 10.2), la `e2-micro` usa vCPU compartidas. En esta práctica no se creó una VM ARM, así que no hay una medición propia de rendimiento ARM y la comparación se apoya en los datos verificados de la sección 10.1: OCI ofrece capacidad ARM (`VM.Standard.A1.Flex`, Ampere Altra) dentro de Always Free. Esa cuota era de 4 OCPUs / 24 GB en el PDF y, según la verificación de la Act. 4, se redujo en agosto de 2026 a 2 OCPUs / 12 GB (Wiggers, 2026). Aun así, es bastante más capacidad que la única `e2-micro` de 1 GB que da el Free Tier de GCP. Sobre el motivo, el equipo solo puede plantear una hipótesis, porque no se encontró una fuente oficial que lo declare: ofrecer ARM gratis atrae desarrolladores y fomenta que el software se compile para esa arquitectura, lo que favorece la adopción de la plataforma. La ventaja técnica que la Act. 4 atribuye a ARM es una mejor relación precio-rendimiento y menor consumo energético (sección 10.4b).
+
+**b) Acceso a nginx sin la regla**
+
+Sin la regla, la petición expiró con timeout (código `000`) aunque nginx estaba activo en la VM. La VPC aplica reglas implícitas que **deniegan todo el tráfico de entrada** y permiten el de salida, por lo que el puerto 80 permaneció cerrado hasta crear `fw-allow-http`, dirigida solo a las VMs con la etiqueta `web`. Tras crearla, la misma petición devolvió `200`. Este modelo de "denegar todo por defecto" reduce la superficie de ataque porque solo se expone lo que se abre de forma explícita, que es el principio de mínimo privilegio. En la práctica, además, el SSH se limitó al rango de IAP en lugar de abrir el puerto 22 a internet.
+
+**c) Crear una VM en la nube vs. VirtualBox**
+
+En la P05 se creó `ubuntu-p05` en VirtualBox 7.2.16 con un asistente local, 2 vCPU, 2 GB de RAM, disco dinámico de 20 GB y red NAT. En GCP se creó `vm-web-01` con un comando `gcloud`, con 2 vCPU compartidas, `969Mi` de RAM visibles y un disco de 10 GB.
+
+*Diferencias:*
+- El hardware es del proveedor y no del equipo del estudiante, y la VM corre sobre KVM en lugar de un hipervisor Tipo 2 en Windows.
+- La red es definida por software: la VM recibió una IP privada de una subred de la VPC (`10.0.0.2`) y una IP externa efímera, y el acceso desde internet dependió de reglas de firewall, mientras que en VirtualBox se usó NAT local.
+- El acceso es remoto por SSH (con `gcloud compute ssh`) y no por la consola de la ventana del hipervisor.
+- Los recursos se facturan por uso o se descuentan del crédito (en esta práctica, gasto neto $0.00), mientras que VirtualBox no genera cobro.
+
+*Similitudes:* ambas VMs parten de una imagen de Ubuntu o Debian, se administran por línea de comandos y se instalan paquetes con `apt` (nginx se instaló igual en las dos).
 
 ---
 
@@ -259,17 +312,29 @@ gcloud compute firewall-rules list --filter="network:vpc-practica6"
 gcloud compute routes list --filter="network:vpc-practica6"
 ```
 
-Nota para el análisis: en GCP la ruta por defecto hacia internet pertenece a la VPC completa, no a una subred. Lo que hace "privada" a `subnet-privada` es que su VM no tiene IP externa y no hay NAT. Esto difiere de OCI, donde cada subred tiene su propia tabla de rutas. Documentar: CIDR de la VPC/subredes `[PENDIENTE]`, reglas `[PENDIENTE]`, rutas `[PENDIENTE]`.
+**Resultado:**
+
+| Elemento | Observado |
+|---|---|
+| VPC | `vpc-practica6`, modo personalizado, enrutamiento regional |
+| Subredes | `subnet-publica` `10.0.0.0/24` y `subnet-privada` `10.0.1.0/24`, ambas en `us-central1` |
+| Reglas de ingreso al iniciar la Act. 2 | `fw-allow-ssh-iap` (TCP 22 desde `35.235.240.0/20`) y `fw-allow-http` (TCP 80 hacia la etiqueta `web`), más las reglas implícitas de la VPC |
+| Ruta por defecto | `0.0.0.0/0` hacia `default-internet-gateway`, prioridad 1000 |
+| Rutas locales | `10.0.0.0/24` y `10.0.1.0/24`, prioridad 0 |
+
+En GCP la ruta por defecto hacia internet pertenece a la VPC completa, no a una subred. Lo que hace "privada" a `subnet-privada` es que su VM no tiene IP externa y no hay NAT. Esto difiere de OCI, donde cada subred tiene su propia tabla de rutas.
+
+Evidencia: `evidencias/P06/P06_A2_01_topologia_cli.png`
 
 ### 8.2 Ping entre VMs (Paso 2)
 
 ```bash
 BACK_IP=$(gcloud compute instances describe vm-backend-01 --zone=$ZONE \
   --format='get(networkInterfaces[0].networkIP)')
-echo $BACK_IP    # IP privada: sí se muestra en la evidencia
+echo $BACK_IP    # IP privada: 10.0.1.2
 gcloud compute ssh vm-web-01 --zone=$ZONE
-# dentro de vm-web-01 (sustituir por la IP privada real):
-ping -c 4 10.0.1.X       # se espera fallo: aún no hay regla ICMP
+# dentro de vm-web-01:
+ping -c 4 10.0.1.2       # falla: aún no hay regla ICMP
 exit
 ```
 
@@ -277,10 +342,17 @@ exit
 gcloud compute firewall-rules create fw-allow-icmp-internal \
   --network=vpc-practica6 --direction=INGRESS --action=allow --rules=icmp \
   --source-ranges=10.0.0.0/16
-gcloud compute ssh vm-web-01 --zone=$ZONE --command="ping -c 4 10.0.1.X"
+gcloud compute ssh vm-web-01 --zone=$ZONE --command="ping -c 4 10.0.1.2"
 ```
 
-Si `ping` no existe en la imagen, instalar `iputils-ping` en `vm-web-01` (tiene salida a internet). Resultados: `[PENDIENTE]`
+**Resultados:**
+
+| Prueba | Resultado observado |
+|---|---|
+| Ping a `10.0.1.2` sin regla ICMP | `100% packet loss` |
+| Ping tras crear `fw-allow-icmp-internal` | `0% packet loss`; RTT mín/prom/máx: `0.254 / 0.705 / 1.924 ms` |
+
+Evidencias: `evidencias/P06/P06_A2_02_ping_sin_regla.png` y `evidencias/P06/P06_A2_03_ping_ok.png`
 
 ### 8.3 SSH entre VMs sin copiar la llave privada (Paso 2)
 
@@ -295,15 +367,17 @@ gcloud compute firewall-rules create fw-allow-ssh-web-to-backend \
   --source-ranges=10.0.0.0/24 --target-tags=backend
 gcloud compute ssh vm-web-01 --zone=$ZONE --ssh-flag="-A"
 # dentro de vm-web-01:
-ssh 10.0.1.X "hostname; hostname -I"
+ssh 10.0.1.2 "hostname; hostname -I"
 ```
 
-Notas de seguridad:
-- No copies `~/.ssh/google_compute_engine` a ninguna VM.
-- Mientras la sesión con `-A` esté abierta, un administrador de `vm-web-01` podría usar tu agente. Es aceptable en un laboratorio; cierra la sesión al terminar.
-- Respaldo si el reenvío falla: acceso a `vm-backend-01` con `gcloud compute ssh vm-backend-01 --zone=$ZONE --tunnel-through-iap` y documentar la falla. `[PENDIENTE: solo si ocurre]`
+**Resultado:** con la regla `fw-allow-ssh-web-to-backend` (TCP 22 desde `10.0.0.0/24` hacia la etiqueta `backend`) y el reenvío de agente (`ssh -A`), la conexión desde `vm-web-01` a `10.0.1.2` funcionó y devolvió `vm-backend-01` y `10.0.1.2`.
 
-Resultados: `[PENDIENTE]`
+Notas de seguridad:
+- No se copió `~/.ssh/google_compute_engine` a ninguna VM.
+- Mientras la sesión con `-A` esté abierta, un administrador de `vm-web-01` podría usar el agente. Es aceptable en un laboratorio; la sesión se cerró al terminar.
+- Respaldo previsto: acceso a `vm-backend-01` con `gcloud compute ssh vm-backend-01 --zone=$ZONE --tunnel-through-iap`. No fue necesario usarlo porque el reenvío de agente funcionó.
+
+Evidencia: `evidencias/P06/P06_A2_04_ssh_web_a_backend.png`
 
 ### 8.4 Servicio en la subred privada (Paso 3)
 
@@ -348,34 +422,54 @@ exit
 Primero se prueba desde `vm-web-01` **sin** regla (debe fallar), luego se abre solo el puerto 8080 desde la subred pública:
 
 ```bash
-gcloud compute ssh vm-web-01 --zone=$ZONE --command="curl -sS -m 5 http://10.0.1.X:8080"   # falla por timeout
+gcloud compute ssh vm-web-01 --zone=$ZONE --command="curl -sS -m 5 http://10.0.1.2:8080"   # falla por timeout
 
 gcloud compute firewall-rules create fw-allow-db-web-to-backend \
   --network=vpc-practica6 --direction=INGRESS --action=allow --rules=tcp:8080 \
   --source-ranges=10.0.0.0/24 --target-tags=backend
 
-gcloud compute ssh vm-web-01 --zone=$ZONE --command="curl -sS -m 5 http://10.0.1.X:8080"   # JSON con el contador
+gcloud compute ssh vm-web-01 --zone=$ZONE --command="curl -sS -m 5 http://10.0.1.2:8080"   # JSON con el contador
 ```
 
-Opcional: confirmar el dato guardado con `sqlite3` o con otra consulta del contador. Resultados: `[PENDIENTE]`
+**Resultados:**
+
+| Prueba | Resultado observado |
+|---|---|
+| `curl` a `http://10.0.1.2:8080` sin regla | Timeout (`5001 ms`) |
+| `curl` tras crear `fw-allow-db-web-to-backend` (TCP 8080 desde `10.0.0.0/24` hacia `backend`) | `{"servicio": "sqlite-backend", "visitas": 1}` en la primera consulta y, en consultas posteriores, `visitas` con valores `3` y `4` |
+
+El contador crece entre peticiones porque cada solicitud inserta una fila en SQLite y devuelve el total de filas.
+
+Evidencias: `evidencias/P06/P06_A2_05_servicio_sin_regla.png` y `evidencias/P06/P06_A2_06_servicio_ok.png`
 
 ### 8.5 Diagrama de arquitectura (Paso 4)
 
-Entregable: diagrama final (draw.io o a mano) con la VPC y su CIDR, las dos subredes, las VMs con IP privada (y la IP pública **tapada o genérica**), las reglas de firewall principales, la ruta por defecto hacia internet y el flujo Internet → nginx → servicio SQLite. Archivo: `evidencias/P06/P06_A2_07_diagrama_arquitectura.png`. Estado: `[PENDIENTE]`
+Diagrama final con la VPC `vpc-practica6`, sus dos subredes y CIDR, las VMs con IP privada (sin mostrar la IP pública), las reglas de firewall principales, la ruta por defecto hacia internet y el flujo Internet → nginx → servicio SQLite.
 
-### 8.6 Preguntas de reflexión (borradores)
+![Diagrama de arquitectura de vpc-practica6](evidencias/P06/P06_A2_07_diagrama_arquitectura.jpg)
 
-**a) Base de datos en subred privada.** `[PENDIENTE: ajustar con lo observado]` Sin IP externa, la VM del backend no es alcanzable desde internet; solo recibe tráfico de la subred pública por el puerto permitido. Con IP pública, quedaría expuesta a escaneos y ataques de fuerza bruta y dependería de una sola regla de firewall bien escrita. Es defensa en profundidad.
+Archivo: `evidencias/P06/P06_A2_07_diagrama_arquitectura.jpg`
 
-**b) Security List vs. NSG.** Según el PDF, las Security Lists actúan a nivel de subred y los NSG a nivel de instancia. En OCI se prefiere NSG para microsegmentar por rol de carga; la Security List sirve para reglas generales de toda la subred. En GCP no existe el nivel de subred: las reglas son de VPC y se dirigen a VMs con etiquetas, como hicimos con `web` y `backend`. `[PENDIENTE: respaldar con documentación oficial de OCI y de VPC de GCP]`
+### 8.6 Preguntas de reflexión
 
-**c) VPC global (GCP) vs. VPC/VCN regional.** `[PENDIENTE: redactar con fuente]` Puntos a desarrollar: una VPC de GCP abarca regiones y tiene subredes regionales; el PDF afirma que AWS, Azure y OCI usan redes regionales. Ventajas y desventajas: simplicidad multirregión frente a mayor alcance de una mala regla y diferencias de aislamiento.
+**a) Base de datos en subred privada**
+
+En la práctica, `vm-backend-01` no tiene IP externa y solo recibe tráfico de la subred pública (`10.0.0.0/24`) por el puerto 8080, abierto de forma explícita con `fw-allow-db-web-to-backend`. Sin esa regla, la prueba con `curl` expiró, lo que muestra que el servicio no era alcanzable desde `vm-web-01`. Con IP pública, la VM quedaría expuesta a escaneos y ataques de fuerza bruta y dependería de una sola regla de firewall bien escrita. Mantenerla en la subred privada aplica defensa en profundidad: aunque la capa web se comprometa, el atacante todavía debe pasar por reglas que limitan origen, puerto y etiqueta. También tiene un costo operativo: sin NAT, la VM privada no puede descargar paquetes de internet, por eso el servicio usó solo la biblioteca estándar de Python y el acceso de administración se hizo por el túnel IAP.
+
+**b) Security List vs. NSG**
+
+Según el enunciado de la práctica (Instituto Politécnico Nacional, Escuela Superior de Cómputo, 2026), en OCI las Security Lists actúan a nivel de subred y los NSG a nivel de instancia o grupo de recursos. En OCI conviene usar NSG para microsegmentar por rol de carga (por ejemplo, web y base de datos) y dejar las Security Lists para reglas generales de toda la subred. En GCP no existe ese nivel de subred: las reglas de firewall pertenecen a la VPC y se dirigen a las VMs mediante etiquetas de red o cuentas de servicio. En esta práctica se usaron las etiquetas `web` y `backend` para que `fw-allow-http` solo afecte a la VM web y `fw-allow-db-web-to-backend` y `fw-allow-ssh-web-to-backend` solo a la VM backend, que es el equivalente funcional de un NSG por rol.
+
+**c) VPC global (GCP) vs. VPC/VCN regional**
+
+Una VPC de GCP es un recurso global con subredes regionales, mientras que, según el enunciado, AWS, Azure y OCI usan redes regionales. Esta práctica solo utilizó una región (`us-central1`), por lo que no se probó la comunicación entre regiones y lo siguiente es un análisis, no una medición.
+- **Ventajas de la VPC global:** una sola red y un solo conjunto de reglas pueden abarcar varias regiones, y las VMs de distintas regiones se comunican por IP privada sin configurar interconexiones entre redes. Esto simplifica las arquitecturas multirregión y la recuperación ante desastres.
+- **Desventajas:** una regla mal escrita puede afectar a recursos de todas las regiones, y el aislamiento entre regiones debe diseñarse con etiquetas, reglas o VPC separadas. Con redes regionales, la separación entre regiones es el comportamiento por defecto y comunicarlas exige una conexión explícita, lo cual añade trabajo pero también reduce el alcance de un error.
 
 ---
 
 ## 9. Actividad 3 — Respaldos y recuperación (20 pts) · Juan
 
-<!-- [JUAN] INICIO: Actividad 3 -->
 Todas las operaciones se ejecutaron en **Google Cloud (GCP)** en la región `us-central1` y zona `us-central1-a` (dentro del Free Tier), partiendo del disco de arranque de `vm-web-01` (previamente detenida para garantizar consistencia del respaldo) y de la red `vpc-practica6`.
 
 ### 9.1 Configuración inicial en Cloud Shell
@@ -482,14 +576,9 @@ El **RPO** (*Recovery Point Objective*) define la pérdida máxima de datos tole
 | **Durabilidad y escalabilidad** | Altísima durabilidad (diseñado para 11 nueves, 99.999999999 %) y capacidad prácticamente ilimitada sin aprovisionar tamaño previo. | Durabilidad ligada al disco/región; requiere definir capacidad y depende de snapshots para copias externas. |
 | **Accesibilidad** | Accesible vía HTTP/HTTPS, API REST y CLI desde cualquier ubicación o servicio (no requiere estar montado en una VM). | Debe adjuntarse a una VM específica (usualmente dentro de la misma zona) para leer o escribir datos. |
 | **Escenarios de uso** | Respaldos, archivos estáticos, logs, auditoría, *data lakes* y retención histórica. | Discos de arranque de SO, bases de datos transaccionales y cargas que exigen baja latencia y altos IOPS. |
-<!-- [JUAN] FIN: Actividad 3 -->
-Recordar: el Free Tier de Cloud Storage solo cubre regiones de EE. UU. (ver 4.1). Eliminar snapshots, imágenes y buckets al terminar.
-<!-- [JUAN] FIN: Actividad 3 -->
-
 
 ## 10. Actividad 4 — Análisis comparativo (20 pts) · Juan
 
-<!-- [JUAN] INICIO: Actividad 4 -->
 *Fecha de consulta y verificación de fuentes oficiales: 6 de diciembre de 2026.*
 
 ### 10.1 Verificación de observaciones del PDF (Sección 5, puntos 5 a 8)
@@ -555,11 +644,9 @@ Los procesadores ARM modernos (Graviton4, Cobalt 100, Axion, Ampere) ofrecen ent
 - **¿Cuál conviene más a cada perfil?**
   - **Para una startup** con demanda impredecible y sin capital para comprometerse a 1–3 años, **GCP** suele resultar más económico y simple en operación diaria: sus tarifas *on-demand* base suelen ser ~10 %–15 % menores, los *Custom Machine Types* evitan desperdicio de RAM/vCPU y los SUDs (en familias elegibles) o CUDs flexibles por gasto ofrecen ahorro sin rigidez contractual.
   - **Para una empresa grande con cargas predecibles y estables**, **AWS** ofrece el mayor potencial de ahorro total al combinar **Savings Plans / Reserved Instances a 3 años (hasta 72 %)** con migración a **Graviton4** (hasta 40 % mejor precio-rendimiento) y **Spot Instances** para procesamiento por lotes, superando la profundidad de descuento de GCP cuando existe madurez de FinOps para proyectar la capacidad a largo plazo.
-<!-- [JUAN] FIN: Actividad 4 -->
 
 ## 11. Actividad 5 — Ensayo integrador (15 pts) · Juan
 
-<!-- [JUAN] INICIO: Actividad 5 -->
 ### De la consola web a la infraestructura autónoma: cómo la IA está transformando la gestión de VMs en la nube
 
 La administración de servidores ha atravesado una transformación silenciosa pero irreversible durante las últimas dos décadas. Lo que comenzó como una tarea artesanal de ensamblar hardware y configurar sistemas operativos uno por uno se ha convertido en una disciplina gobernada por APIs, código declarativo y, más recientemente, sistemas impulsados por inteligencia artificial (IA). En este escenario, las máquinas virtuales (VMs) en la nube lejos de desaparecer frente a los contenedores, siguen constituyendo la base de aislamiento sobre la cual opera gran parte del cómputo empresarial y de los propios clústeres de Kubernetes. Comprender cómo la IA y la soberanía de datos están redefiniendo la gestión de VMs resulta indispensable para cualquier ingeniero en sistemas computacionales en México.
@@ -591,7 +678,6 @@ Para capitalizar esta demanda, el ingeniero del IPN deberá dominar cinco compet
 #### Conclusión
 
 El recorrido desde la consola web hasta la infraestructura autónoma confirma que la gestión de VMs en la nube dejó de ser un ejercicio operativo aislado para convertirse en una disciplina de ingeniería guiada por datos, automatización y cumplimiento regulatorio. La IA generativa impulsa tanto la escala del cómputo requerido como las herramientas capaces de optimizarlo, mientras que las regiones cloud en Querétaro y Monterrey abren la puerta a una nube soberana viable en México. Frente a este panorama, el diferencial del ingeniero en sistemas computacionales del IPN no será saber dónde hacer clic, sino diseñar sistemas distribuidos resilientes, seguros, eficientes en costos y alineados con las necesidades tecnológicas del país.
-<!-- [JUAN] FIN: Actividad 5 -->
 
 ---
 
@@ -599,10 +685,10 @@ El recorrido desde la consola web hasta la infraestructura autónoma confirma qu
 
 ### 12.1 Antes de crear recursos
 
-1. Revisar el tipo de cuenta de facturación (4.4). Debe ser *Free trial* con crédito y días disponibles.
-2. Crear una **alerta de presupuesto** (Billing → Budgets & alerts) con un monto bajo. Las alertas avisan; no detienen los recursos. `[PENDIENTE: registrar monto elegido]`
-3. No pasar a cuenta de pago ("Activate") sin acordarlo.
-4. Si la cuenta de Diego es de pago o la prueba ya cerró: usar solo una `e2-micro` en una región gratuita de EE. UU. y detener la otra VM, o que Juan cree la prueba si es elegible, o aceptar un costo pequeño con presupuesto. `[PENDIENTE: decisión del equipo]`
+1. Se revisó el tipo de cuenta de facturación (sección 4.4): *Free trial account*, con crédito y días disponibles.
+2. Se creó la alerta de presupuesto `P06`: $5.00 mensuales, con umbrales al 50 %, 90 % y 100 % (uso de $0.00 de $5.00 al momento de la captura). Las alertas avisan; no detienen los recursos.
+3. No se pasó a cuenta de pago ("Activate").
+4. La cuenta de Diego es *Free trial* con crédito vigente, por lo que no fue necesario recurrir a un plan alterno.
 
 ### 12.2 Durante el trabajo
 
@@ -630,56 +716,23 @@ gcloud compute networks list;
 gcloud storage buckets list
 ```
 
-Capturar el resultado vacío y, al día siguiente, el reporte de facturación. Si se creó un proyecto exclusivo para la práctica, también se puede eliminar el proyecto completo. `[PENDIENTE]`
+## 13. Conclusiones
 
-## 13. Evidencias
-
-Carpeta: `Practicas/P06/evidencias/P06/`. Solo se suben capturas **ya editadas** (datos sensibles tapados). Los originales se guardan fuera del repositorio.
-
-| Archivo | Qué debe verse | Estado |
-|---|---|---|
-| `P06_G_01_tipo_cuenta_facturacion.png` | Billing → Overview con *Free trial account*, crédito y días restantes | ☐ |
-| `P06_G_02_presupuesto_alerta.png` | Alerta de presupuesto configurada | ☐ |
-| `P06_A1_01_vpc_subredes.png` | `vpc-practica6` con `subnet-publica` y `subnet-privada` y sus CIDR | ☐ |
-| `P06_A1_02_vms_running.png` | Ambas VMs en estado en ejecución, tipo `e2-micro` y zona | ☐ |
-| `P06_A1_03_ssh_lscpu_free.png` | Salida de `lscpu`, `free -h`, `df -h` y `uname -m` en `vm-web-01` | ☐ |
-| `P06_A1_04_nginx_sin_regla_timeout.png` | `curl` con timeout antes de crear la regla | ☐ |
-| `P06_A1_05_firewall_http.png` | Detalle de `fw-allow-http` (puerto 80, etiqueta `web`) | ☐ |
-| `P06_A1_06_nginx_navegador.png` | Página de nginx en el navegador | ☐ |
-| `P06_A1_07_backend_sin_ip_publica.png` | `vm-backend-01` sin IP externa | ☐ |
-| `P06_A2_01_topologia_cli.png` | Salida de VPC, subredes, reglas y rutas | ☐ |
-| `P06_A2_02_ping_sin_regla.png` | Ping con 100 % de pérdida antes de la regla ICMP | ☐ |
-| `P06_A2_03_ping_ok.png` | Ping exitoso a la IP privada del backend | ☐ |
-| `P06_A2_04_ssh_web_a_backend.png` | SSH de `vm-web-01` a `vm-backend-01` con `hostname` del backend | ☐ |
-| `P06_A2_05_servicio_sin_regla.png` | `curl` al puerto 8080 con timeout antes de la regla | ☐ |
-| `P06_A2_06_servicio_ok.png` | `curl` con el JSON del contador | ☐ |
-| `P06_A2_07_diagrama_arquitectura.png` | Diagrama final | ☐ |
-| `P06_A3_01_snapshot_manual.png` | Snapshot `snap-vm-web-01-manual` en estado listo en `us-central1` | ☑ |
-| `P06_A3_02_snapshot_programado.png` | Programación semanal `politica-silver-semanal` en `us-central1` | ☑ |
-| `P06_A3_03_custom_image.png` | Imagen personalizada `img-vm-web-01` lista en `us-central1` | ☑ |
-| `P06_A3_04_vm_web_02_nginx.png` | `vm-web-02` respondiendo con nginx sin instalación adicional | ☑ |
-| `P06_A3_05_bucket_archivo.png` | Bucket en `us-central1` con `logs/prueba_p06.log` | ☑ |
-| `P06_A3_06_integridad_hash.png` | Verificación de integridad (`md5_hash` y `crc32c_hash` idénticos) | ☑ |
-| `P06_G_03_recursos_eliminados.png` | Listas vacías tras la limpieza | ☐ |
-| `P06_G_04_facturacion_final.png` | Reporte de facturación sin cargos inesperados | ☐ |
-
-## 14. Conclusiones
-
-
+**Aporte de Diego (Preparación y Actividades 1 y 2):**  
+Antes de crear recursos se confirmó que la cuenta era *Free trial* (crédito de MXN 5,344 vigente hasta el 4 de enero de 2027) y se configuró el presupuesto `P06` de $5.00; al momento de esa captura el gasto neto era de $0.00 ($0.13 cubiertos por el crédito). Se eligió `us-central1` porque el Free Tier de VM y de Cloud Storage solo aplica en regiones de EE. UU., a costa de no usar la región de Querétaro. En la Act. 1 se creó la VPC `vpc-practica6` con `subnet-publica` (`10.0.0.0/24`) y `subnet-privada` (`10.0.1.0/24`) y dos VMs `e2-micro` x86_64 (2 vCPU Xeon a 2.20 GHz, `969Mi` de RAM). El modelo de "denegar todo por defecto" se comprobó con nginx: aunque el servicio estaba activo, la petición expiró (`000`) hasta crear `fw-allow-http` y entonces respondió `200`. En la Act. 2 se repitió esa lógica en la red interna: el ping a `10.0.1.2` pasó de 100 % de pérdida a 0 % (RTT promedio de 0.705 ms) tras abrir ICMP, y el servicio SQLite del backend privado solo respondió después de abrir el puerto 8080 para `10.0.0.0/24`. El SSH entre VMs funcionó con reenvío de agente, sin copiar la llave privada a ninguna VM, y la VM backend, sin IP externa, nunca quedó expuesta a internet. La principal diferencia con OCI es que en GCP las reglas pertenecen a la VPC y se dirigen por etiquetas, y que la "privacidad" de una subred depende de la ausencia de IP externa y de NAT.
 
 **Aporte de Juan (Actividades 3, 4 y 5):**  
 En la Actividad 3 se comprobó de forma práctica cómo las herramientas nativas de Google Cloud permiten construir una estrategia integral de respaldo y recuperación: el snapshot manual de `vm-web-01` (704.02 MB en `us-central1`) y la programación semanal `politica-silver-semanal` automatizan la protección de discos incrementales, mientras que la creación de la Custom Image `img-vm-web-01` permitió aprovisionar `vm-web-02` con `nginx` operativo desde el primer arranque, reduciendo drásticamente el RTO. Asimismo, la carga de `prueba_p06.log` a Cloud Storage y la coincidencia exacta de los hashes locales (`md5_hash` y `crc32c_hash`) contra los metadatos del objeto demostraron cómo verificar la integridad de respaldos externos en Object Storage.
 
 En las Actividades 4 y 5, el contraste con documentación oficial vigente (2024–2026) permitió corregir imprecisiones del enunciado —como la distinción entre Google Axion (`C4A`) y `T2A`, la diferencia entre *Custom Image* y *Machine Image* en GCP, el ajuste de 2026 a la capa gratuita de OCI y las fechas reales de las cinco regiones cloud en México— y fundamentar decisiones de arquitectura bajo criterios de latencia, cumplimiento regulatorio y costos (FinOps). En conjunto, la práctica evidencia que la gestión moderna de VMs exige combinar automatización por CLI/IaC, esquemas de DR medibles (RPO/RTO) y criterio crítico ante el avance de la IA y la nube soberana en México.
 
+## 14. Uso de IA
 
-## 15. Uso de IA
+Se usó **Claude (Anthropic)** como asistente de apoyo para: revisar el PDF de la práctica y señalar posibles errores, consultar documentación oficial de Google Cloud, proponer el reparto y la estructura del README, redactar comandos y redactar los resultados, las respuestas de reflexión y las conclusiones de Diego (preparación y Actividades 1 y 2) a partir de los datos que Diego observó en sus propias capturas. Los comandos se ejecutaron y las capturas se tomaron directamente por el equipo en sus cuentas, y las respuestas se contrastaron con lo observado y con las fuentes citadas. La IA no ejecutó recursos en la nube, no accedió a cuentas del equipo y no generó evidencias.
 
-Se usó **Claude (Anthropic)** como asistente de apoyo para: revisar el PDF de la práctica y señalar posibles errores, consultar documentación oficial de Google Cloud, proponer el reparto y la estructura del README y redactar comandos y borradores de respuestas. Las respuestas de reflexión son **borradores** que el equipo debe contrastar con lo observado y con las fuentes. Los comandos, resultados y capturas deben ser ejecutados y comprobados por el equipo. La IA no ejecutó recursos en la nube, no accedió a cuentas del equipo y no generó evidencias. `[CONFIRMAR: Diego y Juan revisan y ajustan esta declaración; Juan agrega cómo usó IA en sus secciones]`
 Se utilizó **Gemini (Google)** como asistente de apoyo para estructurar y depurar los comandos `gcloud` de la Actividad 3 en Cloud Shell (snapshots, programación semanal, Custom Image y verificación de hashes en Cloud Storage), contrastar las observaciones técnicas de la Actividad 4, y apoyar en la redacción y revisión de estilo del ensayo integrador de la Actividad 5. Todas las acciones en Google Cloud, capturas de pantalla, verificación de integridad y eliminación del bucket fueron ejecutadas directamente por Juan en su cuenta.
 
-
-## 16. Referencias (APA 7)
+## 15. Referencias (APA 7)
 
 Amazon Web Services. (2025a). *Amazon EC2 Instance Types*. https://aws.amazon.com/ec2/instance-types/
 
@@ -720,5 +773,3 @@ Oracle Cloud Infrastructure. (2026). *Block Volume Backups and Compute Shapes do
 Synergy Research Group. (2025). *Worldwide Cloud Infrastructure Market — Q3/Q4 2025*. https://www.srgresearch.com/
 
 Wiggers, S. (2026, 3 de julio). *Oracle quietly halves Free Tier Ampere A1 compute limits with no public announcement*. InfoQ. https://www.infoq.com/news/2026/07/oracle-cloud-free-tier-limits/
-
-> Nota: las fuentes de Diego (`Google Cloud, 2026a`–`2026f`) se consultaron el 29 de noviembre de 2026 y las fuentes de Juan (Actividades 3, 4 y 5) el 6 de diciembre de 2026; en el reporte Word se añadirá la fecha de recuperación donde la fuente no tenga fecha de publicación. `[PENDIENTE: confirmar año y fecha de cada página al exportar el reporte final]`
